@@ -1,0 +1,78 @@
+# The Smyrna manuscripts
+
+Research edition 02 · 16 December 2026 · Ευαγγελική Σχολή Σμύρνης
+
+Open Smyrna.html locally. This offline catalogue contains 102 photograph previews. The companion Smyrna-evidence.pdf gathers the photograph of the two visitors with six pages from a pre-1922 publication. The project is for noncommercial research.
+
+## What this edition reconstructs
+
+[Papadopoulos-Kerameus, Smyrna 1877](https://archive.org/details/katalogostnchei00biblgoog) describes the Evangelical School manuscripts in three sequences, A (40), B (75) and Γ (28). The December 1876 preface states 140 manuscripts. The main catalogue ends at 143 before the appendix on other holdings. One entry can include several volumes. The discrepancy remains open. This inventory does not measure total holdings or survival in 1922.
+
+The Harvard scan skips printed pages 6–7 and repeats 22–31. A-04 therefore relies on its continuation and the Pinakes reference. B-36 and B-42 have duplicate parenthetical serials. The nine records outside this Pinakes export include French, Italian, Latin and Slavonic material. Index scope may explain the pattern. No new Diktyon identifiers were assigned. S.N. remains a separate unnumbered record. The English descriptions are selective summaries, with historic attributions subject to revision.
+
+## Findings and checks
+
+We compared visible inscriptions and scenes with Ghent’s Database of Byzantine Book Epigrams. Edition 01 proposed seven links. Edition 02 retains six, adds 38 and withdraws one. The resulting 44 proposals concern 40 photographs and 44 of 53 A-01 occurrences. Strong means the words and subject support the association. Probable signals an incomplete reading. These judgments await independent review. An uncertain folio is distinct from an uncertain identification.
+
+- Bologna 74033 bears the opening of the verse about vows, DBBE 26869, despite a source description about Midian. Compare plate 1025.
+- Mount 230 links to DBBE 26855, which supplies no folio. The adjacent matches point to 161v and 163v. The surrounding text includes Numbers 15.39–40. Keep the missing location empty.
+- The previous assignment of 73975 to 109r reverses two subsequent locations. Reinspection did not confirm the words. The order script tests all pairs with readable mount and folio numbers. Consistency cannot establish identity.
+- In B-08, corrected page 161 carries manuscript number 163. Strzygowski prints the seventh verse on p. 56. Plate XXV cuts it off. [DBBE 26922](https://dbbe.ugent.be/occurrences/26922) and [the critical text](https://dbbe.ugent.be/types/7396) record different levels of evidence. This reading is already in scholarship.
+
+## Files and joins
+
+- catalogue.csv follows the 143 shelfmarks in the main printed sequence. Position is a counting aid. Printed serial preserves numerals as read, with a blank where the heading is missing. Start page uses the Pinakes reference where available. Evidence page is the printed page used for the short description. PDF page counts the cover sheet as page 1. Scan links open the remote file. The same PDF is included beside this project.
+- review.csv holds an editorial reading for each blank Bologna description. A missing mount is left blank. links.csv can assign two separate mounts to one photo. withdrawn.csv preserves the old rejected match.
+- verse_pages.csv connects eight Γ-02 DBBE openings to printed pages 50–54. Ghent cites that same catalogue as its source. These links trace dependence.
+- references.csv records hashes for both primary PDFs and 63 DBBE occurrence records. plate_citations.csv gives 51 pointers to Weitzmann and Bernabò in the DBBE records. Plate numbers come from metadata. The 1999 plates still need direct comparison. The 1899 plates in the evidence PDF were inspected separately.
+- b08_pages.csv maps manuscript numbers to corrected page numbers from Strzygowski p. 3. No conversion to folios is implied.
+
+- inventory.csv contains the Pinakes bibliography and collection crosswalk. The source label and cross-reference notes are preserved. Page ranges are text.
+- profiles.csv adds sourced summaries on diktyon. Titles are editorial descriptions.
+- epigrams.csv links to DBBE occurrences via diktyon. Incipits are the opening words shown on the three Ghent manuscript pages, with marks of uncertainty. DBBE location notes are preserved separately. DBBE index entries can contain broken words and abbreviations.
+- bologna.csv uses the exact title filter in tools/fetch_bologna.py. The IIIF manifest links use the DSpace convention for enabled records. The 102 selected image requests were checked. Other manifest links remain untested. The title and description are kept separate from interpretive fields. All rows here concern A-01 according to Bologna.
+- plates.csv joins by uuid and gives the server image URL and digest for each JPEG. Each image filename uses the matching uuid.
+- links.csv connects occurrence to handle. leads.csv stores unconfirmed observations by handle. source_hashes.csv lists the Pinakes and Ghent input URLs and checksums for this run.
+- smyrna.sqlite includes the CSV tables and the folio_index and historical_index views. The database and HTML are generated from the CSVs. Edit the CSVs first.
+
+Example queries for SQLite or DuckDB with the SQLite extension
+
+```sql
+SELECT shelfmark, folio, incipit, status, photo_url, verse_url
+FROM folio_index WHERE folio='159r' AND shelfmark='A-01';
+
+SELECT handle, reference, url FROM bologna
+WHERE description='' ORDER BY handle;
+
+SELECT shelfmark, title, evidence_page, pdf_page
+FROM historical_index WHERE pinakes IS NULL;
+```
+
+## Rebuild and verify
+
+Run from the extracted project directory with Python 3.10 or later. No network or third-party packages are needed for the two main commands.
+
+```sh
+python tools/check.py
+python tools/order.py
+python tools/build.py
+```
+
+The check command regenerates smyrna.sqlite. It checks unique IDs, image checksums, source license metadata, counts and join keys. The build command generates Smyrna.html. UI checks are available via python tools/test_ui.py with Playwright and its Chromium browser installed. Use CHROMIUM_PATH for a locally installed executable.
+
+To refresh external metadata in a separate directory, run python tools/fetch_bologna.py --out review --cache review/cache. Compare review/bologna_details.csv with data/bologna.csv before updating. For Pinakes and Ghent, obtain the five public HTML pages in data/source_hashes.csv and save them under the listed relative paths within a fresh input directory. Use python tools/extract.py input review with beautifulsoup4 installed. The original source sites may be unavailable or change their schemas. Do not copy challenge pages into the dataset. Check counts when changing the historical baseline in check.py. Preserve past exports.
+
+The optional citations.py needs Beautiful Soup 4 and cached HTML named by occurrence number. It verifies source hashes before extracting references. The optional evidence.py needs PyMuPDF, ReportLab, DejaVu fonts and the full 1899 PDF at the URL in references.csv. Run python tools/evidence.py /path/to/1899.pdf. Its output goes beside the project directory. collect.py can add Bologna previews by handle suffix, retaining the existing manifest rows.
+
+## Next investigation
+
+1. Find a securely labelled print of 228v. The two Vatican copies (linked from photo 74081) show the same subject with different framing and writing. Inspect the curious transition from mount 294 to mount 300. The annotation on 74070 says that 295–299 are missing in the codex. It does not assign a number to 74081.
+2. Locate a second 1877 scan with pages 6–7. Check the different leaf counts for A-01. For B-08, seek wider prints or original negatives that might include the final line. Follow the bibliography on three photographic sets in [Stephan-Kaissis, note 8](https://archiv.ub.uni-heidelberg.de/propylaeumdok/5698/1/Stephan_Kaissis_Well%20speaks%20the%20Physiologus_2023.pdf).
+3. Reconcile physical prints, mounts, digital objects and scenes separately. See [Calanna on 329 prints](https://intreccidarte.unibo.it/article/view/3975). A count difference alone does not establish a loss.
+
+## Attribution and use
+
+For noncommercial research. Unedited 800-pixel IIIF previews from the University of Bologna, AMS Historica, Fondazione Federico Zeri, Constantinopolitan workshop, contributor recorded as “Eisle, Robert” in Bologna. Bologna marks these records [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Use the item-specific attribution and link in bologna.csv. The title, caption and provider fields reproduce source spellings. Pinakes, IRHT–CNRS, supplies catalogue references. The Database of Byzantine Book Epigrams, Ghent University, supplies the opening words, occurrence and manuscript IDs and folio references. Source URLs are included per record. Each institution’s terms apply to its materials. No blanket redistribution license is asserted.
+
+
+The evidence sheets reproduce pages from Josef Strzygowski, Der Bilderkreis des griechischen Physiologus des Kosmas Indikopleustes und Oktateuch nach Handschriften der Bibliothek zu Smyrna, Leipzig, B.G. Teubner, 1899. ETH-Bibliothek Zürich, Rar 44134, [e-rara](https://doi.org/10.3931/e-rara-142672), Public Domain Mark. The 1877 facsimile comes from Harvard University, digitized by Google and preserved by the Internet Archive. DBBE occurrence records are licensed CC BY 4.0. Credit Ghent’s editors as specified on each linked record.
