@@ -1,0 +1,6 @@
+from check import read,root,validate
+import base64,json
+validate()
+data={n:read(n) for n in ('inventory','bologna','plates','profiles','links','leads','epigrams','catalogue','review','verse_pages','plate_citations','withdrawn')}
+data['images']={f.stem:'data:image/jpeg;base64,'+base64.b64encode(f.read_bytes()).decode() for f in (root/'images').glob('*.jpg')}
+(root/'Smyrna.html').write_text((root/'tools'/'template.html').read_text().replace('/*PAYLOAD*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c')),encoding='utf8')
