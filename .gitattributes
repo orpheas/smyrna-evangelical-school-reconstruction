@@ -1,5 +1,0 @@
-*.jpg binary
-*.sqlite binary
-*.pdf binary
-smyrna/Smyrna.html -diff -text
-*.csv -text
