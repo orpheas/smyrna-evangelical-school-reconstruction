@@ -6,7 +6,7 @@ Open Smyrna.html locally. This offline catalogue contains 102 photograph preview
 
 ## The Joshua photographs in edition 03
 
-In photograph 74079 the words *Φαραὼ ἐν φερνῇ* appear immediately above the siege. Greek Joshua 16:10 describes Pharaoh taking Gezer and giving it to his daughter as a dowry. Compare the mounted attack in [Vatican 746, fol. 459r](https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0575) and [Vatican 747, fol. 229v](https://digi.vatlib.it/view/MSS_Vat.gr.747/0391). Both images precede the petition about land in Manasseh. This identifies the episode with considerable confidence. The Smyrna leaf number remains open.
+In photograph 74079 the words *Φαραὼ ἐν φερνῇ* appear immediately above the siege. Greek Joshua 16:10 describes Pharaoh taking Gezer and giving it to his daughter as a dowry. Compare the mounted attack in [Vatican 746, fol. 459r](https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0575) and [Vatican 747, fol. 229v](https://digi.vatlib.it/view/MSS_Vat.gr.747/0391). Both images precede the petition about land in Manasseh. This identifies the episode with considerable confidence. Alignment with Vat. gr. 747 proposes Smyrna 232v; see the [folio anchors note](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/field-notes/folio-anchors.html).
 
 The [comparison table](data/joshua.csv) joins fourteen Bologna photographs to two Vatican witnesses. Five consecutive records, 74070–74074, warrant review of their passage or subject. Seven further images have blank source descriptions, and two earlier photographs anchor the sequence. Use **Joshua sequence** in the offline catalogue to compare the original wording, the proposed subject and details supporting each reading. Four intervening entries record scenes in the comparison manuscripts. Their order follows Strzygowski’s 1899 table on p. 118, rows 28, 29, 30 and 32. Row 31 occurs in the Joshua Roll alone among the surviving witnesses tabulated there.
 
@@ -78,7 +78,8 @@ The optional citations.py needs Beautiful Soup 4 and cached HTML named by occurr
 
 1. Find a securely labelled print of 228v. The two Vatican copies (linked from photo 74081) show the same subject with different framing and writing. Inspect the curious transition from mount 294 to mount 300. The annotation on 74070 says that 295–299 are missing in the codex. It does not assign a number to 74081.
 2. Locate a second 1877 scan with pages 6–7. Check the different leaf counts for A-01. For B-08, seek wider prints or original negatives that might include the final line. Follow the bibliography on three photographic sets in [Stephan-Kaissis, note 8](https://archiv.ub.uni-heidelberg.de/propylaeumdok/5698/1/Stephan_Kaissis_Well%20speaks%20the%20Physiologus_2023.pdf).
-3. Reconcile physical prints, mounts, digital objects and scenes separately. See [Calanna on 329 prints](https://intreccidarte.unibo.it/article/view/3975). A count difference alone does not establish a loss.
+3. Test the Joshua alignment for leaves 229–233. Any print of mounts 300–310 with a written folio number would confirm or break it. Seek plate 928 in Weitzmann and Bernabò to place the Numbers 15 stoning (74015) on 162r, 162v or 163r.
+4. Reconcile physical prints, mounts, digital objects and scenes separately. See [Calanna on 329 prints](https://intreccidarte.unibo.it/article/view/3975). A count difference alone does not establish a loss.
 
 ## Attribution and use
 

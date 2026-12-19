@@ -46,7 +46,12 @@ def validate():
             assert x['url']==r['photo_url'] and plates[x['uuid']]['image_url']==r['plate_url']
             assert (not x['description'])==(r['category']=='Uncaptioned' or r['handle'].endswith('/74072'))
             assert r['assessment'] in ('Strong','Probable')
-            assert bool(r['smyrna_candidate'])==(r['strzygowski_row'] in ('25','26','27'))
+            # Rows 25-27 follow Strzygowski's table, four leaves after Vat. gr. 747.
+            # After the leaf lost between 228 and 229 the offset is three leaves,
+            # anchored again by the DBBE verses on Smyrna 234r-v (747 231r-v).
+            offset=4 if r['strzygowski_row'] in ('25','26','27') else 3
+            leaf,rest=r['vat747'][:3],r['vat747'][3:]
+            assert r['smyrna_candidate']==str(int(leaf)+offset)+rest,(r['handle'],r['smyrna_candidate'])
     assert [r['handle'][-5:] for r in sequence if r['category']=='Recheck']==[str(i) for i in range(74070,74075)]
     print(len(assigned),'Joshua photographs, 4 comparative gaps and',len(sources),'Vatican folio sides checked.')
     links=read('links')
