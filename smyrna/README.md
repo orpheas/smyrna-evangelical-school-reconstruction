@@ -26,7 +26,7 @@ We compared visible inscriptions and scenes with Ghent’s Database of Byzantine
 
 - Bologna 74033 bears the opening of the verse about vows, DBBE 26869, despite a source description about Midian. Compare plate 1025.
 - Mount 230 links to DBBE 26855, which supplies no folio. The adjacent matches point to 161v and 163v. The surrounding text includes Numbers 15.39–40. Keep the missing location empty.
-- The previous assignment of 73975 to 109r reverses two subsequent locations. Reinspection did not confirm the words. The order script tests all pairs with readable mount and folio numbers. Consistency cannot establish identity.
+- The previous assignment of 73975 to 109r reverses two subsequent locations. Paul Buberl’s Vienna negative labelled 95v shows this photograph. Reinspection did not confirm the words. The order script tests all pairs with readable mount and folio numbers. Consistency cannot establish identity.
 - In B-08, corrected page 161 carries manuscript number 163. Strzygowski prints the seventh verse on p. 56. Plate XXV cuts it off. [DBBE 26922](https://dbbe.ugent.be/occurrences/26922) and [the critical text](https://dbbe.ugent.be/types/7396) record different levels of evidence. This reading is already in scholarship.
 
 ## Files and joins
@@ -79,7 +79,7 @@ The optional citations.py needs Beautiful Soup 4 and cached HTML named by occurr
 
 1. Find a securely labelled print of 228v. The two Vatican copies (linked from photo 74081) show the same subject with different framing and writing. Inspect the curious transition from mount 294 to mount 300. The annotation on 74070 says that 295–299 are missing in the codex. It does not assign a number to 74081.
 2. Locate a second 1877 scan with pages 6–7. Check the different leaf counts for A-01. For B-08, seek wider prints or original negatives that might include the final line. Follow the bibliography on three photographic sets in [Stephan-Kaissis, note 8](https://archiv.ub.uni-heidelberg.de/propylaeumdok/5698/1/Stephan_Kaissis_Well%20speaks%20the%20Physiologus_2023.pdf).
-3. Match the remaining Vienna negatives in vienna.csv to Bologna photographs. Each carries its own folio label. Four are matched so far: 162r, 229r, 229v (catalogued as 299v) and 232v.
+3. Match the remaining Vienna negatives in vienna.csv to Bologna photographs. Each carries its own folio label. Eleven are matched to archived previews. The other 33 need the Bologna records without local previews.
 4. Reconcile physical prints, mounts, digital objects and scenes separately. See [Calanna on 329 prints](https://intreccidarte.unibo.it/article/view/3975). A count difference alone does not establish a loss.
 
 ## Attribution and use

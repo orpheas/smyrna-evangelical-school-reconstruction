@@ -67,6 +67,10 @@ def validate():
                 assert assigned[v['handle']]['smyrna_candidate'].split()[0]==v['folio'],v['handle']
     print(len(vienna),'Vienna negatives,',sum(bool(v['handle']) for v in vienna.values()),'matched to Bologna photographs.')
     links=read('links')
+    for x in links:
+        for v in vienna.values():
+            if v['handle']==x['handle'] and ep[x['occurrence']]['folio']:
+                assert ep[x['occurrence']]['folio'].split()[0]==v['folio'],(x['handle'],x['occurrence'])
     assert len({(r['handle'],r['occurrence']) for r in links})==len(links)
     for r in links+read('leads'):
         assert photos[r['handle']]['uuid'] in plates
