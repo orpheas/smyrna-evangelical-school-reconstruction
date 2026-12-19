@@ -23,7 +23,7 @@ def build_site():
     catalog = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     page = prefix + 'const d=' + catalog + data_and_script[end:]
     page = page.replace('<title>', '<meta name="description" content="Explore manuscripts of the Evangelical School of Smyrna through the 1877 catalogue, historical photographs and Greek verse."><title>', 1)
-    downloads = '<p>Research materials &nbsp;·&nbsp; <a href="Smyrna-evidence.pdf">Illustrated evidence (PDF)</a> &nbsp;·&nbsp; <a href="Smyrna-1877.pdf">1877 catalogue (PDF)</a> &nbsp;·&nbsp; <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p>'
+    downloads = '<p>Research materials &nbsp;·&nbsp; <a href="field-notes/folio-224r.html">Two scenes on folio 224r</a> &nbsp;·&nbsp; <a href="Smyrna-evidence.pdf">Illustrated evidence (PDF)</a> &nbsp;·&nbsp; <a href="Smyrna-1877.pdf">1877 catalogue (PDF)</a> &nbsp;·&nbsp; <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p>'
     page = page.replace('</footer>', downloads + '</footer>', 1)
     (destination / 'index.html').write_text(page, encoding='utf-8')
     (destination / '.nojekyll').touch()

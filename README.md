@@ -4,6 +4,12 @@
 
 This project brings together a nineteenth-century catalogue, photographs and Greek verse inscriptions to reconstruct the manuscript collection of the Evangelical School of Smyrna. It distinguishes historical descriptions, modern catalogue records and proposed identifications.
 
+[Browse the public catalogue](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/).
+
+## Research note · 19 December 2026
+
+Bologna photograph 74062 preserves two scenes on the lower register of Smyrna A-01, folio 224r. The [illustrated note](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/field-notes/folio-224r.html) compares the full photograph with a folio-labelled reproduction, identifies five Zeri inventory numbers and revisits the unnumbered photograph 74081.
+
 ## The Joshua photographs in edition 03
 
 In photograph 74079 the words *Φαραὼ ἐν φερνῇ* appear immediately above the siege. Greek Joshua 16:10 describes Pharaoh taking Gezer and giving it to his daughter as a dowry. Compare the mounted attack in [Vatican 746, fol. 459r](https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0575) and [Vatican 747, fol. 229v](https://digi.vatlib.it/view/MSS_Vat.gr.747/0391). Both images precede the petition about land in Manasseh. This identifies the episode with considerable confidence. The Smyrna leaf number remains open.
