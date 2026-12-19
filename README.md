@@ -12,7 +12,7 @@ Bologna photograph 74062 preserves two scenes on the lower register of Smyrna A-
 
 ## Research note · Folio anchors
 
-Strzygowski’s plate XXXII labels three Smyrna miniatures that match Bologna photographs: 73862 (4v, day and night), 73868 (8v, creation of Adam) and 73869 (9r, Adam rises). The lead placing the firmament, 73863, on 4v is corrected. In Joshua, the 1899 table and Ghent’s verses for 234r–234v both put Smyrna three leaves ahead of Vat. gr. 747 across leaves 229–234. That alignment proposes folios 229r–233r for mounts 300–310, including 232v for the capture of Gezer (74079) and 233r for the daughters of Zelophehad (74080). Paul Buberl's labelled 1908 negatives in Vienna confirm 229r (74070), 229v (74073) and 232v (74079), and place the Numbers 15 stoning (74015) on 162r. Image matching gives Vienna folios to eleven Bologna photographs in all, including 225r for 74063, which Bologna captions as the fall of Jericho, and 95v for the withdrawn match 73975. The 44 negatives are listed in [vienna.csv](smyrna/data/vienna.csv). See the [illustrated note](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/field-notes/folio-anchors.html).
+Strzygowski’s plate XXXII labels three Smyrna miniatures that match Bologna photographs: 73862 (4v, day and night), 73868 (8v, creation of Adam) and 73869 (9r, Adam rises). The lead placing the firmament, 73863, on 4v is corrected. In Joshua, the 1899 table and Ghent’s verses for 234r–234v both put Smyrna three leaves ahead of Vat. gr. 747 across leaves 229–234. That alignment proposes folios 229r–233r for mounts 300–310, including 232v for the capture of Gezer (74079) and 233r for the daughters of Zelophehad (74080). Paul Buberl's labelled 1908 negatives in Vienna confirm 229r (74070), 229v (74073) and 232v (74079), and place the Numbers 15 stoning (74015) on 162r. Image matching gives Vienna folios to 34 of the 44 negatives, including 225r for 74063, which Bologna captions as the fall of Jericho, and 95v for the withdrawn match 73975. It also corrects the Vienna catalogue’s 55r to 55v and its 6r to a leaf in the 60s. The 44 negatives are listed in [vienna.csv](smyrna/data/vienna.csv). See the [illustrated note](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/field-notes/folio-anchors.html).
 
 ## The Joshua photographs in edition 03
 
@@ -39,7 +39,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [Bologna records](smyrna/data/bologna.csv) | 294 photographs indexed |
 | [Editorial observations](smyrna/data/review.csv) | 36 records with blank source descriptions |
 | [Photograph and verse comparisons](smyrna/data/links.csv) | 44 proposed links across 40 photographs |
-| [Vienna negatives](smyrna/data/vienna.csv) | 44 labelled 1908 negatives, 11 matched to Bologna photographs |
+| [Vienna negatives](smyrna/data/vienna.csv) | 44 labelled 1908 negatives, 34 matched to Bologna photographs |
 | [Research database](smyrna/smyrna.sqlite) | SQLite tables and views |
 
 The catalogue covers the main 1877 manuscript sequence. The total holdings in 1922 remain unknown. Proposed matches await independent review.
