@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 src=root/'data'
 cache=root.parent/'cache'
 cache.mkdir(exist_ok=True)
-table=list(csv.DictReader((src/'bologna.csv').open()))
+table=list(csv.DictReader((src/'bologna.csv').open(encoding='utf-8-sig',newline='')))
 def read(url,dest):
  if dest.exists():return dest.read_bytes()
  with req.urlopen(url,timeout=32) as res: data=res.read()
@@ -29,9 +29,9 @@ def collect(r):
  except Exception as e:print(n,'error',repr(e),flush=True)
 if __name__=='__main__':
  selected=[r for r in sorted(table,key=lambda r:r['handle']) if not r['description'] or r['handle'].split('/')[-1] in sys.argv[1:]]
- plates={r['uuid']:list(r.values()) for r in csv.DictReader((src/'plates.csv').open())}
+ plates={r['uuid']:list(r.values()) for r in csv.DictReader((src/'plates.csv').open(encoding='utf-8-sig',newline=''))}
  with concurrent.futures.ThreadPoolExecutor(4) as ex:
   for row in ex.map(collect,selected):
    if row:plates[row[0]]=row
- with (src/'plates.csv').open('w',newline='') as f:
+ with (src/'plates.csv').open('w',encoding='utf-8',newline='') as f:
   w=csv.writer(f);w.writerow(['uuid','image_url','sha256']);w.writerows(plates.values())
