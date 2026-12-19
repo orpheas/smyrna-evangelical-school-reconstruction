@@ -1,8 +1,18 @@
 # The Smyrna manuscripts
 
-Research edition 02 · 16 December 2026 · Ευαγγελική Σχολή Σμύρνης
+Research edition 03 · 18 December 2026 · Ευαγγελική Σχολή Σμύρνης
 
 Open Smyrna.html locally. This offline catalogue contains 102 photograph previews. The companion Smyrna-evidence.pdf gathers the photograph of the two visitors with six pages from a pre-1922 publication. The project is for noncommercial research.
+
+## The Joshua photographs in edition 03
+
+In photograph 74079 the words *Φαραὼ ἐν φερνῇ* appear immediately above the siege. Greek Joshua 16:10 describes Pharaoh taking Gezer and giving it to his daughter as a dowry. Compare the mounted attack in [Vatican 746, fol. 459r](https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0575) and [Vatican 747, fol. 229v](https://digi.vatlib.it/view/MSS_Vat.gr.747/0391). Both images precede the petition about land in Manasseh. This identifies the episode with considerable confidence. The Smyrna leaf number remains open.
+
+The [comparison table](data/joshua.csv) joins fourteen Bologna photographs to two Vatican witnesses. Five consecutive records, 74070–74074, warrant review of their passage or subject. Seven further images have blank source descriptions, and two earlier photographs anchor the sequence. Use **Joshua sequence** in the offline catalogue to compare the original wording, the proposed subject and details supporting each reading. Four intervening entries record scenes in the comparison manuscripts. Their order follows Strzygowski’s 1899 table on p. 118, rows 28, 29, 30 and 32. Row 31 occurs in the Joshua Roll alone among the surviving witnesses tabulated there.
+
+The Italian note on mount 300 mentions a gap of five numbers. A leaf was already missing between Smyrna 228 and 229 when Strzygowski wrote. Neither witness establishes an exact mapping from the numbers to the lost scenes. The unnumbered photograph 74081 remains a candidate for 228v. The 1877 catalogue gap at printed pages 6–7 also remains open. The [Crete catalogue record](https://anemi.lib.uoc.gr/metadata/4/9/1/metadata-265-0000263.tkl) is a lead for checking the opening of A-04. Google Books also identifies a [separate Sapienza copy digitized in 2017](https://books.google.com/books?id=DqM5A84smWYC). Its bibliographic record confirms the copy exists. The images of printed pages 6–7 still need inspection.
+
+The [comparison sources](data/joshua_sources.csv) give viewer links for 26 folio sides and checksums for the consulted previews. The Vatican links open the library's own viewer. For the history of the Smyrna prints, see [Giulia Calanna, pp. 110–112](https://intreccidarte.unibo.it/article/view/3975). Calanna identifies a second line of evidence in Paul Buberl’s Vienna negatives, marked with Smyrna folio numbers. A legible print or labelled negative from that series would allow a direct test of the proposed placement.
 
 ## What this edition reconstructs
 

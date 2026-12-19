@@ -23,6 +23,32 @@ def validate():
     for u,r in plates.items():
         assert u in uid and uid[u]['license']=='http://creativecommons.org/licenses/by-nc/4.0/'
         assert hashlib.sha256((root/'images'/(u+'.jpg')).read_bytes()).hexdigest()==r['sha256']
+    sequence=read('joshua')
+    assert [int(r['position']) for r in sequence]==list(range(1,19))
+    sources=index(read('joshua_sources'),'viewer')
+    assert len(sources)==26 and all(len(r['sha256'])==64 for r in sources.values())
+    assert {row[k+'_url'] for row in sequence for k in ('vat746','vat747')}==set(sources)
+    assert collections.Counter(r['category'] for r in sequence)=={'Recheck':5,'Uncaptioned':7,'Gap':4,'Anchor':2}
+    assert [r['strzygowski_row'] for r in sequence if r['category']=='Gap']==['28','29','30','32']
+    assert [int(r['mount']) for r in sequence if r['mount']]==[293,294,*range(300,311)]
+    assigned=index([r for r in sequence if r['handle']],'handle')
+    assert {int(k.split('/')[-1]) for k in assigned}==set(range(74068,74082))
+    for r in sequence:
+        for ms in ('746','747'):
+            k='vat'+ms
+            witness=sources[r[k+'_url']]
+            assert witness['manuscript']=='Vat. gr. '+ms and witness['folio']==r[k][:4]
+        if r['category']=='Gap':
+            assert not any(r[k] for k in ('mount','handle','smyrna_candidate','photo_url','plate_url'))
+            assert r['assessment']=='Parallel only'
+        else:
+            x=photos[r['handle']]
+            assert x['url']==r['photo_url'] and plates[x['uuid']]['image_url']==r['plate_url']
+            assert (not x['description'])==(r['category']=='Uncaptioned' or r['handle'].endswith('/74072'))
+            assert r['assessment'] in ('Strong','Probable')
+            assert bool(r['smyrna_candidate'])==(r['strzygowski_row'] in ('25','26','27'))
+    assert [r['handle'][-5:] for r in sequence if r['category']=='Recheck']==[str(i) for i in range(74070,74075)]
+    print(len(assigned),'Joshua photographs, 4 comparative gaps and',len(sources),'Vatican folio sides checked.')
     links=read('links')
     assert len({(r['handle'],r['occurrence']) for r in links})==len(links)
     for r in links+read('leads'):
@@ -59,6 +85,7 @@ def validate():
 def export():
     db=sqlite3.connect(root/'smyrna.sqlite')
     with db:
+        db.execute('DROP VIEW IF EXISTS joshua_comparison')
         db.execute('DROP VIEW IF EXISTS folio_index')
         db.execute('DROP VIEW IF EXISTS historical_index')
         for f in (root/'data').glob('*.csv'):
@@ -70,6 +97,11 @@ def export():
             db.executemany(f'INSERT INTO "{name}" VALUES ('+','.join('?'*len(rows[0]))+')',[tuple(r.values()) for r in rows])
         db.execute('''CREATE VIEW folio_index AS SELECT i.shelfmark,e.folio,e.occurrence,e.incipit,e.location_note,e.url as verse_url,l.status,l.label,l.observation,b.handle,b.url as photo_url FROM epigrams e JOIN inventory i USING(diktyon) LEFT JOIN links l USING(occurrence) LEFT JOIN bologna b USING(handle)''')
         db.execute('''CREATE VIEW historical_index AS SELECT c.*,i.pinakes,i.source_note FROM catalogue c LEFT JOIN inventory i USING(shelfmark) ORDER BY CAST(c.position AS INTEGER)''')
+        db.execute("""CREATE VIEW joshua_comparison AS SELECT j.*,b.reference AS bologna_passage,
+                   b.description AS bologna_description, r.label AS previous_label
+                   FROM joshua j LEFT JOIN bologna b USING(handle) LEFT JOIN review r USING(handle)
+                   ORDER BY CAST(j.position AS INTEGER)""")
+        assert db.execute('select count(*) from joshua_comparison').fetchone()[0]==18
         assert db.execute('select count(*) from historical_index where pinakes is null').fetchone()[0]==9
         assert db.execute('select count(*) from folio_index where status is not null').fetchone()[0]==len(read('links'))
     db.close()

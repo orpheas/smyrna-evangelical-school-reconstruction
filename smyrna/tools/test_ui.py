@@ -34,8 +34,20 @@ with sync_playwright() as p:
  for n,q in [(74012,'26850'),(74015,'Folio unknown'),(74052,'219r (?)'),(73975,'Withdrawn'),(74049,'26902'),(74080,'Manasseh')]:
   page.evaluate(f'photo({n})');check(q)
  page.evaluate("go(5)");page.get_by_text('Next →').click();assert 'A-22' in page.locator('#results').inner_text()
+ page.evaluate('go(6)')
+ assert page.locator('.sequence').count()==14 and page.locator('.vacancy').count()==4
+ page.get_by_role('button',name='Recheck 5').click()
+ assert page.locator('.sequence').count()==5
+ page.locator('.sequence img').last.click()
+ check('εἴκοσι')
+ page.evaluate("go(2,'Gezer')")
+ count(1)
+ page.locator('.plate button').first.click()
+ assert page.locator('#inner a[href$="/0575"]').count()==1
+ page.get_by_role('button',name='View sequence').click()
+ assert page.locator('#s74079').is_visible()
  page.set_viewport_size(dict(width=375,height=790))
- for t in range(6):
+ for t in range(7):
   page.evaluate(f'go({t})')
   assert page.evaluate('document.documentElement.scrollWidth')<=375,t
  print('UI OK',errors);assert not errors
