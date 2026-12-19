@@ -10,6 +10,10 @@ This project brings together a nineteenth-century catalogue, photographs and Gre
 
 Bologna photograph 74062 preserves two scenes on the lower register of Smyrna A-01, folio 224r. The [illustrated note](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/field-notes/folio-224r.html) compares the full photograph with a folio-labelled reproduction, identifies five Zeri inventory numbers and revisits the unnumbered photograph 74081.
 
+## Research note · Folio anchors
+
+Strzygowski’s plate XXXII labels three Smyrna miniatures that match Bologna photographs: 73862 (4v, day and night), 73868 (8v, creation of Adam) and 73869 (9r, Adam rises). The lead placing the firmament, 73863, on 4v is corrected. In Joshua, the 1899 table and Ghent’s verses for 234r–234v both put Smyrna three leaves ahead of Vat. gr. 747 across leaves 229–234. That alignment proposes folios 229r–233r for mounts 300–310, including 232v for the capture of Gezer (74079) and 233r for the daughters of Zelophehad (74080). The side of the Numbers 15 stoning (74015) stays open. Neither Vatican copy tracks Smyrna leaf for leaf there. See the [illustrated note](https://orpheas.github.io/smyrna-evangelical-school-reconstruction/field-notes/folio-anchors.html).
+
 ## The Joshua photographs in edition 03
 
 In photograph 74079 the words *Φαραὼ ἐν φερνῇ* appear immediately above the siege. Greek Joshua 16:10 describes Pharaoh taking Gezer and giving it to his daughter as a dowry. Compare the mounted attack in [Vatican 746, fol. 459r](https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0575) and [Vatican 747, fol. 229v](https://digi.vatlib.it/view/MSS_Vat.gr.747/0391). Both images precede the petition about land in Manasseh. This identifies the episode with considerable confidence. The Smyrna leaf number remains open.
