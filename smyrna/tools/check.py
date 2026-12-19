@@ -54,6 +54,18 @@ def validate():
             assert r['smyrna_candidate']==str(int(leaf)+offset)+rest,(r['handle'],r['smyrna_candidate'])
     assert [r['handle'][-5:] for r in sequence if r['category']=='Recheck']==[str(i) for i in range(74070,74075)]
     print(len(assigned),'Joshua photographs, 4 comparative gaps and',len(sources),'Vatican folio sides checked.')
+    # Buberl's 1908 negatives in Vienna carry their own folio labels.
+    vienna=index(read('vienna'),'onb_id')
+    assert len(vienna)==44 and len(index(vienna.values(),'catalogue_folio'))==44
+    for v in vienna.values():
+        assert v['record'].endswith(v['onb_id']) and v['preview'].endswith(v['onb_id'])
+        assert bool(v['handle'])==bool(v['note'])
+        assert v['folio']==v['catalogue_folio'] or v['handle'],v['onb_id']
+        if v['handle']:
+            assert v['handle'] in photos
+            if v['handle'] in assigned:
+                assert assigned[v['handle']]['smyrna_candidate'].split()[0]==v['folio'],v['handle']
+    print(len(vienna),'Vienna negatives,',sum(bool(v['handle']) for v in vienna.values()),'matched to Bologna photographs.')
     links=read('links')
     assert len({(r['handle'],r['occurrence']) for r in links})==len(links)
     for r in links+read('leads'):

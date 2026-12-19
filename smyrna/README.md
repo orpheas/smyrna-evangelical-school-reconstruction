@@ -35,6 +35,7 @@ We compared visible inscriptions and scenes with Ghent’s Database of Byzantine
 - review.csv holds an editorial reading for each blank Bologna description. A missing mount is left blank. links.csv can assign two separate mounts to one photo. withdrawn.csv preserves the old rejected match.
 - verse_pages.csv connects eight Γ-02 DBBE openings to printed pages 50–54. Ghent cites that same catalogue as its source. These links trace dependence.
 - references.csv records hashes for both primary PDFs and 63 DBBE occurrence records. plate_citations.csv gives 51 pointers to Weitzmann and Bernabò in the DBBE records. Plate numbers come from metadata. The 1999 plates still need direct comparison. The 1899 plates in the evidence PDF were inspected separately.
+- vienna.csv lists Paul Buberl's 44 negatives at the Austrian National Library with their catalogued folio, record and preview links. Folio corrects a catalogue slip where the content and record order require it. Handle and note record a match to a Bologna photograph.
 - b08_pages.csv maps manuscript numbers to corrected page numbers from Strzygowski p. 3. No conversion to folios is implied.
 
 - inventory.csv contains the Pinakes bibliography and collection crosswalk. The source label and cross-reference notes are preserved. Page ranges are text.
@@ -78,7 +79,7 @@ The optional citations.py needs Beautiful Soup 4 and cached HTML named by occurr
 
 1. Find a securely labelled print of 228v. The two Vatican copies (linked from photo 74081) show the same subject with different framing and writing. Inspect the curious transition from mount 294 to mount 300. The annotation on 74070 says that 295–299 are missing in the codex. It does not assign a number to 74081.
 2. Locate a second 1877 scan with pages 6–7. Check the different leaf counts for A-01. For B-08, seek wider prints or original negatives that might include the final line. Follow the bibliography on three photographic sets in [Stephan-Kaissis, note 8](https://archiv.ub.uni-heidelberg.de/propylaeumdok/5698/1/Stephan_Kaissis_Well%20speaks%20the%20Physiologus_2023.pdf).
-3. Test the Joshua alignment for leaves 229–233. Any print of mounts 300–310 with a written folio number would confirm or break it. Seek plate 928 in Weitzmann and Bernabò to place the Numbers 15 stoning (74015) on 162r, 162v or 163r.
+3. Match the remaining Vienna negatives in vienna.csv to Bologna photographs. Each carries its own folio label. Four are matched so far: 162r, 229r, 229v (catalogued as 299v) and 232v.
 4. Reconcile physical prints, mounts, digital objects and scenes separately. See [Calanna on 329 prints](https://intreccidarte.unibo.it/article/view/3975). A count difference alone does not establish a loss.
 
 ## Attribution and use
