@@ -66,6 +66,24 @@ def validate():
             if v['handle'] in assigned:
                 assert assigned[v['handle']]['smyrna_candidate'].split()[0]==v['folio'],v['handle']
     print(len(vienna),'Vienna negatives,',sum(bool(v['handle']) for v in vienna.values()),'matched to Bologna photographs.')
+    # Pencilled mount numbers, read from the archived previews.
+    from order import side
+    mounts=index(read('mounts'),'handle')
+    assert all(h in photos and photos[h]['uuid'] in plates for h in mounts)
+    def mkey(m):
+        a=m.split('-'); n=a[0].replace('bis','.5').replace('a','.1').replace('b','.2')
+        assert len(a)==1 or int(a[1])==int(a[0])+1,m
+        return float(n)
+    keys=sorted(map(mkey,(r['mount'] for r in mounts.values())))
+    assert len(set(keys))==len(keys)==152
+    covered={n for r in mounts.values() for n in range(int(mkey(r['mount'])),int(r['mount'].split('-')[-1].rstrip('abis'))+1)}
+    assert sorted(set(range(144,311))-covered)==[211,286,287,290,291,295,296,297,298,299]
+    for n in ('joshua','links','review','withdrawn'):
+        for r in read(n):
+            if r['mount']: assert r['mount'] in mounts[r['handle']]['mount'].split('-')+[mounts[r['handle']]['mount']],(n,r['handle'])
+    anchors=sorted((mkey(mounts[v['handle']]['mount']),v['folio']) for v in vienna.values() if v['folio'] and v['handle'] in mounts)
+    assert len(anchors)==20 and all(side(a[1])<side(b[1]) for a,b in zip(anchors,anchors[1:]))
+    print(len(mounts),'mounted photographs; the',len(anchors),'Vienna folios among them run in mount order.')
     links=read('links')
     for x in links:
         for v in vienna.values():
