@@ -217,6 +217,11 @@ def validate():
     assert sum(r['metaphrastic']!='no' for r in men)==16 and {r['ehrhard_page'] for r in men}=={'161','162','163'}
     assert all(r['url'].endswith('/page/n'+str(int(r['ehrhard_page'])+3)+'/mode/1up') for r in men) and '82 texts' in cat['A-04']['note']
     print(len(men),'commemorations reconstructed for A-04 from Ehrhard;',sum(r['metaphrastic']!='no' for r in men),'draw on the Metaphrast.')
+    # Calanna 2013: Zeri inventory numbers of prints she reproduces. Inventory runs with the mount number (+4151/4152).
+    zi=index(read('zeri_inventory'),'zeri_inventory')
+    assert all(r['mount']==mounts.get(r['handle'],{}).get('mount','') for r in zi.values() if r['handle'])
+    assert all(int(k)-int(r['mount'].split('-')[0]) in (4151,4152) for k,r in zi.items() if r['mount'])
+    assert all(r['handle'] in photos for r in zi.values() if r['handle'])
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']
