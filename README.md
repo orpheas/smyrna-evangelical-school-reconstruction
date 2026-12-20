@@ -48,6 +48,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [Princeton Index records](smyrna/data/princeton_index.csv) | 257 Index of Medieval Art records of the Octateuch, giving a folio for each of Hesseling's 334 illustrations |
 | [Index matches](smyrna/data/index_matches.csv) | Each of the 294 Bologna photographs matched by subject to the Index page that shows its scene |
 | [A-04 menologion](smyrna/data/a04_menologion.csv) | The 58 commemorations, September to December, of the menologion A-04 as Ehrhard reconstructs them from the 1877 description; 16 draw on Symeon Metaphrastes |
+| [Rahlfs 1914](smyrna/data/rahlfs.csv) | The two Smyrna books in Rahlfs’s register of Greek Old Testament manuscripts: A-01, the Octateuch catena, as 716, and A-31, Niketas’s catena on Job, as 717 |
 | [Zeri inventory](smyrna/data/zeri_inventory.csv) | Five Fototeca Zeri inventory numbers from Calanna 2013, four matched to Bologna records and mounts; inventory numbers run in print order with the mount numbers (booklet XIII: mounts 210–229, inventory 4363–4380) |
 | [INTF Liste](smyrna/data/liste.csv) | The three Gospel books that Münster’s Liste registers for the school, Γ-01, Γ-02 and Γ-05, as Gregory–Aland 1257–1259, with von Soden’s numbers and the 1908 shelfmarks from Gregory; the fourth, Γ-28, has no number |
 | [Ouspensky 1907](smyrna/data/ouspensky.csv) | The 394 rows of Ouspensky’s table of the Smyrna, Seraglio and Vatopedi miniatures, with the Smyrna folio of 362 |
