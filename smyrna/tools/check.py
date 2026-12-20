@@ -95,7 +95,7 @@ def validate():
     folios=[(okey(v['handle']),v['folio'],'Vienna') for v in vienna.values() if v['folio'] and okey(v['handle'])]
     folios+=[(okey(r['handle']),r['folio'],'Strzygowski') for r in plates_1899.values() if r['handle']]
     folios.sort()
-    assert len(folios)==46 and all(side(a[1])<side(b[1]) for a,b in zip(folios,folios[1:])),folios
+    assert len(folios)==47 and all(side(a[1])<side(b[1]) for a,b in zip(folios,folios[1:])),folios
     ranged=[h for h in list(mounts)+genesis if okey(h) not in {a[0] for a in folios}]
     print(len(folios),'Vienna and Strzygowski folios run in codex order; they bound',len(ranged),'more photographs.')
     # Hesseling 1909 illustration numbers, as cited with folios by Kominko 2013.
@@ -155,6 +155,8 @@ def validate():
     assert len(millet)==29 and all(r['url'].endswith('/'+k) and r['image'].split('B8.')[1][:3].lstrip('0')==r['page'] for k,r in millet.items())
     corr={int(r['corrected_page']) for r in pag.values()}
     assert pag['163']['corrected_page']==millet['52260']['page'] and '26922' in millet['52260']['note'] and '26922' in ep
+    assert {k for k,r in millet.items() if r['copy_of_plate']}=={'52244','52248'} and all(r['strzygowski_plate'] for r in millet.values() if r['copy_of_plate'])
+    assert len({r['page'] for r in millet.values() if not r['strzygowski_plate']})==12
     print(len(millet),'Millet photographs of B-08;',len([r for r in millet.values() if int(r['page']) in corr]),'fall in the paginated quires.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
