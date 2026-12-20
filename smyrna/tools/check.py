@@ -211,6 +211,12 @@ def validate():
     assert {k:(r['von_soden'],r['shelfmark_1908']) for k,r in ga.items()}=={'Γ-01':('ε 1104','Γ′ 2'),'Γ-02':('ε 1307','Γ′ 1'),'Γ-05':('','')}  # Gregory 1908, p. 353
     assert all(r['von_soden'] in cat[k]['note'] for k,r in ga.items() if r['von_soden'])
     print(len(ga),'Gospel books carry Gregory–Aland numbers in the INTF Liste.')
+    # Ehrhard, Ueberlieferung III.1, pp. 160-163: the commemorations of A-04 (siglum N), September to December.
+    men=read('a04_menologion')
+    assert [int(r['order']) for r in men]==list(range(1,59)) and men[0]['day']=='1 Sept' and men[-1]['commemoration']=='Melania of Rome'
+    assert sum(r['metaphrastic']!='no' for r in men)==16 and {r['ehrhard_page'] for r in men}=={'161','162','163'}
+    assert all(r['url'].endswith('/page/n'+str(int(r['ehrhard_page'])+3)+'/mode/1up') for r in men) and '82 texts' in cat['A-04']['note']
+    print(len(men),'commemorations reconstructed for A-04 from Ehrhard;',sum(r['metaphrastic']!='no' for r in men),'draw on the Metaphrast.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']

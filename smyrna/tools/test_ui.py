@@ -40,6 +40,7 @@ with sync_playwright() as p:
  page.evaluate("entry('S.N.')");check('Unnumbered');page.evaluate("entry('B-64')");check('Not in the Pinakes export')
  page.evaluate("entry('Γ-05')");check('Gregory–Aland 1259');assert page.locator('#inner a[href*="ntvmr.uni-muenster.de/liste?docID=31259"]').count()==1;page.keyboard.press('Escape')
  page.evaluate("go(5)");page.fill('#query','GA 1257');page.wait_for_timeout(300);assert 'Γ-01' in page.locator('#results').inner_text() and page.locator('#results article').count()==1;page.fill('#query','')
+ page.evaluate("entry('A-04')");assert page.locator('#inner table.men tr').count()==58;check('Melania of Rome');page.keyboard.press('Escape')
  page.evaluate("entry('B-08')");assert page.locator('#inner a[href*="ima.princeton.edu"]').count()==29;page.keyboard.press('Escape')
  page.goto(page.url.split('#')[0]+'#joshua');page.reload();assert page.locator('.sequence').count()==14
  page.evaluate('go(6)')
