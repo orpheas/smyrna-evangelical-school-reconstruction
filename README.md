@@ -38,7 +38,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [1877 inventory](smyrna/data/catalogue.csv) | 143 numbered entries with short English descriptions |
 | [Bologna records](smyrna/data/bologna.csv) | 294 photographs indexed |
 | [Editorial observations](smyrna/data/review.csv) | 36 records with blank source descriptions |
-| [Photograph and verse comparisons](smyrna/data/links.csv) | 44 proposed links across 40 photographs |
+| [Photograph and verse comparisons](smyrna/data/links.csv) | 45 proposed links across 41 photographs |
 | [Vienna negatives](smyrna/data/vienna.csv) | 44 labelled 1908 negatives, 40 matched to Bologna photographs |
 | [Research database](smyrna/smyrna.sqlite) | SQLite tables and views |
 

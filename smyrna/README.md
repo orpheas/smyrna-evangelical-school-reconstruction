@@ -22,11 +22,11 @@ The Harvard scan skips printed pages 6–7 and repeats 22–31. A-04 therefore r
 
 ## Findings and checks
 
-We compared visible inscriptions and scenes with Ghent’s Database of Byzantine Book Epigrams. Edition 01 proposed seven links. Edition 02 retains six, adds 38 and withdraws one. The resulting 44 proposals concern 40 photographs and 44 of 53 A-01 occurrences. Strong means the words and subject support the association. Probable signals an incomplete reading. These judgments await independent review. An uncertain folio is distinct from an uncertain identification.
+We compared visible inscriptions and scenes with Ghent’s Database of Byzantine Book Epigrams. Edition 01 proposed seven links. Edition 02 retains six, adds 38 and withdraws one. The withdrawn 109r verse has since been read on 73989, mount 202. The resulting 44 proposals concern 40 photographs and 44 of 53 A-01 occurrences. Strong means the words and subject support the association. Probable signals an incomplete reading. These judgments await independent review. An uncertain folio is distinct from an uncertain identification.
 
 - Bologna 74033 bears the opening of the verse about vows, DBBE 26869, despite a source description about Midian. Compare plate 1025.
 - Mount 230 links to DBBE 26855, which supplies no folio. The adjacent matches point to 161v and 163v. The surrounding text includes Numbers 15.39–40. Keep the missing location empty.
-- The previous assignment of 73975 to 109r reverses two subsequent locations. Paul Buberl’s Vienna negative labelled 95v shows this photograph. Reinspection did not confirm the words. The order script tests all pairs with readable mount and folio numbers. Consistency cannot establish identity.
+- The previous assignment of 73975 to 109r reverses two subsequent locations. Paul Buberl’s Vienna negative labelled 95v shows this photograph. Reinspection did not confirm the words. The verse is written beside Moses on 73989, mount 202, with Ghent’s line breaks. The order script tests all pairs with readable mount and folio numbers. Consistency cannot establish identity.
 - In B-08, corrected page 161 carries manuscript number 163. Strzygowski prints the seventh verse on p. 56. Plate XXV cuts it off. [DBBE 26922](https://dbbe.ugent.be/occurrences/26922) and [the critical text](https://dbbe.ugent.be/types/7396) record different levels of evidence. This reading is already in scholarship.
 
 ## Files and joins
