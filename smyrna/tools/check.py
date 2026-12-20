@@ -209,8 +209,8 @@ def validate():
     assert 'October 1259' in cat['A-01']['note'] and '(1260)' not in cat['A-01']['note'] and 'manuscript 717' in cat['A-31']['note']
     assert all(r['url'].startswith('https://archive.org/details/RalphsVerzeichnis/page/n32') for r in ra.values())
     wit=read('witnesses')
-    assert len(wit)==7 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=')) for r in wit)
-    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-1]['finding'] and 'no. 19' in wit[3]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
+    assert len(wit)==9 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
+    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-1]['finding'] and 'no. 19' in wit[3]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[6]['finding'] and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')
     hs=[x for r in dm for x in r['hautes_etudes'].split('; ') if x];nb=[x for r in dm for x in r['buberl'].split('; ') if x]
