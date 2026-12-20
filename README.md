@@ -41,6 +41,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [Photograph and verse comparisons](smyrna/data/links.csv) | 45 proposed links across 41 photographs |
 | [Vienna negatives](smyrna/data/vienna.csv) | 44 labelled 1908 negatives, 40 matched to Bologna photographs |
 | [Mount numbers](smyrna/data/mounts.csv) | Pencilled numbers on 152 mounted Bologna photographs, 144–310, in codex order |
+| [Hesseling numbers](smyrna/data/hesseling.csv) | 13 illustration numbers from Hesseling 1909, as cited by Kominko 2013, with the mounts they match |
 | [Research database](smyrna/smyrna.sqlite) | SQLite tables and views |
 
 The catalogue covers the main 1877 manuscript sequence. The total holdings in 1922 remain unknown. Proposed matches await independent review.
