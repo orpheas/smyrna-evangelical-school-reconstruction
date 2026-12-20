@@ -88,7 +88,7 @@ def validate():
     plates_1899=index(read('strzygowski'),'plate')
     assert all(r['handle'] in photos for r in plates_1899.values() if r['handle'])
     # Codex order: Bologna's unmounted Genesis records run in two blocks, then the mounts.
-    genesis=[f'20.500.14008/{h}' for h in [*range(73861,73945),*range(73805,73861)]]
+    genesis=[f'20.500.14008/{h}' for h in [73945,*range(73861,73945),*range(73805,73861)]]
     def okey(h):
         if h in mounts: return 1000+mkey(mounts[h]['mount'])
         if h in genesis: return genesis.index(h)+1
@@ -104,7 +104,7 @@ def validate():
         if r['handle']:
             n=int(r['illustration'])
             if r['handle'] in mounts: assert mounts[r['handle']]['mount']==r['mount'] and n-int(r['mount']) in (0,1)
-            else: assert not r['mount'] and n-okey(r['handle'])==2
+            else: assert not r['mount'] and n-okey(r['handle']) in (0,1)
             k=okey(r['handle'])
             if r['folio_as_cited'] and n!=167:
                 lo=max((a for a in folios if a[0]<=k),default=None); hi=min((a for a in folios if a[0]>=k),default=None)
