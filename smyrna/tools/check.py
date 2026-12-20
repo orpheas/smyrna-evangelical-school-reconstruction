@@ -208,6 +208,9 @@ def validate():
     assert {k:r['rahlfs_number'] for k,r in ra.items()}=={'A-01':'716','A-31':'717'} and all(k in cat for k in ra)
     assert 'October 1259' in cat['A-01']['note'] and '(1260)' not in cat['A-01']['note'] and 'manuscript 717' in cat['A-31']['note']
     assert all(r['url'].startswith('https://archive.org/details/RalphsVerzeichnis/page/n32') for r in ra.values())
+    wit=read('witnesses')
+    assert len(wit)==5 and all(r['shelfmark'] in cat and r['url'].startswith('https://archive.org/details/') for r in wit)
+    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'no. 19' in wit[2]['finding'] and 'Pococke' in cat['A-01']['note']
     ga=index(read('liste'),'shelfmark')
     assert {k:r['ga_number'] for k,r in ga.items()}=={'Γ-01':'1257','Γ-02':'1258','Γ-05':'1259'}
     assert all(r['diktyon']==cat[k]['diktyon'] and r['url'].endswith('='+r['liste_doc_id']) and r['liste_shelfmark'].startswith("G' "+str(int(k[2:]))+' ') for k,r in ga.items())

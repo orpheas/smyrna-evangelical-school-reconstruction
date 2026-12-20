@@ -38,6 +38,7 @@ with sync_playwright() as p:
  page.evaluate("go(5)");assert page.evaluate('location.hash')=='#collection'
  page.evaluate("go(1)");assert page.evaluate('location.hash')=='#collection'
  page.evaluate("entry('S.N.')");check('Unnumbered');page.evaluate("entry('B-64')");check('Not in the Pinakes export')
+ page.evaluate("entry('A-01')");check('walled-up niche')
  page.evaluate("entry('A-31')");check('numbers this book 717: Catena of Niketas on Job')
  page.evaluate("entry('Γ-05')");check('Gregory–Aland 1259');assert page.locator('#inner a[href*="ntvmr.uni-muenster.de/liste?docID=31259"]').count()==1;page.keyboard.press('Escape')
  page.evaluate("go(5)");page.fill('#query','GA 1257');page.wait_for_timeout(300);assert 'Γ-01' in page.locator('#results').inner_text() and page.locator('#results article').count()==1;page.fill('#query','')
