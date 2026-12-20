@@ -151,6 +151,11 @@ def validate():
     pag=index(read('b08_pages'),'manuscript_page')
     assert set(map(int,pag))==set(range(149,195))-{155,186}
     assert pag['163']['corrected_page']=='161' and len(index(pag.values(),'corrected_page'))==44
+    millet=index(read('millet'),'record')
+    assert len(millet)==29 and all(r['url'].endswith('/'+k) and r['image'].split('B8.')[1][:3].lstrip('0')==r['page'] for k,r in millet.items())
+    corr={int(r['corrected_page']) for r in pag.values()}
+    assert pag['163']['corrected_page']==millet['52260']['page'] and '26922' in millet['52260']['note'] and '26922' in ep
+    print(len(millet),'Millet photographs of B-08;',len([r for r in millet.values() if int(r['page']) in corr]),'fall in the paginated quires.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']

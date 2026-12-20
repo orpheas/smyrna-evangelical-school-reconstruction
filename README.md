@@ -44,6 +44,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [Mount numbers](smyrna/data/mounts.csv) | Pencilled numbers on 152 mounted Bologna photographs, 144–310, in codex order |
 | [Hesseling numbers](smyrna/data/hesseling.csv) | 13 illustration numbers from Hesseling 1909, as cited by Kominko 2013, with the photographs they match |
 | [Strzygowski plates](smyrna/data/strzygowski.csv) | Ten folio-labelled miniatures on his 1899 plates, nine matched to Bologna photographs |
+| [Millet photographs](smyrna/data/millet.csv) | 29 Gabriel Millet prints of the Physiologus (B-08) at Princeton, by page; one shows the verse line that plate XXV cuts off |
 | [Research database](smyrna/smyrna.sqlite) | SQLite tables and views |
 
 The catalogue covers the main 1877 manuscript sequence. The total holdings in 1922 remain unknown. Proposed matches await independent review.
