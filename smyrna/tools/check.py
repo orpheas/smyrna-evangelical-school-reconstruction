@@ -128,7 +128,7 @@ def validate():
     for i,(k,r) in enumerate(cat.items(),1):
         assert int(r['position'])==i and r['title']
         assert r['diktyon']==marks.get(k,{}).get('diktyon','')
-        assert r['scan'].endswith('#page='+r['pdf_page'])
+        assert r['scan'].endswith('#page='+r['pdf_page']) or '&pageno='+r['pdf_page']+'&' in r['scan']
         if r['diktyon']:assert marks[k]['pages'].split('-')[0]==r['start_page']
     assert len(set(cat)-set(marks))==9
     reviews=index(read('review'),'handle')
