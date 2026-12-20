@@ -151,6 +151,8 @@ def validate():
     pag=index(read('b08_pages'),'manuscript_page')
     assert set(map(int,pag))==set(range(149,195))-{155,186}
     assert pag['163']['corrected_page']=='161' and len(index(pag.values(),'corrected_page'))==44
+    exodus=[v['folio'] for v in vienna.values() if v['handle'] and mounts.get(v['handle'],{}).get('mount') in ('176','177')]
+    assert sorted(exodus)==['79r','80r'] and all(side('78v')<=side(f)<=side('81v') for f in exodus)  # Strzygowski p. 116: Exodus on 78v-81v
     millet=index(read('millet'),'record')
     assert len(millet)==29 and all(r['url'].endswith('/'+k) and r['image'].split('B8.')[1][:3].lstrip('0')==r['page'] for k,r in millet.items())
     corr={int(r['corrected_page']) for r in pag.values()}
