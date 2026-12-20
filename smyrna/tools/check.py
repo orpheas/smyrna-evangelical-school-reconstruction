@@ -82,7 +82,7 @@ def validate():
         for r in read(n):
             if r['mount']: assert r['mount'] in mounts[r['handle']]['mount'].split('-')+[mounts[r['handle']]['mount']],(n,r['handle'])
     anchors=sorted((mkey(mounts[v['handle']]['mount']),v['folio']) for v in vienna.values() if v['folio'] and v['handle'] in mounts)
-    assert len(anchors)==20 and all(side(a[1])<side(b[1]) for a,b in zip(anchors,anchors[1:]))
+    assert len(anchors)==21 and all(side(a[1])<side(b[1]) for a,b in zip(anchors,anchors[1:]))
     print(len(mounts),'mounted photographs; the',len(anchors),'Vienna folios among them run in mount order.')
     # Strzygowski's plates (1899) label Genesis and Numbers miniatures with folios.
     plates_1899=index(read('strzygowski'),'plate')
@@ -95,7 +95,7 @@ def validate():
     folios=[(okey(v['handle']),v['folio'],'Vienna') for v in vienna.values() if v['folio'] and okey(v['handle'])]
     folios+=[(okey(r['handle']),r['folio'],'Strzygowski') for r in plates_1899.values() if r['handle']]
     folios.sort()
-    assert len(folios)==47 and all(side(a[1])<side(b[1]) for a,b in zip(folios,folios[1:])),folios
+    assert len(folios)==48 and all(side(a[1])<side(b[1]) for a,b in zip(folios,folios[1:])),folios
     ranged=[h for h in list(mounts)+genesis if okey(h) not in {a[0] for a in folios}]
     print(len(folios),'Vienna and Strzygowski folios run in codex order; they bound',len(ranged),'more photographs.')
     # Hesseling 1909 illustration numbers, as cited with folios by Kominko 2013.
@@ -160,6 +160,21 @@ def validate():
     assert {k for k,r in millet.items() if r['copy_of_plate']}=={'52244','52248'} and all(r['strzygowski_plate'] for r in millet.values() if r['copy_of_plate'])
     assert len({r['page'] for r in millet.values() if not r['strzygowski_plate']})==12
     print(len(millet),'Millet photographs of B-08;',len([r for r in millet.values() if int(r['page']) in corr]),'fall in the paginated quires.')
+    # Princeton Index of Medieval Art: a folio for each of Hesseling's 334 illustrations.
+    pix=read('princeton_index')
+    hf={}
+    for r in pix:
+        for part in r['illustrations'].split(','):
+            a,_,b=part.partition('-'); a=a.rstrip('a')
+            for n in range(int(a),int(b or a)+1): hf.setdefault(n,r['folio'])
+    assert len(pix)==257 and sorted(hf)==list(range(1,335)) and all(side(hf[n])<=side(hf[n+1]) for n in range(1,334))
+    assert all(r['url'].endswith('='+r['system_number']) for r in pix)
+    assert {r['folio'] for r in plates_1899.values() if r['folio']}<={r['folio'] for r in pix}
+    assert {n for n,r in hess.items() if r['folio_as_cited'] and r['folio_as_cited']!=hf[int(n)]}=={'167','194'}
+    leaf=lambda f:f.rstrip('rv')
+    pairs=[(int(m),v['folio'],hf[int(m)]) for v in vienna.values() for m in [mounts.get(v['handle'],{}).get('mount','')] if v['folio'] and m.isdigit() and int(m)<=182 and m!='157']  # 157's folio comes from Hesseling
+    assert {m for m,a,b in pairs if leaf(a)!=leaf(b)}=={147} and {m for m,a,b in pairs if a!=b}=={147,169,176}
+    print(len(pix),'Princeton Index records place all 334 Hesseling illustrations;',sum(a==b for m,a,b in pairs),'of',len(pairs),'independent Vienna folios up to mount 182 match them exactly, 2 more by leaf.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']
