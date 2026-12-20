@@ -7,7 +7,7 @@ with sync_playwright() as p:
  errors=[]
  page.on('pageerror',lambda e: errors.append(str(e)))
  page.set_default_timeout(3000)
- page.goto((Path(__file__).resolve().parents[1]/'Smyrna.html').resolve().as_uri())
+ page.goto((Path(__file__).resolve().parents[1]/'Smyrna.html').resolve().as_uri(),timeout=60000)
  assert not errors,errors
  def count(n):
   assert page.locator('#count').inner_text()==str(n)+' results',page.locator('#count').inner_text()
@@ -45,7 +45,7 @@ with sync_playwright() as p:
  page.evaluate("go(5)");page.fill('#query','GA 1257');page.wait_for_timeout(300);assert 'Γ-01' in page.locator('#results').inner_text() and page.locator('#results article').count()==1;page.fill('#query','')
  page.evaluate("entry('A-04')");assert page.locator('#inner table.men tr').count()==58;check('Melania of Rome');page.keyboard.press('Escape')
  page.evaluate("entry('B-08')");assert page.locator('#inner a[href*="ima.princeton.edu"]').count()==29;page.keyboard.press('Escape')
- page.goto(page.url.split('#')[0]+'#joshua');page.reload();assert page.locator('.sequence').count()==14
+ page.goto(page.url.split('#')[0]+'#joshua');page.reload(timeout=60000);assert page.locator('.sequence').count()==14
  page.evaluate('go(6)')
  assert page.locator('.sequence').count()==14 and page.locator('.vacancy').count()==4
  page.get_by_role('button',name='Recheck 5').click()

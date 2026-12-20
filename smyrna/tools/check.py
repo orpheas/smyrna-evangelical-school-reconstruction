@@ -216,6 +216,7 @@ def validate():
     hs=[x for r in dm for x in r['hautes_etudes'].split('; ') if x];nb=[x for r in dm for x in r['buberl'].split('; ') if x]
     assert sorted(hs)==['H. %d'%i for i in range(752,775)] and len(nb)==len(set(nb))==58 and [r['section'] for r in dm].count('Kosmas')==25
     assert all(x.startswith('NB 102.') and 43<=int(x[-3:])<=107 for x in nb if x!='NB 112.044')  # as printed; the run 102.043-107 has no 102.044
+    assert millet['52247']['note'].startswith('Not B-08: this is the Octateuch (A-01), f. 8v') and '52247' in index(read('zeri_inventory'),'zeri_inventory')['4920']['note']
     mp={r['page'] for r in read('millet')}
     assert [r['hautes_etudes'] for r in dm if r['hautes_etudes'] and not mp&set(re.split(r'[;() ]+',r['page']))]==['H. 758','H. 765']  # no Princeton print
     print(len(nb),'Buberl and',len(hs),'Hautes Etudes negatives of B-08 in Demus’s table.')
