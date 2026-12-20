@@ -175,6 +175,21 @@ def validate():
     pairs=[(int(m),v['folio'],hf[int(m)]) for v in vienna.values() for m in [mounts.get(v['handle'],{}).get('mount','')] if v['folio'] and m.isdigit() and int(m)<=182 and m!='157']  # 157's folio comes from Hesseling
     assert {m for m,a,b in pairs if leaf(a)!=leaf(b)}=={147} and {m for m,a,b in pairs if a!=b}=={147,169,176}
     print(len(pix),'Princeton Index records place all 334 Hesseling illustrations;',sum(a==b for m,a,b in pairs),'of',len(pairs),'independent Vienna folios up to mount 182 match them exactly, 2 more by leaf.')
+    # Each photograph matched by subject to the Index page that describes it.
+    im=index(read('index_matches'),'handle')
+    assert set(im)==set(photos) and all(r['index_folio'] in {p['folio'] for p in pix} for r in im.values())
+    assert all(r['mount']==mounts.get(h,{}).get('mount','') for h,r in im.items())
+    assert {h[-5:] for h,r in im.items() if r['assessment']!='Match'}=={'73870','73872','73873'}
+    seq=sorted((okey(h),r['index_folio'],h[-5:]) for h,r in im.items() if okey(h))
+    back={(a[2],b[2]) for a,b in zip(seq,seq[1:]) if side(b[1])<side(a[1])}
+    assert back=={('73920','73921'),('73806','73807'),('74065','74066')},back  # 30r/30v, Bologna's 37v-38v, 226v/227r
+    known={**{v['handle']:v['folio'] for v in vienna.values() if v['folio'] and v['handle']},**{r['handle']:r['folio'] for r in plates_1899.values() if r['handle']}}
+    diff={h[-5:]:(f,im[h]['index_folio']) for h,f in known.items() if f!=im[h]['index_folio'] and not (f.endswith('b') and f[:-1]==leaf(im[h]['index_folio']))}
+    assert sorted(im[h]['index_folio'] for h,f in known.items() if f.endswith('b'))==['48r','57v']  # Vienna's b marks neither side
+    assert set(diff)=={'73921','74091','74098','74015','74062','74079'},diff
+    unused=sorted({p['folio'] for p in pix if side(p['folio'])<=side('233r')}-{r['index_folio'] for r in im.values()},key=side)
+    assert unused==['11v','227v'],unused  # 227v: the missing mounts 286-287
+    print(len(im),'photographs matched to Index pages; they run in codex order but for 3 reversals, and differ from',len(diff),'of',len(known),'Vienna and Strzygowski folios by one side.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']

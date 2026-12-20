@@ -46,6 +46,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [Strzygowski plates](smyrna/data/strzygowski.csv) | Ten folio-labelled miniatures on his 1899 plates, nine matched to Bologna photographs |
 | [Millet photographs](smyrna/data/millet.csv) | 29 Gabriel Millet prints of the Physiologus (B-08) at Princeton, by page; one shows the verse line that plate XXV cuts off |
 | [Princeton Index records](smyrna/data/princeton_index.csv) | 257 Index of Medieval Art records of the Octateuch, giving a folio for each of Hesseling's 334 illustrations |
+| [Index matches](smyrna/data/index_matches.csv) | Each of the 294 Bologna photographs matched by subject to the Index page that shows its scene |
 | [Research database](smyrna/smyrna.sqlite) | SQLite tables and views |
 
 The catalogue covers the main 1877 manuscript sequence. The total holdings in 1922 remain unknown. Proposed matches await independent review.
