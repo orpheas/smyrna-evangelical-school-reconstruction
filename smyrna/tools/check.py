@@ -190,6 +190,19 @@ def validate():
     unused=sorted({p['folio'] for p in pix if side(p['folio'])<=side('233r')}-{r['index_folio'] for r in im.values()},key=side)
     assert unused==['227v'],unused  # the missing mounts 286-287
     print(len(im),'photographs matched to Index pages; they run in codex order but for 5 reversals, and differ from',len(diff),'of',len(known),'Vienna and Strzygowski folios by one side.')
+    # Ouspensky 1907, pp. 182-189: Smyrna, Seraglio and Vatopedi folios for 394 subjects.
+    usp=read('ouspensky')
+    assert [int(r['number']) for r in usp]==list(range(1,395))
+    uf=[r['smyrna'] for r in usp if r['smyrna']]
+    assert len(uf)==362 and all(side(a)<=side(b) for a,b in zip(uf,uf[1:])) and uf[0]=='4r' and uf[-1]=='260r'
+    assert all(r['seraglio']=='' for r in usp[334:]) and sum(r['seraglio']=='unfilled' for r in usp)==21
+    pf={p['folio'] for p in pix}
+    assert sorted(pf-set(uf),key=side)==['2r','79v','174v','224v','227r','240v']
+    assert sorted(set(uf)-pf,key=side)==['10v','11r','13v','24v','65r','68r','69v','174r','219r','222v','226r','232v']
+    # Where Vienna or Strzygowski and the Index disagree by a side, Ouspensky has a picture on only one of the two in three cases.
+    verdict={k:[f for f in v if f in uf] for k,v in diff.items()}
+    assert {k:v[0] for k,v in verdict.items() if len(v)==1}=={'74098':'79r','74015':'162v','74062':'224r'},verdict
+    print(len(usp),'Ouspensky rows,',len(uf),'with a Smyrna folio; he lists pictures on',len(set(uf)),'pages and settles 3 of the',len(diff),'side conflicts.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']
