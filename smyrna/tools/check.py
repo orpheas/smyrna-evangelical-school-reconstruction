@@ -1,5 +1,5 @@
 """Audit the pilot and export a SQLite copy using the standard library."""
-import csv,sqlite3,hashlib,collections
+import csv,sqlite3,hashlib,collections,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 def read(n):
@@ -211,6 +211,14 @@ def validate():
     wit=read('witnesses')
     assert len(wit)==6 and all(r['shelfmark'] in cat and r['url'].startswith('https://archive.org/details/') for r in wit)
     assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-1]['finding'] and 'no. 19' in wit[2]['finding'] and 'Pococke' in cat['A-01']['note']
+    # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
+    dm=read('demus_b08')
+    hs=[x for r in dm for x in r['hautes_etudes'].split('; ') if x];nb=[x for r in dm for x in r['buberl'].split('; ') if x]
+    assert sorted(hs)==['H. %d'%i for i in range(752,775)] and len(nb)==len(set(nb))==58 and [r['section'] for r in dm].count('Kosmas')==25
+    assert all(x.startswith('NB 102.') and 43<=int(x[-3:])<=107 for x in nb if x!='NB 112.044')  # as printed; the run 102.043-107 has no 102.044
+    mp={r['page'] for r in read('millet')}
+    assert [r['hautes_etudes'] for r in dm if r['hautes_etudes'] and not mp&set(re.split(r'[;() ]+',r['page']))]==['H. 758','H. 765']  # no Princeton print
+    print(len(nb),'Buberl and',len(hs),'Hautes Etudes negatives of B-08 in Demus’s table.')
     ga=index(read('liste'),'shelfmark')
     assert {k:r['ga_number'] for k,r in ga.items()}=={'Γ-01':'1257','Γ-02':'1258','Γ-05':'1259'}
     assert all(r['diktyon']==cat[k]['diktyon'] and r['url'].endswith('='+r['liste_doc_id']) and r['liste_shelfmark'].startswith("G' "+str(int(k[2:]))+' ') for k,r in ga.items())
