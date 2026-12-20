@@ -84,19 +84,34 @@ def validate():
     anchors=sorted((mkey(mounts[v['handle']]['mount']),v['folio']) for v in vienna.values() if v['folio'] and v['handle'] in mounts)
     assert len(anchors)==20 and all(side(a[1])<side(b[1]) for a,b in zip(anchors,anchors[1:]))
     print(len(mounts),'mounted photographs; the',len(anchors),'Vienna folios among them run in mount order.')
+    # Strzygowski's plates (1899) label Genesis and Numbers miniatures with folios.
+    plates_1899=index(read('strzygowski'),'plate')
+    assert all(r['handle'] in photos for r in plates_1899.values() if r['handle'])
+    # Codex order: Bologna's unmounted Genesis records run in two blocks, then the mounts.
+    genesis=[f'20.500.14008/{h}' for h in [*range(73861,73945),*range(73805,73861)]]
+    def okey(h):
+        if h in mounts: return 1000+mkey(mounts[h]['mount'])
+        if h in genesis: return genesis.index(h)+1
+    folios=[(okey(v['handle']),v['folio'],'Vienna') for v in vienna.values() if v['folio'] and okey(v['handle'])]
+    folios+=[(okey(r['handle']),r['folio'],'Strzygowski') for r in plates_1899.values() if r['handle']]
+    folios.sort()
+    assert len(folios)==46 and all(side(a[1])<side(b[1]) for a,b in zip(folios,folios[1:])),folios
+    ranged=[h for h in list(mounts)+genesis if okey(h) not in {a[0] for a in folios}]
+    print(len(folios),'Vienna and Strzygowski folios run in codex order; they bound',len(ranged),'more photographs.')
     # Hesseling 1909 illustration numbers, as cited with folios by Kominko 2013.
     hess=index(read('hesseling'),'illustration')
     for r in hess.values():
-        assert bool(r['handle'])==bool(r['mount'])
         if r['handle']:
-            assert mounts[r['handle']]['mount']==r['mount'] and int(r['illustration'])-int(r['mount']) in (0,1)
-            k=mkey(r['mount'])
-            if r['folio_as_cited'] and r['illustration']!='167':
-                lo=max((a for a in anchors if a[0]<k),default=None); hi=min((a for a in anchors if a[0]>k),default=None)
-                assert (not lo or side(lo[1])<=side(r['folio_as_cited'])) and (not hi or side(r['folio_as_cited'])<=side(hi[1])),r['illustration']
+            n=int(r['illustration'])
+            if r['handle'] in mounts: assert mounts[r['handle']]['mount']==r['mount'] and n-int(r['mount']) in (0,1)
+            else: assert not r['mount'] and n-okey(r['handle'])==2
+            k=okey(r['handle'])
+            if r['folio_as_cited'] and n!=167:
+                lo=max((a for a in folios if a[0]<=k),default=None); hi=min((a for a in folios if a[0]>=k),default=None)
+                assert (not lo or side(lo[1])<=side(r['folio_as_cited'])) and (not hi or side(r['folio_as_cited'])<=side(hi[1])),n
     f=[r['folio_as_cited'] for r in sorted(hess.values(),key=lambda r:int(r['illustration'])) if r['folio_as_cited'] and r['illustration']!='167']
     assert all(side(a)<=side(b) for a,b in zip(f,f[1:]))
-    print(sum(bool(r['handle']) for r in hess.values()),'Hesseling illustrations matched to mounts; their cited folios fit the Vienna bounds, except the flies.')
+    print(sum(bool(r['handle']) for r in hess.values()),'Hesseling illustrations matched to photographs; their cited folios fit, except the flies.')
     links=read('links')
     for x in links:
         for v in vienna.values():
