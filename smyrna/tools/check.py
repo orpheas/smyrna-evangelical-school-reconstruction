@@ -208,6 +208,8 @@ def validate():
     assert {k:r['ga_number'] for k,r in ga.items()}=={'Γ-01':'1257','Γ-02':'1258','Γ-05':'1259'}
     assert all(r['diktyon']==cat[k]['diktyon'] and r['url'].endswith('='+r['liste_doc_id']) and r['liste_shelfmark'].startswith("G' "+str(int(k[2:]))+' ') for k,r in ga.items())
     assert all('Gregory–Aland '+r['ga_number'] in cat[k]['note'] for k,r in ga.items()) and 'no Gregory–Aland number' in cat['Γ-28']['note']
+    assert {k:(r['von_soden'],r['shelfmark_1908']) for k,r in ga.items()}=={'Γ-01':('ε 1104','Γ′ 2'),'Γ-02':('ε 1307','Γ′ 1'),'Γ-05':('','')}  # Gregory 1908, p. 353
+    assert all(r['von_soden'] in cat[k]['note'] for k,r in ga.items() if r['von_soden'])
     print(len(ga),'Gospel books carry Gregory–Aland numbers in the INTF Liste.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
