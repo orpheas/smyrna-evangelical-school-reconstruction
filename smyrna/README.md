@@ -2,7 +2,7 @@
 
 Research edition 03 · 18 December 2026 · Ευαγγελική Σχολή Σμύρνης
 
-Open Smyrna.html locally. This offline catalogue contains 243 photograph previews. The companion Smyrna-evidence.pdf gathers the photograph of the two visitors with six pages from a pre-1922 publication. The project is for noncommercial research.
+Open Smyrna.html locally. This offline catalogue contains 255 photograph previews. The companion Smyrna-evidence.pdf gathers the photograph of the two visitors with six pages from a pre-1922 publication. The project is for noncommercial research.
 
 ## The Joshua photographs in edition 03
 
@@ -41,7 +41,7 @@ We compared visible inscriptions and scenes with Ghent’s Database of Byzantine
 - inventory.csv contains the Pinakes bibliography and collection crosswalk. The source label and cross-reference notes are preserved. Page ranges are text.
 - profiles.csv adds sourced summaries on diktyon. Titles are editorial descriptions.
 - epigrams.csv links to DBBE occurrences via diktyon. Incipits are the opening words shown on the three Ghent manuscript pages, with marks of uncertainty. DBBE location notes are preserved separately. DBBE index entries can contain broken words and abbreviations.
-- bologna.csv uses the exact title filter in tools/fetch_bologna.py. The IIIF manifest links use the DSpace convention for enabled records. The 243 selected image requests were checked: 102 in edition 03, and 141 more added for the comparison with the Vienna negatives. tools/collect.py verified the licence and manifest title of each. Other manifest links remain untested. The title and description are kept separate from interpretive fields. All rows here concern A-01 according to Bologna.
+- bologna.csv uses the exact title filter in tools/fetch_bologna.py. The IIIF manifest links use the DSpace convention for enabled records. The 255 selected image requests were checked: 102 in edition 03, and 153 more added for the comparison with the Vienna negatives. tools/collect.py verified the licence and manifest title of each. Other manifest links remain untested. The title and description are kept separate from interpretive fields. All rows here concern A-01 according to Bologna.
 - plates.csv joins by uuid and gives the server image URL and digest for each JPEG. Each image filename uses the matching uuid.
 - links.csv connects occurrence to handle. leads.csv stores unconfirmed observations by handle. source_hashes.csv lists the Pinakes and Ghent input URLs and checksums for this run.
 - smyrna.sqlite includes the CSV tables and the folio_index and historical_index views. The database and HTML are generated from the CSVs. Edit the CSVs first.
