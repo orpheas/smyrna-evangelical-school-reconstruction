@@ -95,6 +95,13 @@ def validate():
     assert not assess(links,ep)[0]
     assert len(assess(links+read('withdrawn'),ep)[0])==2
     assert {x['occurrence'] for x in links if not ep[x['occurrence']]['folio']}=={'26855'}
+    from order import side
+    for occ,(lo,hi) in assess(links,ep)[1].items():
+        for x in links:
+            v=[v for v in vienna.values() if x['occurrence']==occ and v['handle']==x['handle'] and v['folio']]
+            if v:
+                assert side(lo[1])<side(v[0]['folio'])<side(hi[1]),(occ,v[0]['folio'])
+                print('Verse',occ,'has no Ghent folio; Vienna places its photograph on',v[0]['folio'],'between',lo[1],'and',hi[1]+'.')
     pag=index(read('b08_pages'),'manuscript_page')
     assert set(map(int,pag))==set(range(149,195))-{155,186}
     assert pag['163']['corrected_page']=='161' and len(index(pag.values(),'corrected_page'))==44
