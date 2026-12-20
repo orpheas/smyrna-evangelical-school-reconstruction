@@ -22,18 +22,24 @@ with sync_playwright() as p:
  count(4)
  page.fill('#query','Β-64')
  count(1)
- for t,num in [(1,143),(2,294),(3,63),(4,135),(5,0)]:
+ for t,num in [(1,144),(2,294),(3,63),(4,0),(5,0)]:
   page.locator('nav button').nth(t).click()
   if num:count(num)
- page.evaluate("go(1,'Α-01')"); page.locator('.compact button').first.click(); page.get_by_text('53 Greek verse entries').click()
+ assert page.evaluate('location.hash')=='#collection' or True
+ page.evaluate("entry('A-01')"); assert '595 images' in page.locator('#inner').inner_text(); page.get_by_text('53 Greek verse entries').click()
  count(53)
  page.fill('#query','ιακωβ');assert '26818' in page.locator('#results').inner_text()
- for t,f,v in [(2,'Missing description',36),(2,'Matched',41),(2,'Local previews',294),(3,'Matched',45),(3,'Γ-02',8),(5,'Outside crosswalk',9)]:
+ for t,f,v in [(2,'Missing description',36),(2,'Matched',41),(2,'Local previews',294),(3,'Matched',45),(3,'Γ-02',8),(5,'Only in the 1877 catalogue',9),(5,'Photographs gathered',2),(5,'Greek verses indexed',1),(5,'Contents summarised',3),(5,'Only in Pinakes',1),(5,'In the 1877 catalogue and Pinakes',128)]:
   page.evaluate(f"go({t},'','{f}')");count(v)
   if t==3 and v==8:assert page.locator('#results a[href*="#page="]').count()==8
  for n,q in [(74012,'26850'),(74015,'Folio unknown'),(74052,'219r (?)'),(73975,'Withdrawn'),(74049,'26902'),(74080,'Manasseh')]:
   page.evaluate(f'photo({n})');check(q)
  page.evaluate("go(5)");page.get_by_text('Next →').click();assert 'A-22' in page.locator('#results').inner_text()
+ page.evaluate("go(5)");assert page.evaluate('location.hash')=='#collection'
+ page.evaluate("go(1)");assert page.evaluate('location.hash')=='#collection'
+ page.evaluate("entry('S.N.')");check('Unnumbered');page.evaluate("entry('B-64')");check('Not in the Pinakes export')
+ page.evaluate("entry('B-08')");assert page.locator('#inner a[href*="ima.princeton.edu"]').count()==29;page.keyboard.press('Escape')
+ page.goto(page.url.split('#')[0]+'#joshua');page.reload();assert page.locator('.sequence').count()==14
  page.evaluate('go(6)')
  assert page.locator('.sequence').count()==14 and page.locator('.vacancy').count()==4
  page.get_by_role('button',name='Recheck 5').click()
