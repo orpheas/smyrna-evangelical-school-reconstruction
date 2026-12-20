@@ -26,7 +26,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 
 ## Explore the collection
 
-- Download [Smyrna.html](smyrna/Smyrna.html) and open it locally to search the catalogue and view 216 embedded photograph previews.
+- Download [Smyrna.html](smyrna/Smyrna.html) and open it locally to search the catalogue and view 231 embedded photograph previews.
 - Read [Smyrna-evidence.pdf](Smyrna-evidence.pdf) for a proposed identification of the two visitors before Joshua and comparisons with an 1899 study.
 - Consult [Smyrna-1877.pdf](Smyrna-1877.pdf) for the original catalogue digitized from the Harvard copy.
 - See the [research notes and rebuild guide](smyrna/README.md) for attribution, open questions, data definitions and reproducibility.
