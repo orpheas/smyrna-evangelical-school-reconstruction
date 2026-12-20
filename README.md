@@ -47,6 +47,7 @@ The [comparison sources](smyrna/data/joshua_sources.csv) give viewer links for 2
 | [Millet photographs](smyrna/data/millet.csv) | 29 Gabriel Millet prints of the Physiologus (B-08) at Princeton, by page; one shows the verse line that plate XXV cuts off |
 | [Princeton Index records](smyrna/data/princeton_index.csv) | 257 Index of Medieval Art records of the Octateuch, giving a folio for each of Hesseling's 334 illustrations |
 | [Index matches](smyrna/data/index_matches.csv) | Each of the 294 Bologna photographs matched by subject to the Index page that shows its scene |
+| [INTF Liste](smyrna/data/liste.csv) | The three Gospel books that Münster’s Liste registers for the school, Γ-01, Γ-02 and Γ-05, as Gregory–Aland 1257–1259; the fourth, Γ-28, has no number |
 | [Ouspensky 1907](smyrna/data/ouspensky.csv) | The 394 rows of Ouspensky’s table of the Smyrna, Seraglio and Vatopedi miniatures, with the Smyrna folio of 362 |
 | [Research database](smyrna/smyrna.sqlite) | SQLite tables and views |
 

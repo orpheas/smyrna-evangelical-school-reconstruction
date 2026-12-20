@@ -203,6 +203,12 @@ def validate():
     verdict={k:[f for f in v if f in uf] for k,v in diff.items()}
     assert {k:v[0] for k,v in verdict.items() if len(v)==1}=={'74098':'79r','74015':'162v','74062':'224r'},verdict
     print(len(usp),'Ouspensky rows,',len(uf),'with a Smyrna folio; he lists pictures on',len(set(uf)),'pages and settles 3 of the',len(diff),'side conflicts.')
+    # INTF Liste: the school's Gospel books with Gregory-Aland numbers. The fourth, G-28, has none.
+    ga=index(read('liste'),'shelfmark')
+    assert {k:r['ga_number'] for k,r in ga.items()}=={'Γ-01':'1257','Γ-02':'1258','Γ-05':'1259'}
+    assert all(r['diktyon']==cat[k]['diktyon'] and r['url'].endswith('='+r['liste_doc_id']) and r['liste_shelfmark'].startswith("G' "+str(int(k[2:]))+' ') for k,r in ga.items())
+    assert all('Gregory–Aland '+r['ga_number'] in cat[k]['note'] for k,r in ga.items()) and 'no Gregory–Aland number' in cat['Γ-28']['note']
+    print(len(ga),'Gospel books carry Gregory–Aland numbers in the INTF Liste.')
     assert len(index(read('plate_citations'),'occurrence'))==51
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']
