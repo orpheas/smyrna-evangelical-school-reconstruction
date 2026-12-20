@@ -28,7 +28,7 @@ with sync_playwright() as p:
  page.evaluate("go(1,'Α-01')"); page.locator('.compact button').first.click(); page.get_by_text('53 Greek verse entries').click()
  count(53)
  page.fill('#query','ιακωβ');assert '26818' in page.locator('#results').inner_text()
- for t,f,v in [(2,'Missing description',36),(2,'Matched',41),(2,'Local previews',255),(3,'Matched',45),(3,'Γ-02',8),(5,'Outside crosswalk',9)]:
+ for t,f,v in [(2,'Missing description',36),(2,'Matched',41),(2,'Local previews',267),(3,'Matched',45),(3,'Γ-02',8),(5,'Outside crosswalk',9)]:
   page.evaluate(f"go({t},'','{f}')");count(v)
   if t==3 and v==8:assert page.locator('#results a[href*="#page="]').count()==8
  for n,q in [(74012,'26850'),(74015,'Folio unknown'),(74052,'219r (?)'),(73975,'Withdrawn'),(74049,'26902'),(74080,'Manasseh')]:
