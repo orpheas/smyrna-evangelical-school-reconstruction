@@ -42,6 +42,11 @@ with sync_playwright() as p:
  page.evaluate("entry('A-31')");check('numbers this book 717: Catena of Niketas on Job')
  page.evaluate("entry('B-08')");check('Überreichung der Handschrift')
  page.evaluate("entry('A-01')");check('Photograph coverage by page');check('3 scenes have no known photograph');check('Joshua 10:12–27')
+ page.evaluate("entry('A-01')");inner=page.locator('#inner');assert inner.locator('details.scenes').count()==8 and inner.locator('details.scenes tr').count()==362
+ assert inner.locator('details.scenes a[href*="theindex.princeton.edu"]').count()==34 and inner.locator('details.scenes em').count()==4
+ assert '324 are in Bologna prints and 34 only' in inner.inner_text() and 'ill. 316, 317 (240v); ill. 327 (248v)' in inner.locator('#scenes-Judges').text_content()
+ inner.locator('#scenes-Numbers summary').click();inner.locator('#scenes-Numbers button').first.click();assert '74005' in page.locator('#kicker').inner_text();page.get_by_role('button',name='Back to the Numbers scenes').click()
+ assert inner.locator('#scenes-Numbers[open]').count()==1;page.keyboard.press('Escape')
  page.evaluate("entry('Γ-05')");check('Gregory–Aland 1259');assert page.locator('#inner a[href*="ntvmr.uni-muenster.de/liste?docID=31259"]').count()==1;page.keyboard.press('Escape')
  page.evaluate("go(5)");page.fill('#query','GA 1257');page.wait_for_timeout(300);assert 'Γ-01' in page.locator('#results').inner_text() and page.locator('#results article').count()==1;page.fill('#query','')
  page.evaluate("entry('A-04')");assert page.locator('#inner table.men tr').count()==58;check('Melania of Rome');page.keyboard.press('Escape')
@@ -63,5 +68,6 @@ with sync_playwright() as p:
  for t in range(7):
   page.evaluate(f'go({t})')
   assert page.evaluate('document.documentElement.scrollWidth')<=375,t
+ page.evaluate("sceneList('Exodus')");assert page.evaluate("document.querySelector('#inner').scrollWidth<=document.querySelector('#inner').clientWidth+1");page.keyboard.press('Escape')
  print('UI OK',errors);assert not errors
  b.close()
