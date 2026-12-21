@@ -226,8 +226,15 @@ def validate():
             for p in re.split(r'[,;]\s*',x['illustrations']):
                 m=re.match(r'\s*(\d+)\s*-\s*(\d+)',p)
                 if (m and n.isdigit() and int(m[1])<=int(n)<=int(m[2])) or p.strip()==n: return x['folio']
-    assert len(hn)==135 and {r['illustration'] for r in hn if pfolio(r['illustration'])!=r['folio']}=={'15','41','154','155','157','158','272'}
+    assert len(hn)==152 and {r['illustration'] for r in hn if pfolio(r['illustration'])!=r['folio']}=={'15','41','154','155','157','158','272'}
     assert all(any(p['hesseling']==r['illustration'] and p['folio'][:-1]==r['folio'][:-1] for p in pl) for r in hn if r['illustration'] in ('15','41','154','155','157','158'))  # 272: 221r in his list, 222r in the Index and Ouspensky
+    # Joshua compared scene by scene: every scene Ouspensky lists in Smyrna against the pictures themselves.
+    js=read('joshua_scenes'); ou={r['number']:r for r in read('ouspensky')}
+    assert [r['ouspensky'] for r in js]==[n for n in ou if 298<=int(n)<=345 and ou[n]['smyrna']] and all(r['folio']==ou[r['ouspensky']]['smyrna'] and r['seraglio']==ou[r['ouspensky']]['seraglio'] for r in js)
+    assert [r['ouspensky'] for r in js if r['basis']=='none']==['323','324','325'] and all(bool(r['photographs'])==(r['basis']=='print') and bool(r['hesseling'])==(r['basis']!='none') for r in js)
+    assert set(map(str,range(269,313)))-{n for r in js for n in r['hesseling'].split()}=={'285','306','307'}  # pictures Ouspensky's table does not number
+    jp={h[-5:] for h,r in im.items() if side('220v')<=side(r['index_folio'])<=side('233r')}
+    assert {h for r in js for h in r['photographs'].split('; ') if h}==jp and len(jp)==28
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']

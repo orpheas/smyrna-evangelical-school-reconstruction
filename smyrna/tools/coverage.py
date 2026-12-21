@@ -107,11 +107,14 @@ def build():
     # Pages checked against the prints (data/coverage_review.csv): most photographs show two or
     # more of Ouspensky's scenes in bands or panels of one picture.
     review = {x['folio']: x for x in read('coverage_review')}
+    # Verdict 'subject': the pictures themselves were compared, and the note replaces the one that
+    # only pairs numbers across the leaf.
+    subject = {f for f, x in review.items() if x['verdict'] == 'subject'}
     seen = lambda r: r['hes'] or r['bol'] or r['vie'] or r['str'] or r['oth']
     # A page with no photograph of its own may still be checked: its scene is photographed on a
     # neighbouring page where the other source places it (verdict 'elsewhere').
     need = {label(k) for k, r in rows.items() if short[k] and (seen(r) or note[k])}
-    assert need <= set(review) and all(x['verdict'] == 'elsewhere' for f, x in review.items() if f not in need), 'review every short page'
+    assert need <= set(review) and all(x['verdict'] in ('elsewhere', 'subject') for f, x in review.items() if f not in need), 'review every short page'
 
     order = [starts[b] for b in BOOKS]
     out = []
@@ -129,7 +132,7 @@ def build():
             status, short[k] = 'Possible gap; checked', len(r['ousp']) - int(review[label(k)]['scenes_seen'])
         elif short[k]:
             status = 'Fewer photographs than scenes'
-        elif not r['ousp'] and not note[k]:
+        elif not r['ousp'] and not note[k] and label(k) not in subject:
             status = 'Photographed; not in Ouspensky'
         else:
             status = 'Photographed'
@@ -141,7 +144,7 @@ def build():
             'bologna_prints': str(r['bol']), 'mounts': ' '.join(sorted(r['mounts'], key=lambda m: (int(re.match(r'\d+', m)[0]), m))),
             'vienna': ' '.join(r['vie']), 'strzygowski': ' '.join(r['str']), 'other': '; '.join(r['oth']),
             'status': status, 'unphotographed': str(short[k]),
-            'note': ' '.join(x for x in (note[k], review[label(k)]['observation'] if label(k) in review else '') if x),
+            'note': ' '.join(x for x in ('' if label(k) in subject else note[k], review[label(k)]['observation'] if label(k) in review else '') if x),
         })
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator='\r\n')
