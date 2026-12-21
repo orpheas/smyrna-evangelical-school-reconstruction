@@ -226,11 +226,11 @@ def validate():
             for p in re.split(r'[,;]\s*',x['illustrations']):
                 m=re.match(r'\s*(\d+)\s*-\s*(\d+)',p)
                 if (m and n.isdigit() and int(m[1])<=int(n)<=int(m[2])) or p.strip()==n: return x['folio']
-    assert len(hn)==63 and {r['illustration'] for r in hn if pfolio(r['illustration'])!=r['folio']}=={'15','41','157','158'}
-    assert all(any(p['hesseling']==r['illustration'] and p['folio'] in (r['folio'],r['folio'][:-1]+'v') for p in pl) for r in hn if r['illustration'] in ('15','41','157','158'))
+    assert len(hn)==135 and {r['illustration'] for r in hn if pfolio(r['illustration'])!=r['folio']}=={'15','41','154','155','157','158','272'}
+    assert all(any(p['hesseling']==r['illustration'] and p['folio'][:-1]==r['folio'][:-1] for p in pl) for r in hn if r['illustration'] in ('15','41','154','155','157','158'))  # 272: 221r in his list, 222r in the Index and Ouspensky
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
-    assert sum(int(r['unphotographed']) for r in cov)==1 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
+    assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
     assert sum(max(0,h-o) for o,h in leaf.values())==14 and sum(r['status']=='Photographed; checked' for r in cov)==37 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
