@@ -215,8 +215,8 @@ def validate():
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
     pl=read('a01_placements')
-    assert [r['mount'] for r in pl]==['','','153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount','')==r['mount'] and r['handle'] in im for r in pl)
-    assert [r['folio'] for r in pl if r['kind']=='moved']==['11r','24v','65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
+    assert [r['mount'] for r in pl]==['']*9+['153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount','')==r['mount'] and r['handle'] in im for r in pl)
+    assert [r['folio'] for r in pl if r['kind']=='moved']==['9v','11r','11r','24v','30r','30r','30v','30v','48r','65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
     assert all(v['folio']==r['folio'] for r in pl for v in vienna.values() if v['handle']==r['handle'])
     # Hesseling's own folio for each illustration (his Notice des peintures, read in snippet view): the
     # Princeton Index agrees except where one record groups illustrations from two pages.
@@ -235,12 +235,19 @@ def validate():
     assert set(map(str,range(269,313)))-{n for r in js for n in r['hesseling'].split()}=={'285','306','307'}  # pictures Ouspensky's table does not number
     jp={h[-5:] for h,r in im.items() if side('220v')<=side(r['index_folio'])<=side('233r')}
     assert {h for r in js for h in r['photographs'].split('; ') if h}==jp and len(jp)==28
+    # Genesis likewise. Two scenes have no Bologna print, only Hesseling's plate (seen as the Index's image).
+    gs=read('genesis_scenes'); gen=[r for r in read('coverage_a01') if r['book']=='Genesis']
+    assert [r['ouspensky'] for r in gs]==[n for n in ou if int(n)<=158 and ou[n]['smyrna']] and len(gs)==157 and all(r['folio']==ou[r['ouspensky']]['smyrna'] and r['seraglio']==ou[r['ouspensky']]['seraglio'] and r['hesseling'] for r in gs)
+    assert [r['ouspensky'] for r in gs if r['basis']!='print']==['13','86'] and all(bool(r['photographs'])==(r['basis']=='print') for r in gs)
+    assert {n for r in gen for n in r['hesseling'].split()}-{n for r in gs for n in r['hesseling'].split()}=={'1','18','52'}  # not numbered for Smyrna in Ouspensky's table
+    gp={h[-5:] for h,r in im.items() if side(r['index_folio'])<=side('63v')}
+    assert len(gp)==150 and gp-{h for r in gs for h in r['photographs'].split('; ') if h}=={'73945','73876','73911'}
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
-    assert sum(max(0,h-o) for o,h in leaf.values())==14 and sum(r['status']=='Photographed; checked' for r in cov)==37 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
+    assert sum(max(0,h-o) for o,h in leaf.values())==13 and sum(r['status']=='Photographed; checked' for r in cov)==36 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
     print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes at most lack a photograph.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')

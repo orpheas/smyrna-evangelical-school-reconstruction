@@ -17,6 +17,15 @@ BOOKS = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', '
 FIELDS = ['folio', 'book', 'ouspensky', 'ouspensky_scenes', 'hesseling', 'hesseling_count', 'subject',
           'bologna_prints', 'mounts', 'vienna', 'strzygowski', 'other', 'status', 'unphotographed', 'note']
 
+# Subjects of pages whose pictures differ from the Index's record after a01_placements.csv.
+SUBJECT = {
+    '11r': 'Adam: in Garden of Eden; Four Rivers of Paradise (Genesis 2:8-14)',
+    '11v': '',
+    '30r': 'Isaac promised; Abraham circumcising (Genesis 17:15-27)',
+    '30v': 'Abraham entertaining the Angels (Genesis 18:2-10)',
+    '48r': 'Shechemites circumcised and killed; Jacob at Altar; Death of Rachel (Genesis 34-35)',
+}
+
 
 def read(n):
     with open(DATA / f'{n}.csv', encoding='utf-8-sig', newline='') as f:
@@ -126,7 +135,7 @@ def build():
             status, short[k] = 'Photographed on another page; checked', 0
         elif not photographed and not note[k]:
             status = 'No known photograph'
-        elif short[k] and review[label(k)]['verdict'] == 'covered':
+        elif short[k] and review[label(k)]['verdict'] in ('covered', 'subject'):
             status, short[k] = 'Photographed; checked', 0
         elif short[k] and review[label(k)]['verdict'] == 'possible gap':
             status, short[k] = 'Possible gap; checked', len(r['ousp']) - int(review[label(k)]['scenes_seen'])
@@ -140,7 +149,7 @@ def build():
             'folio': label(k), 'book': book,
             'ouspensky': ' '.join(map(str, r['ousp'])), 'ouspensky_scenes': str(len(r['ousp'])),
             'hesseling': ' '.join(sorted(set(r['hes']), key=lambda n: (int(re.match(r'\d+', n)[0]), n))), 'hesseling_count': str(len(set(r['hes']))),
-            'subject': '; '.join(dict.fromkeys(r['subj'])),
+            'subject': SUBJECT.get(label(k), '; '.join(dict.fromkeys(r['subj']))),
             'bologna_prints': str(r['bol']), 'mounts': ' '.join(sorted(r['mounts'], key=lambda m: (int(re.match(r'\d+', m)[0]), m))),
             'vienna': ' '.join(r['vie']), 'strzygowski': ' '.join(r['str']), 'other': '; '.join(r['oth']),
             'status': status, 'unphotographed': str(short[k]),

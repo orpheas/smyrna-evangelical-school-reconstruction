@@ -9,10 +9,10 @@ handle,mount,index_folio,assessment,note
 20.500.14008/73867,,7r,Match,
 20.500.14008/73868,,8v,Match,
 20.500.14008/73869,,9r,Match,
-20.500.14008/73870,,11v,Match,"The same picture as the Index’s image of 11v, Adam alone among the trees, with the same heading and the same losses. Bologna catalogues it before the 9v photographs."
+20.500.14008/73870,,11v,Match,"The same picture as the Index’s image of 11v. The page is probably 9v: the heading is Genesis 1:26, and Ouspensky has Adam among the trees there (a01_placements.csv)."
 20.500.14008/73871,,9v,Match,
 20.500.14008/73872,,10r,Match,"The same picture as the second of the Index’s two images of 10r, the river in Eden, with the same losses."
-20.500.14008/73873,,9v,Match,"The same picture as one of the Index’s three images of 9v, almost entirely flaked, under the same heading."
+20.500.14008/73873,,9v,Match,"The same picture as one of the Index’s three images of 9v, almost entirely flaked. The page is probably 11r: the text over it is Genesis 2:8–9, after 2:6 on 10r (a01_placements.csv)."
 20.500.14008/73874,,10r,Match,
 20.500.14008/73875,,12v,Match,
 20.500.14008/73876,,12v,Match,
@@ -111,7 +111,7 @@ handle,mount,index_folio,assessment,note
 20.500.14008/73829,,46v,Match,
 20.500.14008/73830,,47r,Match,
 20.500.14008/73831,,47v,Match,
-20.500.14008/73832,,47v,Match,
+20.500.14008/73832,,47v,Match,The Index has it on 47v. Ouspensky quotes its caption for the first miniature of 48r (a01_placements.csv).
 20.500.14008/73833,,48r,Match,
 20.500.14008/73834,,48v,Match,
 20.500.14008/73835,,49r,Match,
