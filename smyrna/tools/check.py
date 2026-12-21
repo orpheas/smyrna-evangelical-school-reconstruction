@@ -216,10 +216,10 @@ def validate():
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
-    assert sum(int(r['unphotographed']) for r in cov)==11 and [r['folio'] for r in cov if r['status']=='No known photograph']==['11r','65r','68r','69v','232v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['125v','229r']
+    assert sum(int(r['unphotographed']) for r in cov)==10 and [r['folio'] for r in cov if r['status']=='No known photograph']==['11r','65r','68r','69v','232v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['125v','229r']
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
-    assert sum(max(0,h-o) for o,h in leaf.values())==17 and sum(r['status']=='Photographed; checked' for r in cov)==31
+    assert sum(max(0,h-o) for o,h in leaf.values())==17 and sum(r['status']=='Photographed; checked' for r in cov)==32 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
     print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes at most lack a photograph.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')
