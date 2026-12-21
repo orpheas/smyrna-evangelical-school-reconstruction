@@ -186,10 +186,10 @@ def validate():
     known={**{v['handle']:v['folio'] for v in vienna.values() if v['folio'] and v['handle']},**{r['handle']:r['folio'] for r in plates_1899.values() if r['handle']}}
     diff={h[-5:]:(f,im[h]['index_folio']) for h,f in known.items() if f!=im[h]['index_folio'] and not (f.endswith('b') and f[:-1]==leaf(im[h]['index_folio']))}
     assert sorted(im[h]['index_folio'] for h,f in known.items() if f.endswith('b'))==['48r','57v']  # Vienna's b marks neither side
-    assert set(diff)=={'73921','74091','74098','74015','74062','74079'},diff
+    assert set(diff)=={'73921','74091','74098','74015','74062','74079','73960'},diff  # 74079 and 73960: the Index groups them with the next page (a01_placements.csv)
     unused=sorted({p['folio'] for p in pix if side(p['folio'])<=side('233r')}-{r['index_folio'] for r in im.values()},key=side)
     assert unused==['227v'],unused  # the missing mounts 286-287
-    print(len(im),'photographs matched to Index pages; they run in codex order but for 5 reversals, and differ from',len(diff),'of',len(known),'Vienna and Strzygowski folios by one side.')
+    print(len(im),'photographs matched to Index pages; they run in codex order but for 5 reversals, and differ from',len(diff),'of',len(known),'Vienna and Strzygowski folios.')
     # Ouspensky 1907, pp. 182-189: Smyrna, Seraglio and Vatopedi folios for 394 subjects.
     usp=read('ouspensky')
     assert [int(r['number']) for r in usp]==list(range(1,395))
@@ -214,12 +214,16 @@ def validate():
     # Coverage of the Octateuch: tools/coverage.py derives coverage_a01.csv from the sources above.
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
+    pl=read('a01_placements')
+    assert [r['mount'] for r in pl]==['153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount')==r['mount'] and r['handle'] in im for r in pl)
+    assert [r['folio'] for r in pl if r['kind']=='moved']==['65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
+    assert all(v['folio']==r['folio'] for r in pl for v in vienna.values() if v['handle']==r['handle'])
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
-    assert sum(int(r['unphotographed']) for r in cov)==10 and [r['folio'] for r in cov if r['status']=='No known photograph']==['11r','65r','68r','69v','232v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['125v','229r']
+    assert sum(int(r['unphotographed']) for r in cov)==2 and [r['folio'] for r in cov if r['status']=='No known photograph']==['11r'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
-    assert sum(max(0,h-o) for o,h in leaf.values())==17 and sum(r['status']=='Photographed; checked' for r in cov)==32 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
+    assert sum(max(0,h-o) for o,h in leaf.values())==14 and sum(r['status']=='Photographed; checked' for r in cov)==37 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
     print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes at most lack a photograph.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')

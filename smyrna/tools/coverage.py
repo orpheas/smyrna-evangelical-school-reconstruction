@@ -46,6 +46,12 @@ def nums(s):
 def build():
     prin, ousp = read('princeton_index'), read('ouspensky')
     folio_of = {x['handle']: key(x['index_folio']) for x in read('index_matches')}
+    # Prints that Ouspensky's quoted Smyrna captions or his concordance put on another page than
+    # the Princeton Index record does (data/a01_placements.csv). Hesseling's number moves with them.
+    placed = {x['handle']: x for x in read('a01_placements') if x['kind'] == 'moved'}
+    moved_ill = {int(x['hesseling']): key(x['folio']) for x in placed.values()}
+    for h, x in placed.items():
+        folio_of[h] = key(x['folio'])
     mount_of = {x['handle']: x['mount'] for x in read('mounts')}
     rows = {}
 
@@ -59,7 +65,8 @@ def build():
     for x in prin:
         k = key(x['folio'])
         r = row(k)
-        r['hes'] += nums(x['illustrations'])
+        for n in nums(x['illustrations']):
+            row(moved_ill.get(n, k))['hes'].append(n)
         r['subj'].append(x['subject'])
         m = re.search(r'\((%s) \d' % '|'.join(BOOKS), x['subject'])
         if m:

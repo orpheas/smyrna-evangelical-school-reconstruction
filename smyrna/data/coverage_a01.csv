@@ -110,11 +110,11 @@ folio,book,ouspensky,ouspensky_scenes,hesseling,hesseling_count,subject,bologna_
 63r,Genesis,155,1,148,1,"Jacob: Burial, embalming (Genesis 50:2-3)",1,149,,,,Photographed,0,
 63v,Genesis,156 157 158,3,149 150 151,3,Jacob: Burial procession (Genesis 50:7-9),3,150 151a 151b,,,,Photographed,0,
 64r,Exodus,159,1,152,1,Moses: Birth (Exodus 2:1-2),1,152,,,,Photographed,0,
-64v,Exodus,160 161,2,153 154 155,3,Moses in Bulrushes (Exodus 2:4-6),3,153 154 155,,,,Photographed,0,
-65r,Exodus,162 163 164,3,,0,,0,,,,,No known photograph,3,
-66r,Exodus,165 166,2,156 157 158,3,Moses: Burning Bush (Exodus 3:2-4),3,156 157 158,10DAEAA1,,,Photographed,0,
-68r,Exodus,167,1,,0,,0,,,,,No known photograph,1,
-69v,Exodus,168 169,2,,0,,0,,,,,No known photograph,2,
+64v,Exodus,160 161,2,153,1,Moses in Bulrushes (Exodus 2:4-6),1,153,,,,Photographed; checked,0,"One print in two bands, the finding of Moses and his presentation to Pharaoh, captioned as Ouspensky quotes the Smyrna page."
+65r,Exodus,162 163 164,3,154 155,2,,2,154 155,,,,Photographed; checked,0,"One picture of Moses killing the Egyptian and a print in two bands, Moses driving off the shepherds and his coming to Jethro, captioned as Ouspensky quotes the Smyrna page."
+66r,Exodus,165 166,2,156,1,Moses: Burning Bush (Exodus 3:2-4),1,156,,,,Photographed; checked,0,"One print in two bands, the burning bush and Moses loosing his sandal, the two miniatures Ouspensky describes on this page."
+68r,Exodus,167,1,157,1,,1,157,10DAEAA1,,,Photographed,0,
+69v,Exodus,168 169,2,158,1,,1,158,,,,Photographed; checked,0,"One print in two bands, the angel meeting Moses with a sword (captioned as Ouspensky quotes the Smyrna page) and Zipporah circumcising her son."
 70r,Exodus,170 171 172,3,159 160,2,Aaron communicating with God (Exodus 4:27),2,159 160,,,,Photographed; checked,0,A print of two bands (Moses meets Aaron; Moses and Aaron before the elders) and a single picture of Moses and Aaron before Pharaoh.
 70v,Exodus,173,1,161,1,Afflictions in Egypt (Exodus 5:12-13),1,161,,,,Photographed,0,
 71v,Exodus,174 175,2,162,1,Afflictions in Egypt (Exodus 5:14-18),1,162,,,,Photographed; checked,0,Two bands: the Israelites before the taskmasters; the officers before Pharaoh.
@@ -163,7 +163,7 @@ folio,book,ouspensky,ouspensky_scenes,hesseling,hesseling_count,subject,bologna_
 118v,Leviticus,226 227,2,209,1,Offering of Herd (Leviticus 1:5-9),1,207,,,,Photographed; checked,0,Two bands: the offering of the herd at the altar; the priests at the altar fire.
 120v,Leviticus,228,1,210,1,Offering of Fowls (Leviticus 1:14),1,208,,,,Photographed,0,
 123r,Leviticus,229,1,211,1,Moses vesting Aaron (Leviticus 8:6-9),1,209,,,,Photographed,0,
-125v,Leviticus,230 231 232,3,212,1,Nadab and Abihu: Strange Fire (Leviticus 10:1-2),1,210,,,,Possible gap; checked,1,"Two bands of one picture, Nadab and Abihu struck by fire and Moses speaking to Aaron (Ouspensky 230–231, Seraglio 278v). His no. 232 matches a separate Seraglio picture (282r) and is not in the print; no neighbouring page has a spare picture."
+125v,Leviticus,230 231 232,3,212,1,Nadab and Abihu: Strange Fire (Leviticus 10:1-2),1,210,,,,Photographed; checked,0,"Two bands of one picture, Nadab and Abihu struck by fire and Moses speaking to Aaron (Ouspensky 230–231, Seraglio 278v). His table puts no. 232 here too (p. 186), but describing the Seraglio picture it stands for (282r, Leviticus 11) he says that the Vatopedi codex has it on 28v and the Smyrna codex does not have it (pp. 150–151), so the table entry looks like a slip."
 128r,Leviticus,233,1,213,1,"Law, Leper (Leviticus 13)",1,212,,,Zeri inv. 4364,Photographed,0,
 129v,Leviticus,234,1,214,1,"Law, Leper Cleansing (Leviticus 14:4)",1,213,,,,Photographed,0,
 132r,Leviticus,235,1,215,1,Moses communicating with God (Leviticus 15),1,214,,,,Photographed,0,
@@ -242,9 +242,9 @@ folio,book,ouspensky,ouspensky_scenes,hesseling,hesseling_count,subject,bologna_
 231r,Joshua,329 330,2,294 295,2,Distribution of Land (Joshua 14:6-12),2,305 306,,,,Photographed,0,
 231v,Joshua,331,1,296,1,Conquest (Joshua 15:15-17),1,307,,,,Photographed,0,
 232r,Joshua,332,1,297,1,Achsah and Othniel (Joshua 15:18),1,308,,,,Photographed,0,
-232v,Joshua,333,1,,0,,0,,,,,No known photograph,1,
-233r,Joshua,334 335,2,298 299,2,Pharaoh attacking Gezer (Joshua 16:10),2,309 310,10DAED1A,,,Photographed,0,
-233v,Joshua,336,1,300 301,2,Distribution of Land (Joshua 17:14-18),0,,10DAED23,,,Photographed,0,
+232v,Joshua,333,1,298,1,,1,309,10DAED1A,,,Photographed,0,
+233r,Joshua,334 335,2,299,1,Pharaoh attacking Gezer (Joshua 16:10),1,310,,,,Photographed,0,Hesseling places 1 of these scenes on 233v.
+233v,Joshua,336,1,300 301,2,Distribution of Land (Joshua 17:14-18),0,,10DAED23,,,Photographed,0,Ouspensky lists this scene on 233r.
 234r,Joshua,337 338,2,302 303,2,Distribution of Land (Joshua 18:10),0,,,,,Photographed,0,
 234v,Joshua,339 340,2,304 305 306,3,Distribution of Land (Joshua 18:19),0,,,,,Photographed,0,
 235r,Joshua,341,1,307 308,2,Cities of Refuge (Joshua 20),0,,,,,Photographed,0,
