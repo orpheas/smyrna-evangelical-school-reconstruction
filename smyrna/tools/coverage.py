@@ -108,7 +108,10 @@ def build():
     # more of Ouspensky's scenes in bands or panels of one picture.
     review = {x['folio']: x for x in read('coverage_review')}
     seen = lambda r: r['hes'] or r['bol'] or r['vie'] or r['str'] or r['oth']
-    assert set(review) == {label(k) for k, r in rows.items() if short[k] and (seen(r) or note[k])}, 'review every short page'
+    # A page with no photograph of its own may still be checked: its scene is photographed on a
+    # neighbouring page where the other source places it (verdict 'elsewhere').
+    need = {label(k) for k, r in rows.items() if short[k] and (seen(r) or note[k])}
+    assert need <= set(review) and all(x['verdict'] == 'elsewhere' for f, x in review.items() if f not in need), 'review every short page'
 
     order = [starts[b] for b in BOOKS]
     out = []
@@ -116,7 +119,9 @@ def build():
         r = rows[k]
         book = BOOKS[max(i for i, s in enumerate(order) if s <= k)]
         photographed = r['hes'] or r['bol'] or r['vie'] or r['str'] or r['oth']
-        if not photographed and not note[k]:
+        if short[k] and label(k) in review and review[label(k)]['verdict'] == 'elsewhere':
+            status, short[k] = 'Photographed on another page; checked', 0
+        elif not photographed and not note[k]:
             status = 'No known photograph'
         elif short[k] and review[label(k)]['verdict'] == 'covered':
             status, short[k] = 'Photographed; checked', 0

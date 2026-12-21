@@ -215,12 +215,12 @@ def validate():
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
     pl=read('a01_placements')
-    assert [r['mount'] for r in pl]==['153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount')==r['mount'] and r['handle'] in im for r in pl)
-    assert [r['folio'] for r in pl if r['kind']=='moved']==['65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
+    assert [r['mount'] for r in pl]==['','153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount','')==r['mount'] and r['handle'] in im for r in pl)
+    assert [r['folio'] for r in pl if r['kind']=='moved']==['11r','65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
     assert all(v['folio']==r['folio'] for r in pl for v in vienna.values() if v['handle']==r['handle'])
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
-    assert sum(int(r['unphotographed']) for r in cov)==2 and [r['folio'] for r in cov if r['status']=='No known photograph']==['11r'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
+    assert sum(int(r['unphotographed']) for r in cov)==1 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
     assert sum(max(0,h-o) for o,h in leaf.values())==14 and sum(r['status']=='Photographed; checked' for r in cov)==37 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
