@@ -1,5 +1,5 @@
 """Audit the pilot and export a SQLite copy using the standard library."""
-import csv,sqlite3,hashlib,collections,re
+import csv,sqlite3,hashlib,collections,re,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 def read(n):
@@ -211,6 +211,16 @@ def validate():
     wit=read('witnesses')
     assert len(wit)==9 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
     assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-1]['finding'] and 'no. 19' in wit[3]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[6]['finding'] and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
+    # Coverage of the Octateuch: tools/coverage.py derives coverage_a01.csv from the sources above.
+    import subprocess
+    assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
+    cov=read('coverage_a01')
+    assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
+    assert sum(int(r['unphotographed']) for r in cov)==44 and [r['folio'] for r in cov if r['status']=='No known photograph']==['11r','65r','68r','69v','232v']
+    leaf={}
+    for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
+    assert sum(max(0,h-o) for o,h in leaf.values())==17  # the template's surplus figure
+    print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes lack a Hesseling illustration on their leaf.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')
     hs=[x for r in dm for x in r['hautes_etudes'].split('; ') if x];nb=[x for r in dm for x in r['buberl'].split('; ') if x]
