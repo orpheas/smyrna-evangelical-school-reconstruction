@@ -255,6 +255,19 @@ def validate():
         assert {n for r in bk for n in r['hesseling'].split()}=={r['hesseling'] for r in ss if r['hesseling']}=={str(n) for n in range(h0,h1+1)}
         sp={r['photographs'] for r in ss if r['photographs']}
         assert len(sp)==prints and sp=={h[-5:] for h,r in im.items() if side(first)<=side(r['index_folio'])<=side(last)}
+    # Deuteronomy: 20 scenes in 16 prints. Judges and Ruth: only Hesseling's plates, seen in the Index.
+    ds=read('deuteronomy_scenes'); dp={r['photographs'] for r in ds}
+    assert len(dp)==16 and dp=={h[-5:] for h,r in im.items() if side('190r')<=side(r['index_folio'])<=side('219v')} and all(r['basis']=='print' for r in ds)
+    for name,a,b,h0,h1,extra in (('deuteronomy',278,297,253,268,set()),('judges',350,392,313,332,{'316','317','327'}),('ruth',393,394,333,334,set())):
+        ss=read(name+'_scenes'); bk=[r for r in read('coverage_a01') if r['book']==name.capitalize()]
+        assert [r['ouspensky'] for r in ss]==[n for n in ou if a<=int(n)<=b and ou[n]['smyrna']] and all(r['folio']==ou[r['ouspensky']]['smyrna'] and r['seraglio']==ou[r['ouspensky']]['seraglio'] for r in ss)
+        assert name=='deuteronomy' or all(r['basis']=='plate' and not r['photographs'] for r in ss)
+        used={n for r in ss for n in r['hesseling'].split()}; every={n for r in bk for n in r['hesseling'].split()}
+        assert every=={str(n) for n in range(h0,h1+1)} and every-used==extra and used<=every
+    # The whole Octateuch: every Smyrna number once, all but four with a picture that has been looked at.
+    al=[r for b in 'genesis exodus leviticus numbers deuteronomy joshua judges ruth'.split() for r in read(b+'_scenes')]
+    assert [r['ouspensky'] for r in al]==[n for n in ou if ou[n]['smyrna']] and len(al)==362
+    assert [sum(r['basis']==k for r in al) for k in ('print','plate','none')]==[324,34,4]
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
