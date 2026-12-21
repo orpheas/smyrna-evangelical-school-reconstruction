@@ -242,6 +242,11 @@ def validate():
     assert {n for r in gen for n in r['hesseling'].split()}-{n for r in gs for n in r['hesseling'].split()}=={'1','18','52'}  # not numbered for Smyrna in Ouspensky's table
     gp={h[-5:] for h,r in im.items() if side(r['index_folio'])<=side('63v')}
     assert len(gp)==150 and gp-{h for r in gs for h in r['photographs'].split('; ') if h}=={'73945','73876','73911'}
+    es=read('exodus_scenes'); exo=[r for r in read('coverage_a01') if r['book']=='Exodus']
+    assert [r['ouspensky'] for r in es]==[str(n) for n in range(159,226)] and all(r['folio']==ou[r['ouspensky']]['smyrna'] and r['seraglio']==ou[r['ouspensky']]['seraglio'] and r['basis']=='print' and r['photographs'] for r in es)
+    assert {n for r in exo for n in r['hesseling'].split()}=={n for r in es for n in r['hesseling'].split()}=={str(n) for n in range(152,209)}
+    ep={h for r in es for h in r['photographs'].split('; ')}
+    assert len(ep)==56 and ep=={h[-5:] for h,r in im.items() if side('64r')<=side(r['index_folio'])<=side('115v')}
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
