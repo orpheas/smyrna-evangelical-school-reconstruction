@@ -247,6 +247,14 @@ def validate():
     assert {n for r in exo for n in r['hesseling'].split()}=={n for r in es for n in r['hesseling'].split()}=={str(n) for n in range(152,209)}
     ep={h for r in es for h in r['photographs'].split('; ')}
     assert len(ep)==56 and ep=={h[-5:] for h,r in im.items() if side('64r')<=side(r['index_folio'])<=side('115v')}
+    # Leviticus and Numbers. No. 232 is in the table, but Ouspensky's text says Smyrna lacks the picture.
+    for name,a,b,h0,h1,first,last,prints in (('leviticus',226,239,209,219,'118v','141r',11),('numbers',240,277,220,252,'150r','182v',33)):
+        ss=read(name+'_scenes'); bk=[r for r in read('coverage_a01') if r['book']==name.capitalize()]
+        assert [r['ouspensky'] for r in ss]==[str(n) for n in range(a,b+1)] and all(r['folio']==ou[r['ouspensky']]['smyrna'] and r['seraglio']==ou[r['ouspensky']]['seraglio'] for r in ss)
+        assert [r['ouspensky'] for r in ss if r['basis']!='print']==(['232'] if name=='leviticus' else []) and all(bool(r['photographs'])==(r['basis']=='print') for r in ss)
+        assert {n for r in bk for n in r['hesseling'].split()}=={r['hesseling'] for r in ss if r['hesseling']}=={str(n) for n in range(h0,h1+1)}
+        sp={r['photographs'] for r in ss if r['photographs']}
+        assert len(sp)==prints and sp=={h[-5:] for h,r in im.items() if side(first)<=side(r['index_folio'])<=side(last)}
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
