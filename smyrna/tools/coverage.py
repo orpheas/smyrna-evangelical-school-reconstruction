@@ -37,9 +37,9 @@ def nums(s):
     for p in re.split(r'[,;]\s*', s or ''):
         m = re.match(r'\s*(\d+)\s*-\s*(\d+)', p)
         if m:
-            out += range(int(m[1]), int(m[2]) + 1)
-        elif re.match(r'\s*\d+', p):
-            out.append(int(re.match(r'\s*(\d+)', p)[1]))
+            out += map(str, range(int(m[1]), int(m[2]) + 1))
+        elif re.match(r'\s*\d+[a-z]?', p):
+            out.append(re.match(r'\s*(\d+[a-z]?)', p)[1])  # Hesseling has a 41a
     return out
 
 
@@ -49,7 +49,7 @@ def build():
     # Prints that Ouspensky's quoted Smyrna captions or his concordance put on another page than
     # the Princeton Index record does (data/a01_placements.csv). Hesseling's number moves with them.
     placed = {x['handle']: x for x in read('a01_placements') if x['kind'] == 'moved'}
-    moved_ill = {int(x['hesseling']): key(x['folio']) for x in placed.values()}
+    moved_ill = {x['hesseling']: key(x['folio']) for x in placed.values()}
     for h, x in placed.items():
         folio_of[h] = key(x['folio'])
     mount_of = {x['handle']: x['mount'] for x in read('mounts')}
@@ -136,7 +136,7 @@ def build():
         out.append({
             'folio': label(k), 'book': book,
             'ouspensky': ' '.join(map(str, r['ousp'])), 'ouspensky_scenes': str(len(r['ousp'])),
-            'hesseling': ' '.join(map(str, sorted(set(r['hes'])))), 'hesseling_count': str(len(set(r['hes']))),
+            'hesseling': ' '.join(sorted(set(r['hes']), key=lambda n: (int(re.match(r'\d+', n)[0]), n))), 'hesseling_count': str(len(set(r['hes']))),
             'subject': '; '.join(dict.fromkeys(r['subj'])),
             'bologna_prints': str(r['bol']), 'mounts': ' '.join(sorted(r['mounts'], key=lambda m: (int(re.match(r'\d+', m)[0]), m))),
             'vienna': ' '.join(r['vie']), 'strzygowski': ' '.join(r['str']), 'other': '; '.join(r['oth']),

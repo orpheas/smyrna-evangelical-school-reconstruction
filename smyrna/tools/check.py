@@ -215,9 +215,19 @@ def validate():
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
     pl=read('a01_placements')
-    assert [r['mount'] for r in pl]==['','153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount','')==r['mount'] and r['handle'] in im for r in pl)
-    assert [r['folio'] for r in pl if r['kind']=='moved']==['11r','65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
+    assert [r['mount'] for r in pl]==['','','153','154','155','156','157','158','309'] and all(mounts.get(r['handle'],{}).get('mount','')==r['mount'] and r['handle'] in im for r in pl)
+    assert [r['folio'] for r in pl if r['kind']=='moved']==['11r','24v','65r','65r','68r','69v','232v'] and all(im[r['handle']]['index_folio']==r['folio'] for r in pl if r['kind']=='confirmed')
     assert all(v['folio']==r['folio'] for r in pl for v in vienna.values() if v['handle']==r['handle'])
+    # Hesseling's own folio for each illustration (his Notice des peintures, read in snippet view): the
+    # Princeton Index agrees except where one record groups illustrations from two pages.
+    hn=read('hesseling_notice')
+    def pfolio(n):
+        for x in pix:
+            for p in re.split(r'[,;]\s*',x['illustrations']):
+                m=re.match(r'\s*(\d+)\s*-\s*(\d+)',p)
+                if (m and n.isdigit() and int(m[1])<=int(n)<=int(m[2])) or p.strip()==n: return x['folio']
+    assert len(hn)==63 and {r['illustration'] for r in hn if pfolio(r['illustration'])!=r['folio']}=={'15','41','157','158'}
+    assert all(any(p['hesseling']==r['illustration'] and p['folio'] in (r['folio'],r['folio'][:-1]+'v') for p in pl) for r in hn if r['illustration'] in ('15','41','157','158'))
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==1 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
