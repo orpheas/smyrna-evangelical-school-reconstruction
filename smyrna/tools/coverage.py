@@ -97,6 +97,12 @@ def build():
             note[k] = f'Hesseling places {moved} of these scenes on {label(other)}.'
             note[other] = f'Ouspensky lists this scene on {label(k)}.'
 
+    # Pages checked against the prints (data/coverage_review.csv): most photographs show two or
+    # more of Ouspensky's scenes in bands or panels of one picture.
+    review = {x['folio']: x for x in read('coverage_review')}
+    seen = lambda r: r['hes'] or r['bol'] or r['vie'] or r['str'] or r['oth']
+    assert set(review) == {label(k) for k, r in rows.items() if short[k] and (seen(r) or note[k])}, 'review every short page'
+
     order = [starts[b] for b in BOOKS]
     out = []
     for k in sorted(rows):
@@ -105,6 +111,10 @@ def build():
         photographed = r['hes'] or r['bol'] or r['vie'] or r['str'] or r['oth']
         if not photographed and not note[k]:
             status = 'No known photograph'
+        elif short[k] and review[label(k)]['verdict'] == 'covered':
+            status, short[k] = 'Photographed; checked', 0
+        elif short[k] and review[label(k)]['verdict'] == 'possible gap':
+            status, short[k] = 'Possible gap; checked', len(r['ousp']) - int(review[label(k)]['scenes_seen'])
         elif short[k]:
             status = 'Fewer photographs than scenes'
         elif not r['ousp'] and not note[k]:
@@ -118,7 +128,8 @@ def build():
             'subject': '; '.join(dict.fromkeys(r['subj'])),
             'bologna_prints': str(r['bol']), 'mounts': ' '.join(sorted(r['mounts'], key=lambda m: (int(re.match(r'\d+', m)[0]), m))),
             'vienna': ' '.join(r['vie']), 'strzygowski': ' '.join(r['str']), 'other': '; '.join(r['oth']),
-            'status': status, 'unphotographed': str(short[k]), 'note': note[k],
+            'status': status, 'unphotographed': str(short[k]),
+            'note': ' '.join(x for x in (note[k], review[label(k)]['observation'] if label(k) in review else '') if x),
         })
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator='\r\n')
