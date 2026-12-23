@@ -222,6 +222,11 @@ def validate():
     gf=read('gifts')
     assert len(gf)==23 and [int(r['order']) for r in gf]==[*range(1,24)] and sum(bool(r['shelfmark']) for r in gf)==18
     assert all((r['shelfmark'] in cat and r['match']) or (not r['shelfmark'] and not r['match'] and r['note']) for r in gf)
+    # Plato's Gorgias: Smyrna readings (1880) against Paris gr. 2953 (Bekker 1826) and Vat. gr. 933 (scans).
+    go=read('gorgias'); g2=[r for r in go if r['part']=='second']
+    assert len(go)==49 and [int(r['order']) for r in go]==[*range(1,len(go)+1)] and [r['place'][:4] for r in go]==sorted(r['place'][:4] for r in go)
+    assert len(g2)==37 and all(r['paris_2953']=='same' and r['vatican_933'] in ('','same','same, corrected later') for r in g2) and all('487c'<=r['place'][:4] for r in g2) and all(r['place'][:4]<='487c' for r in go if r['part']=='first')
+    assert [r['place'] for r in go if r['part']=='first' and r['paris_2953']=='same']==['470c']
     # Coverage of the Octateuch: tools/coverage.py derives coverage_a01.csv from the sources above.
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
