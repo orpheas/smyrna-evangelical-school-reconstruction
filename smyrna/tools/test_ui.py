@@ -47,6 +47,8 @@ with sync_playwright() as p:
  page.evaluate("entry('B-57')");check('Nearly everything the catalogue lists');assert page.locator('#inner details.scenes').count()==10
  page.evaluate("entry('B-51')");check('Agia Photeini');assert page.locator('#inner details.scenes').count()==9;page.evaluate("$('inner').querySelector('details.scenes').open=true");check('Θησαυρὸς κεκρυμμένος')
  page.evaluate("entry('B-42')");assert page.locator('#inner details.scenes').count()==2
+ page.evaluate("entry('B-08')");check('Anagnostis Charalambous of Old Phocaea');page.evaluate("entry('B-14')");check('first volume');page.keyboard.press('Escape')
+ page.evaluate("go(5)");page.locator('main details.scenes summary').click();assert 'Cyril Loukaris' in page.locator('main').inner_text() and page.locator('main details.scenes tr').count()==5
  page.evaluate("entry('A-01')");check('Photograph coverage by page');check('3 scenes have no known photograph');check('Joshua 10:12–27')
  page.evaluate("entry('A-01')");inner=page.locator('#inner');assert inner.locator('details.scenes').count()==8 and inner.locator('details.scenes tr').count()==362
  assert inner.locator('details.scenes a[href*="theindex.princeton.edu"]').count()==34 and inner.locator('details.scenes em').count()==4

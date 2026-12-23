@@ -218,6 +218,10 @@ def validate():
     assert [sum(r['shelfmark']==k for r in tx) for k in ('B-42','B-51','B-57')]==[2,9,10] and len(tx)==21
     assert num['List 1']==[*range(1,6)] and num['List 2']==[*range(1,91)] and num['List 3']==[*range(1,40)] and num['List 4']==[n for n in range(1,113) if n not in (24,45,52,56,86)]
     assert all(r['shelfmark'] in cat and r['url']=='https://archive.org/details/mouseionkaivivl00unkngoog/page/n%d'%(int(r['page'][:2])+16) for r in tx)
+    # Gifts of 1875-78 (speech of August 1878): 23 books, matched to the 1877 catalogue.
+    gf=read('gifts')
+    assert len(gf)==23 and [int(r['order']) for r in gf]==[*range(1,24)] and sum(bool(r['shelfmark']) for r in gf)==18
+    assert all((r['shelfmark'] in cat and r['match']) or (not r['shelfmark'] and not r['match'] and r['note']) for r in gf)
     # Coverage of the Octateuch: tools/coverage.py derives coverage_a01.csv from the sources above.
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
