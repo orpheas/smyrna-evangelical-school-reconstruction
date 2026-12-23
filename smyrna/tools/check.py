@@ -209,7 +209,7 @@ def validate():
     assert 'October 1259' in cat['A-01']['note'] and '(1260)' not in cat['A-01']['note'] and 'manuscript 717' in cat['A-31']['note']
     assert all(r['url'].startswith('https://archive.org/details/RalphsVerzeichnis/page/n32') for r in ra.values())
     wit=read('witnesses')
-    assert len(wit)==30 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://www.sismel.it/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
+    assert len(wit)==31 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://www.sismel.it/','http://books.e-heritage.ru/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
     assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-4]['finding'] and [r['shelfmark'] for r in wit if r['year'] in ('1900','1901','1980')]==['B-08']*3 and 'no. 19' in wit[17]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[20]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1877']==['A-03','A-10','A-12','A-20','A-39','B-08','B-42','B-51','B-57','Γ-07','Γ-12'] and [r['shelfmark'] for r in wit if r['year']=='1910']==['Γ-01'] and [r['shelfmark'] for r in wit if r['year']=='1876']==['A-01','B-42','B-49'] and [r['shelfmark'] for r in wit if 'Abb. 82' in r['source']]==['B-08'] and any('67' in r['page'].split('; ') and 'Geburt Christi' in r['hermeneia'] for r in read('demus_b08') if r['buberl']=='NB 102.071') and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
     # Texts of B-42, B-51 and B-57 transcribed from the school's journal of 1876.
     import re
@@ -310,6 +310,7 @@ def validate():
     # every page seen in another source is in Bernabò, and his negatives agree with the card index
     assert {int(r['page']) for r in pl+pe+[m for m in read('millet') if not m['note'].startswith('Not B-08')]}<=bp
     assert all(r['page'] in vc[x]['page'].split('; ') for r in be for x in r['vienna_negative'].split('; ') if x) and {p for r in vc.values() if r['shelfmark']=='B-08' for p in r['page'].split('; ')}<={str(p) for p in bp}
+    rn=read('redin_b08');assert len({r['figure'] for r in rn})==len({r['page'] for r in rn})==10 and {r['page'] for r in rn}<={r['page'] for r in be if r['paris_negative']}  # all ten are in the Paris set
     slips=set()
     for r in dm:
         fs=re.findall(r'(\d+)([rv])',r['original_folio']);got=[at[int(f)]+(s=='v') for f,s in fs if int(f) in at]
