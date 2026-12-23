@@ -40,7 +40,7 @@ with sync_playwright() as p:
  page.evaluate("entry('S.N.')");check('Unnumbered');page.evaluate("entry('B-64')");check('Not in the Pinakes export')
  page.evaluate("entry('A-01')");check('walled-up niche')
  page.evaluate("entry('A-31')");check('numbers this book 717: Catena of Niketas on Job')
- page.evaluate("entry('B-08')");check('Überreichung der Handschrift')
+ page.evaluate("entry('B-08')");check('Überreichung der Handschrift');check('What the lost leaves held');assert page.locator('#inner table.leaves tr').count()==17
  page.evaluate("entry('B-08')");check('G. Weber in Smyrna')
  page.evaluate("entry('B-42')");check('survives in print')
  page.evaluate("entry('B-08')");check('Old Phocaea')

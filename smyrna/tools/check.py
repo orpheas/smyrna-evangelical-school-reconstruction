@@ -209,8 +209,8 @@ def validate():
     assert 'October 1259' in cat['A-01']['note'] and '(1260)' not in cat['A-01']['note'] and 'manuscript 717' in cat['A-31']['note']
     assert all(r['url'].startswith('https://archive.org/details/RalphsVerzeichnis/page/n32') for r in ra.values())
     wit=read('witnesses')
-    assert len(wit)==25 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
-    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-1]['finding'] and 'no. 19' in wit[17]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[20]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1877']==['A-03','A-10','A-12','A-20','A-39','B-08','B-42','B-51','B-57','Γ-07','Γ-12'] and [r['shelfmark'] for r in wit if r['year']=='1910']==['Γ-01'] and [r['shelfmark'] for r in wit if r['year']=='1876']==['A-01','B-42','B-49'] and [r['shelfmark'] for r in wit if 'Abb. 82' in r['source']]==['B-08'] and any('67' in r['page'].split('; ') and 'Geburt Christi' in r['hermeneia'] for r in read('demus_b08') if r['buberl']=='NB 102.071') and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
+    assert len(wit)==28 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
+    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-2]['finding'] and [r['shelfmark'] for r in wit if r['year'] in ('1900','1901','1980')]==['B-08']*3 and 'no. 19' in wit[17]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[20]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1877']==['A-03','A-10','A-12','A-20','A-39','B-08','B-42','B-51','B-57','Γ-07','Γ-12'] and [r['shelfmark'] for r in wit if r['year']=='1910']==['Γ-01'] and [r['shelfmark'] for r in wit if r['year']=='1876']==['A-01','B-42','B-49'] and [r['shelfmark'] for r in wit if 'Abb. 82' in r['source']]==['B-08'] and any('67' in r['page'].split('; ') and 'Geburt Christi' in r['hermeneia'] for r in read('demus_b08') if r['buberl']=='NB 102.071') and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
     # Texts of B-42, B-51 and B-57 transcribed from the school's journal of 1876.
     import re
     tx=read('texts'); V=dict(zip('αβγδεϛζηθικλμνξοπϟρ',[*range(1,11),*range(20,101,10)]))
@@ -295,6 +295,15 @@ def validate():
     print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes at most lack a photograph.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')
+    # Strzygowski, BZ 10 (1901), p. 219: first leaf order. Every bound page once; agrees with Demus but for three slips in Demus.
+    lv=read('b08_leaves');at={int(r['leaf']):int(r['page_recto']) for r in lv if r['page_recto']}
+    assert [int(r['leaf']) for r in lv]==list(range(1,103)) and {int(r['leaf']) for r in lv if r['lost']}==set(range(1,103))-set(at)=={2,5,16,61,66,74}
+    assert sorted(x for p in at.values() for x in (p,p+1))==list(range(1,193)) and all(int(r['page_verso'])==int(r['page_recto'])+1 for r in lv if r['page_recto'])
+    slips=set()
+    for r in dm:
+        fs=re.findall(r'(\d+)([rv])',r['original_folio']);got=[at[int(f)]+(s=='v') for f,s in fs if int(f) in at]
+        if got and got!=[int(x) for x in re.findall(r'\b\d+\b(?!v)',r['page'])]:slips.add(r['original_folio'])
+    assert slips=={'14v; 15v','22v; 24v','63r'},slips  # 1901 prints 15r, 23v and 63v
     hs=[x for r in dm for x in r['hautes_etudes'].split('; ') if x];nb=[x for r in dm for x in r['buberl'].split('; ') if x]
     assert sorted(hs)==['H. %d'%i for i in range(752,775)] and len(nb)==len(set(nb))==58 and [r['section'] for r in dm].count('Kosmas')==25
     assert all(x.startswith('NB 102.') and 43<=int(x[-3:])<=107 for x in nb if x!='NB 112.044')  # as printed; the run 102.043-107 has no 102.044
