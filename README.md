@@ -75,7 +75,7 @@ python tools/build.py
 
 ## Attribution
 
-For noncommercial research. Photograph previews from the University of Bologna, Fondazione Federico Zeri, via AMS Historica are licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The Database of Byzantine Book Epigrams at Ghent University supplies verse data. Pinakes at IRHT–CNRS supplies manuscript references. See [attribution and use](smyrna/README.md#attribution-and-use) for sources and terms applicable to each collection.
+For noncommercial research. Photograph previews from the University of Bologna, Fondazione Federico Zeri, via AMS Historica are licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The lithograph of the lost Gorgias manuscript is from the Veria Public Library, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped. The Database of Byzantine Book Epigrams at Ghent University supplies verse data. Pinakes at IRHT–CNRS supplies manuscript references. See [attribution and use](smyrna/README.md#attribution-and-use) for sources and terms applicable to each collection.
 
 ## Website
 

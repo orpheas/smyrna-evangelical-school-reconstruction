@@ -223,6 +223,7 @@ def validate():
     assert len(gf)==23 and [int(r['order']) for r in gf]==[*range(1,24)] and sum(bool(r['shelfmark']) for r in gf)==18
     assert all((r['shelfmark'] in cat and r['match']) or (not r['shelfmark'] and not r['match'] and r['note']) for r in gf)
     # Plato's Gorgias: Smyrna readings (1880) against Paris gr. 2953 (Bekker 1826) and Vat. gr. 933 (scans).
+    assert hashlib.sha256((root/'images'/'gorgias-p054.jpg').read_bytes()).hexdigest()=='afe6324e6a94448c4d861a439ec214a6670aa6f2c4e539816e4207b204b6dcc0'
     go=read('gorgias'); g2=[r for r in go if r['part']=='second']
     assert len(go)==51 and [int(r['order']) for r in go]==[*range(1,len(go)+1)] and [r['place'][:4] for r in go]==sorted(r['place'][:4] for r in go)
     assert len(g2)==39 and sum(bool(r["vatican_933"]) for r in g2)==23 and all(r['paris_2953']=='same' and r['vatican_933'] in ('','same','same, corrected later') for r in g2) and all('487c'<=r['place'][:4] for r in g2) and all(r['place'][:4]<='487c' for r in go if r['part']=='first')
