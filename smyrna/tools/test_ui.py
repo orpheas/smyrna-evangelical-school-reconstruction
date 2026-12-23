@@ -44,7 +44,9 @@ with sync_playwright() as p:
  page.evaluate("entry('B-08')");check('G. Weber in Smyrna')
  page.evaluate("entry('B-42')");check('survives in print')
  page.evaluate("entry('B-08')");check('Old Phocaea')
- page.evaluate("entry('B-57')");check('Nearly everything the catalogue lists')
+ page.evaluate("entry('B-57')");check('Nearly everything the catalogue lists');assert page.locator('#inner details.scenes').count()==10
+ page.evaluate("entry('B-51')");check('Agia Photeini');assert page.locator('#inner details.scenes').count()==9;page.evaluate("$('inner').querySelector('details.scenes').open=true");check('Θησαυρὸς κεκρυμμένος')
+ page.evaluate("entry('B-42')");assert page.locator('#inner details.scenes').count()==2
  page.evaluate("entry('A-01')");check('Photograph coverage by page');check('3 scenes have no known photograph');check('Joshua 10:12–27')
  page.evaluate("entry('A-01')");inner=page.locator('#inner');assert inner.locator('details.scenes').count()==8 and inner.locator('details.scenes tr').count()==362
  assert inner.locator('details.scenes a[href*="theindex.princeton.edu"]').count()==34 and inner.locator('details.scenes em').count()==4

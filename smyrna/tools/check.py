@@ -211,6 +211,13 @@ def validate():
     wit=read('witnesses')
     assert len(wit)==25 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
     assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-1]['finding'] and 'no. 19' in wit[17]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[20]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1877']==['A-03','A-10','A-12','A-20','A-39','B-08','B-42','B-51','B-57','Γ-07','Γ-12'] and [r['shelfmark'] for r in wit if r['year']=='1910']==['Γ-01'] and [r['shelfmark'] for r in wit if r['year']=='1876']==['A-01','B-42','B-49'] and [r['shelfmark'] for r in wit if 'Abb. 82' in r['source']]==['B-08'] and any('67' in r['page'].split('; ') and 'Geburt Christi' in r['hermeneia'] for r in read('demus_b08') if r['buberl']=='NB 102.071') and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
+    # Texts of B-42, B-51 and B-57 transcribed from the school's journal of 1876.
+    import re
+    tx=read('texts'); V=dict(zip('αβγδεϛζηθικλμνξοπϟρ',[*range(1,11),*range(20,101,10)]))
+    num={r['part']:[sum(V[c] for c in m) for m in re.findall(r'^([α-ωϛϟ]+)΄\. ',r['text'],re.M)] for r in tx if r['shelfmark']=='B-51'}
+    assert [sum(r['shelfmark']==k for r in tx) for k in ('B-42','B-51','B-57')]==[2,9,10] and len(tx)==21
+    assert num['List 1']==[*range(1,6)] and num['List 2']==[*range(1,91)] and num['List 3']==[*range(1,40)] and num['List 4']==[n for n in range(1,113) if n not in (24,45,52,56,86)]
+    assert all(r['shelfmark'] in cat and r['url']=='https://archive.org/details/mouseionkaivivl00unkngoog/page/n%d'%(int(r['page'][:2])+16) for r in tx)
     # Coverage of the Octateuch: tools/coverage.py derives coverage_a01.csv from the sources above.
     import subprocess
     assert subprocess.run([sys.executable,'-X','utf8',str(Path(__file__).with_name('coverage.py')),'--check']).returncode==0, 'run tools/coverage.py'
