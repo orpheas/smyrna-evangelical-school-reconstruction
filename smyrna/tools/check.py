@@ -299,6 +299,9 @@ def validate():
     lv=read('b08_leaves');at={int(r['leaf']):int(r['page_recto']) for r in lv if r['page_recto']}
     assert [int(r['leaf']) for r in lv]==list(range(1,103)) and {int(r['leaf']) for r in lv if r['lost']}==set(range(1,103))-set(at)=={2,5,16,61,66,74}
     assert sorted(x for p in at.values() for x in (p,p+1))==list(range(1,193)) and all(int(r['page_verso'])==int(r['page_recto'])+1 for r in lv if r['page_recto'])
+    mn={int(r['page']) for r in read('b08_miniatures')};pl=read('b08_plates');n1=[int(x) for r in dm for a in re.sub(r'\(.*?\)|\d+v','',r['page']).split(';') for x in (range(int(a.split('–')[0]),int(a.split('–')[-1])+1) if a.strip() else ())]
+    assert len(mn)==138 and mn-set(n1)=={16,78,83} and not set(n1)-mn  # the three named only in Strzygowski's 1901 table
+    assert len(pl)==31 and all(int(r['page']) in mn and hashlib.sha256((root/'images'/(r['image']+'.jpg')).read_bytes()).hexdigest()==r['sha256'] for r in pl)
     slips=set()
     for r in dm:
         fs=re.findall(r'(\d+)([rv])',r['original_folio']);got=[at[int(f)]+(s=='v') for f,s in fs if int(f) in at]

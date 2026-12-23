@@ -40,7 +40,7 @@ with sync_playwright() as p:
  page.evaluate("entry('S.N.')");check('Unnumbered');page.evaluate("entry('B-64')");check('Not in the Pinakes export')
  page.evaluate("entry('A-01')");check('walled-up niche')
  page.evaluate("entry('A-31')");check('numbers this book 717: Catena of Niketas on Job')
- page.evaluate("entry('B-08')");check('Überreichung der Handschrift');check('What the lost leaves held');assert page.locator('#inner table.leaves tr').count()==17
+ page.evaluate("entry('B-08')");check('Überreichung der Handschrift');check('What the lost leaves held');page.evaluate("go(0)");page.get_by_role('button',name='Leaf by leaf').click();assert [page.locator('#b08view '+s).count() for s in ('.gath','.leaf','.lost','.side','img')]==[17,102,6,192,31];page.locator('#b08view .zoom').first.click();assert page.locator('#b08view .side.big').count()==1;page.keyboard.press('Escape')
  page.evaluate("entry('B-08')");check('G. Weber in Smyrna')
  page.evaluate("entry('B-42')");check('survives in print')
  page.evaluate("entry('B-08')");check('Old Phocaea')
@@ -58,7 +58,7 @@ with sync_playwright() as p:
  page.evaluate("entry('Γ-05')");check('Gregory–Aland 1259');assert page.locator('#inner a[href*="ntvmr.uni-muenster.de/liste?docID=31259"]').count()==1;page.keyboard.press('Escape')
  page.evaluate("go(5)");page.fill('#query','GA 1257');page.wait_for_timeout(300);assert 'Γ-01' in page.locator('#results').inner_text() and page.locator('#results article').count()==1;page.fill('#query','')
  page.evaluate("entry('A-04')");assert page.locator('#inner table.men tr').count()==58;check('Melania of Rome');page.keyboard.press('Escape')
- page.evaluate("entry('B-08')");assert page.locator('#inner a[href*="ima.princeton.edu"]').count()==29;page.keyboard.press('Escape')
+ page.evaluate("entry('B-08')");assert [page.locator(s+' a[href*="ima.princeton.edu"]').count() for s in ('#inner','#b08view')]==[29+26,26];page.keyboard.press('Escape')
  page.goto(page.url.split('#')[0]+'#joshua');page.reload(timeout=60000);assert page.locator('.sequence').count()==14
  page.evaluate('go(6)')
  assert page.locator('.sequence').count()==14 and page.locator('.vacancy').count()==4
