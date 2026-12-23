@@ -311,6 +311,8 @@ def validate():
     assert {int(r['page']) for r in pl+pe+[m for m in read('millet') if not m['note'].startswith('Not B-08')]}<=bp
     assert all(r['page'] in vc[x]['page'].split('; ') for r in be for x in r['vienna_negative'].split('; ') if x) and {p for r in vc.values() if r['shelfmark']=='B-08' for p in r['page'].split('; ')}<={str(p) for p in bp}
     rn=read('redin_b08');assert len({r['figure'] for r in rn})==len({r['page'] for r in rn})==10 and {r['page'] for r in rn}<={r['page'] for r in be if r['paris_negative']}  # all ten are in the Paris set
+    rt=read('redin_texts');assert len({r['page'] for r in rt})==len(rt)==23 and all(int(r['page']) in mn and r['description'] for r in rt) and {int(r['page']) for r in rt}-bp=={160,169,170,173,174,175,182,183}
+    assert all(int(l.rstrip('v'))*2-(l[-1]!='v')==int(r['page']) for r in rt for l in [r['smirnov_leaf']] if l and r['page'] not in ('182','183'))
     slips=set()
     for r in dm:
         fs=re.findall(r'(\d+)([rv])',r['original_folio']);got=[at[int(f)]+(s=='v') for f,s in fs if int(f) in at]
