@@ -45,7 +45,7 @@ with sync_playwright() as p:
  page.evaluate("entry('B-42')");check('survives in print')
  page.evaluate("entry('B-08')");check('Old Phocaea')
  page.evaluate("entry('B-57')");check('Nearly everything the catalogue lists');assert page.locator('#inner details.scenes').count()==10
- page.evaluate("entry('B-51')");check('Agia Photeini');assert page.locator('#inner details.scenes').count()==9;page.evaluate("$('inner').querySelector('details.scenes').open=true");check('Θησαυρὸς κεκρυμμένος')
+ page.evaluate("entry('B-51')");check('Agia Photeini');assert page.locator('#inner details.scenes').count()==9;page.evaluate("$('inner').querySelector('details.scenes').open=true");check('Θησαυρὸς κεκρυμμένος');check('26 June')
  page.evaluate("entry('B-42')");assert page.locator('#inner details.scenes').count()==2
  page.evaluate("entry('B-08')");check('Anagnostis Charalambous of Old Phocaea');page.evaluate("entry('B-14')");check('first volume');page.keyboard.press('Escape')
  page.evaluate("go(5)");page.locator('main details.scenes summary').click();assert 'Cyril Loukaris' in page.locator('main').inner_text() and page.locator('main details.scenes table.men:not(.plato) tr').count()==5 and page.locator('main details.scenes table.plato tr').count()==8 and 'Paris gr. 2953' in page.locator('main').inner_text() and 'ταχὺ γὰρ ἐ-' in page.locator('main').inner_text() and page.locator('.folio54 img').evaluate('i=>i.decode().then(()=>i.naturalWidth)')>400

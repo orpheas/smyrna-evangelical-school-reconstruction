@@ -216,8 +216,9 @@ def validate():
     tx=read('texts'); V=dict(zip('αβγδεϛζηθικλμνξοπϟρ',[*range(1,11),*range(20,101,10)]))
     num={r['part']:[sum(V[c] for c in m) for m in re.findall(r'^([α-ωϛϟ]+)΄\. ',r['text'],re.M)] for r in tx if r['shelfmark']=='B-51'}
     assert [sum(r['shelfmark']==k for r in tx) for k in ('B-42','B-51','B-57')]==[2,9,10] and len(tx)==21
+    assert 7097%15==2 and 7087%15==7 and any('ἰουνίῳ κϛ΄' in r['text'] for r in tx if r['part']=='Colophon')
     assert num['List 1']==[*range(1,6)] and num['List 2']==[*range(1,91)] and num['List 3']==[*range(1,40)] and num['List 4']==[n for n in range(1,113) if n not in (24,45,52,56,86)]
-    assert all(r['shelfmark'] in cat and r['url']=='https://archive.org/details/mouseionkaivivl00unkngoog/page/n%d'%(int(r['page'][:2])+16) for r in tx)
+    assert all(r['shelfmark'] in cat and r['url']==('https://books.google.com/books?id=grQPAAAAYAAJ&pg=RA1-PA61' if r['part']=='Colophon' else 'https://archive.org/details/mouseionkaivivl00unkngoog/page/n%d'%(int(r['page'][:2])+16)) for r in tx)
     # Gifts of 1875-78 (speech of August 1878): 23 books, matched to the 1877 catalogue.
     gf=read('gifts')
     assert len(gf)==23 and [int(r['order']) for r in gf]==[*range(1,24)] and sum(bool(r['shelfmark']) for r in gf)==18
