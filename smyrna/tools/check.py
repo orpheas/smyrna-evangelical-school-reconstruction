@@ -302,6 +302,9 @@ def validate():
     mn={int(r['page']) for r in read('b08_miniatures')};pl=read('b08_plates');n1=[int(x) for r in dm for a in re.sub(r'\(.*?\)|\d+v','',r['page']).split(';') for x in (range(int(a.split('–')[0]),int(a.split('–')[-1])+1) if a.strip() else ())]
     assert len(mn)==138 and mn-set(n1)=={16,78,83} and not set(n1)-mn  # the three named only in Strzygowski's 1901 table
     assert len(pl)==31 and all(int(r['page']) in mn and hashlib.sha256((root/'images'/(r['image']+'.jpg')).read_bytes()).hexdigest()==r['sha256'] for r in pl)
+    vc=index(read('vienna_cards'),'negative');assert len(vc)==117 and [sum(r['shelfmark']==k for r in vc.values()) for k in ('A-01','B-08')]==[52,65]
+    assert vc['NB 102.044']['page']=='7' and all(int(p) in mn for r in vc.values() if r['shelfmark']=='B-08' and r['source']=='card' for p in [r['page']])
+    assert {r['page'] for r in vc.values() if r['shelfmark']=='A-01'}-{{'299v':'229v','55r':'55v'}.get(v['catalogue_folio'],v['catalogue_folio']) for v in vienna.values()}=={'8v','10v','81v','83r','84r','107v','216v'}
     slips=set()
     for r in dm:
         fs=re.findall(r'(\d+)([rv])',r['original_folio']);got=[at[int(f)]+(s=='v') for f,s in fs if int(f) in at]
