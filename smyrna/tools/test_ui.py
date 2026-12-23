@@ -40,7 +40,7 @@ with sync_playwright() as p:
  page.evaluate("entry('S.N.')");check('Unnumbered');page.evaluate("entry('B-64')");check('Not in the Pinakes export')
  page.evaluate("entry('A-01')");check('walled-up niche')
  page.evaluate("entry('A-31')");check('numbers this book 717: Catena of Niketas on Job')
- page.evaluate("entry('B-08')");check('Überreichung der Handschrift');check('What the lost leaves held');page.evaluate("go(0)");page.get_by_role('button',name='Leaf by leaf').click();assert [page.locator('#b08view '+s).count() for s in ('.gath','.leaf','.lost','.side','img')]==[17,102,6,192,31];assert 'NB 102.044' in page.locator('#b08view').inner_text();assert page.locator('#b08view a[href*="jo-b-43-1993"]').count()==22;page.locator('#b08view .zoom').first.click();assert page.locator('#b08view .side.big').count()==1;page.keyboard.press('Escape')
+ page.evaluate("entry('B-08')");check('Überreichung der Handschrift');check('What the lost leaves held');page.evaluate("go(0)");page.get_by_role('button',name='Leaf by leaf').click();assert [page.locator('#b08view '+s).count() for s in ('.gath','.leaf','.lost','.side','img')]==[17,102,6,192,31];assert 'NB 102.044' in page.locator('#b08view').inner_text();assert page.locator('#b08view a[href*="jo-b-43-1993"]').count()==22;v=page.locator('#b08view').inner_text();assert v.count('Bernabò 1998, fig.')==88 and v.count('No photograph known')==60;page.locator('#b08view .zoom').first.click();assert page.locator('#b08view .side.big').count()==1;page.keyboard.press('Escape')
  page.evaluate("entry('B-08')");check('G. Weber in Smyrna')
  page.evaluate("entry('B-42')");check('survives in print')
  page.evaluate("entry('B-08')");check('Old Phocaea')

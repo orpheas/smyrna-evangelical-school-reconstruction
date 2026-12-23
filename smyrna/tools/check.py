@@ -209,8 +209,8 @@ def validate():
     assert 'October 1259' in cat['A-01']['note'] and '(1260)' not in cat['A-01']['note'] and 'manuscript 717' in cat['A-31']['note']
     assert all(r['url'].startswith('https://archive.org/details/RalphsVerzeichnis/page/n32') for r in ra.values())
     wit=read('witnesses')
-    assert len(wit)==29 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
-    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-3]['finding'] and [r['shelfmark'] for r in wit if r['year'] in ('1900','1901','1980')]==['B-08']*3 and 'no. 19' in wit[17]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[20]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1877']==['A-03','A-10','A-12','A-20','A-39','B-08','B-42','B-51','B-57','Γ-07','Γ-12'] and [r['shelfmark'] for r in wit if r['year']=='1910']==['Γ-01'] and [r['shelfmark'] for r in wit if r['year']=='1876']==['A-01','B-42','B-49'] and [r['shelfmark'] for r in wit if 'Abb. 82' in r['source']]==['B-08'] and any('67' in r['page'].split('; ') and 'Geburt Christi' in r['hermeneia'] for r in read('demus_b08') if r['buberl']=='NB 102.071') and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
+    assert len(wit)==30 and all(r['shelfmark'] in cat and r['url'].startswith(('https://archive.org/details/','https://www.sismel.it/','https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=','https://web.archive.org/web/20131031105612/')) for r in wit)
+    assert [r['year'] for r in wit]==sorted(r['year'] for r in wit) and 'NB 102.107' in wit[-4]['finding'] and [r['shelfmark'] for r in wit if r['year'] in ('1900','1901','1980')]==['B-08']*3 and 'no. 19' in wit[17]['finding'] and 'κἀκεῖ παραπλήσιον' in wit[1]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1898']==['A-01','B-08'] and '350 miniatures' in wit[20]['finding'] and [r['shelfmark'] for r in wit if r['year']=='1877']==['A-03','A-10','A-12','A-20','A-39','B-08','B-42','B-51','B-57','Γ-07','Γ-12'] and [r['shelfmark'] for r in wit if r['year']=='1910']==['Γ-01'] and [r['shelfmark'] for r in wit if r['year']=='1876']==['A-01','B-42','B-49'] and [r['shelfmark'] for r in wit if 'Abb. 82' in r['source']]==['B-08'] and any('67' in r['page'].split('; ') and 'Geburt Christi' in r['hermeneia'] for r in read('demus_b08') if r['buberl']=='NB 102.071') and 'Theotokis (1772)' in cat['A-01']['note'] and 'Pococke' in cat['A-01']['note']
     # Texts of B-42, B-51 and B-57 transcribed from the school's journal of 1876.
     import re
     tx=read('texts'); V=dict(zip('αβγδεϛζηθικλμνξοπϟρ',[*range(1,11),*range(20,101,10)]))
@@ -300,12 +300,16 @@ def validate():
     assert [int(r['leaf']) for r in lv]==list(range(1,103)) and {int(r['leaf']) for r in lv if r['lost']}==set(range(1,103))-set(at)=={2,5,16,61,66,74}
     assert sorted(x for p in at.values() for x in (p,p+1))==list(range(1,193)) and all(int(r['page_verso'])==int(r['page_recto'])+1 for r in lv if r['page_recto'])
     mn={int(r['page']) for r in read('b08_miniatures')};pl=read('b08_plates');n1=[int(x) for r in dm for a in re.sub(r'\(.*?\)|\d+v','',r['page']).split(';') for x in (range(int(a.split('–')[0]),int(a.split('–')[-1])+1) if a.strip() else ())]
-    assert len(mn)==138 and mn-set(n1)=={16,78,83} and not set(n1)-mn  # the three named only in Strzygowski's 1901 table
+    assert len(mn)==148 and mn-set(n1)=={16,78,83,25,26,35,36,185,186,187,188,189,191} and not set(n1)-mn  # three only in Strzygowski's 1901 table, ten (Book XI) only in Bernabò 1998
     assert len(pl)==31 and all(int(r['page']) in mn and hashlib.sha256((root/'images'/(r['image']+'.jpg')).read_bytes()).hexdigest()==r['sha256'] for r in pl)
     vc=index(read('vienna_cards'),'negative');assert len(vc)==117 and [sum(r['shelfmark']==k for r in vc.values()) for k in ('A-01','B-08')]==[52,65]
-    assert vc['NB 102.044']['page']=='7' and all(int(p) in mn for r in vc.values() if r['shelfmark']=='B-08' and r['source']=='card' for p in [r['page']])
+    assert vc['NB 102.044']['page']=='7' and all(int(p) in mn for r in vc.values() if r['shelfmark']=='B-08' for p in r['page'].split('; '))
     assert {r['page'] for r in vc.values() if r['shelfmark']=='A-01'}-{{'299v':'229v','55r':'55v'}.get(v['catalogue_folio'],v['catalogue_folio']) for v in vienna.values()}=={'8v','10v','81v','83r','84r','107v','216v'}
     pe=read('peers_b08');assert [int(r['figure']) for r in pe]==list(range(1,23)) and len({r['page'] for r in pe})==22 and all(int(r['page']) in mn for r in pe)
+    be=read('bernabo_b08');bp={int(r['page']) for r in be};assert [int(r['figure']) for r in be]==list(range(1,90)) and len(bp)==88 and bp<=mn
+    # every page seen in another source is in Bernabò, and his negatives agree with the card index
+    assert {int(r['page']) for r in pl+pe+[m for m in read('millet') if not m['note'].startswith('Not B-08')]}<=bp
+    assert all(r['page'] in vc[x]['page'].split('; ') for r in be for x in r['vienna_negative'].split('; ') if x) and {p for r in vc.values() if r['shelfmark']=='B-08' for p in r['page'].split('; ')}<={str(p) for p in bp}
     slips=set()
     for r in dm:
         fs=re.findall(r'(\d+)([rv])',r['original_folio']);got=[at[int(f)]+(s=='v') for f,s in fs if int(f) in at]
