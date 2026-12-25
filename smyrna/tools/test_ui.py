@@ -42,13 +42,14 @@ with sync_playwright() as p:
  page.evaluate("entry('A-31')");check('numbers this book 717: Catena of Niketas on Job')
  page.evaluate("entry('B-08')");check('Überreichung der Handschrift');check('What the lost leaves held');page.evaluate("go(0)");page.get_by_role('button',name='Leaf by leaf').click();assert [page.locator('#b08view '+s).count() for s in ('.gath','.leaf','.lost','.side','img')]==[17,102,6,192,36];assert 'NB 102.044' in page.locator('#b08view').inner_text();assert page.locator('#b08view a[href*="jo-b-43-1993"]').count()==22;v=page.locator('#b08view').inner_text();assert v.count('Bernabò 1998, fig.')==88 and v.count('No photograph known')==60;assert page.locator('#b08view a[href*="e-heritage"]').count()==11;assert page.locator('#b08colours tr').count()==23 and page.locator('#b08colours').text_content().count('no photograph known')==8 and 'a grey egg' in page.locator('#b08colours').text_content();page.locator('#b08view .zoom').first.click();assert page.locator('#b08view .side.big').count()==1;page.keyboard.press('Escape')
  page.evaluate("entry('B-08')");check('G. Weber in Smyrna')
+ page.evaluate("entry('Γ-07')");check('Transcribed from the Smyrna newspaper Ἰωνία no. 84');assert 'Page 3 of Ἰωνία no. 84' in page.locator('#inner').text_content();assert page.locator('#inner details.scenes').count()==1
  page.evaluate("entry('A-39')");check('Mylopotamos');check('Page 78 of the 1877 volume');assert page.locator('#inner details.scenes').count()==2
  page.evaluate("entry('B-08')");check('20 April 1876')
  page.evaluate("entry('B-42')");check('survives in print')
  page.evaluate("entry('B-08')");check('Old Phocaea')
  page.evaluate("entry('B-57')");check('Nearly everything the catalogue lists');assert page.locator('#inner details.scenes').count()==10
- page.evaluate("entry('B-51')");check('Agia Photeini');check('and the Smyrna monthly');assert page.locator('#inner details.scenes').count()==10;page.evaluate("$('inner').querySelector('details.scenes').open=true");check('Θησαυρὸς κεκρυμμένος');check('26 June')
- page.evaluate("entry('B-42')");assert page.locator('#inner details.scenes').count()==2
+ page.evaluate("entry('B-51')");check('Agia Photeini');check('and the Smyrna monthly');assert 'Page 2 of Ἀμάλθεια no. 2075' in page.locator('#inner').text_content();assert page.locator('#inner details.scenes').count()==11;page.evaluate("$('inner').querySelector('details.scenes').open=true");check('Θησαυρὸς κεκρυμμένος');check('26 June')
+ page.evaluate("entry('B-42')");assert page.locator('#inner details.scenes').count()==4
  page.evaluate("entry('B-08')");check('Anagnostis Charalambous of Old Phocaea');page.evaluate("entry('B-14')");check('first volume');page.keyboard.press('Escape')
  page.evaluate("go(5)");page.locator('main details.scenes summary').click();assert 'Cyril Loukaris' in page.locator('main').inner_text() and page.locator('main details.scenes table.men:not(.plato) tr').count()==5 and page.locator('main details.scenes table.plato tr').count()==8 and 'Paris gr. 2953' in page.locator('main').inner_text() and 'ταχὺ γὰρ ἐ-' in page.locator('main').inner_text() and page.locator('.folio54 img').evaluate('i=>i.decode().then(()=>i.naturalWidth)')>400
  page.evaluate("entry('A-01')");check('Photograph coverage by page');check('3 scenes have no known photograph');check('Joshua 10:12–27')
