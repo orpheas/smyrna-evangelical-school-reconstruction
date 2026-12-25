@@ -22,7 +22,7 @@ with sync_playwright() as p:
  count(4)
  page.fill('#query','Β-64')
  count(1)
- for t,num in [(1,144),(2,294),(3,63),(4,0),(5,0)]:
+ for t,num in [(1,0),(2,144),(3,63),(4,0),(0,0)]:
   page.locator('nav button').nth(t).click()
   if num:count(num)
  assert page.evaluate('location.hash')=='#collection' or True
@@ -60,6 +60,21 @@ with sync_playwright() as p:
  page.evaluate("entry('A-04')");assert page.locator('#inner table.men tr').count()==58;check('Melania of Rome');page.keyboard.press('Escape')
  page.evaluate("entry('B-08')");assert [page.locator(s+' a[href*="ima.princeton.edu"]').count() for s in ('#inner','#b08view')]==[29+26,26];page.keyboard.press('Escape')
  page.goto(page.url.split('#')[0]+'#joshua');page.reload(timeout=60000);assert page.locator('.sequence').count()==14
+ page.evaluate('go(0)');page.get_by_role('button',name='See the manuscripts').click();assert page.evaluate('location.hash')=='#manuscripts' and not page.locator('#see').is_visible()
+ m=page.locator('main').inner_text();assert 'The Octateuch: 90%' in m and 'The Physiologus: 24%' in m and '240 shown here' in m and '25 on another site' in m and '142 more manuscripts' in m,m
+ assert page.locator('.strip button').count()==12
+ page.locator('#ms-octateuch').get_by_role('button',name='Start at the first page').click();assert page.evaluate('location.hash')=='#octateuch/2r' and '1 of 265' in page.locator('main').inner_text() and page.locator('#prev').is_disabled()
+ page.keyboard.press('ArrowRight');h=page.evaluate('location.hash');assert h not in ('#octateuch/2r','') and '2 of 265' in page.locator('main').inner_text();page.keyboard.press('ArrowLeft');assert page.evaluate('location.hash')=='#octateuch/2r'
+ page.locator('#next').click();assert page.evaluate('document.activeElement.id')=='next';page.go_back();assert page.evaluate('location.hash')=='#manuscripts' and page.locator('.ms').count()==4
+ for k,n in (('octateuch',265),('physiologus',148)):
+  bad=page.evaluate("""async k=>{let o=[];for(const p of d.pages[k]){read(k,p.page,true);let im=[...document.querySelectorAll('.leafpic img')];if(im.length!==p.prints.length||document.querySelectorAll('.map [aria-current]').length!==1)o.push(p.page);if(p.status==='link'&&!document.querySelector('.gone a'))o.push(p.page);if(/undefined|null|NaN/.test(main.innerHTML.replace(/data:image[^"]*/g,'')))o.push('text '+p.page)}return [d.pages[k].length,o]}""",k);assert bad==[n,[]],bad
+ assert page.locator('#next').is_disabled()
+ page.evaluate("read('octateuch','42r')") if page.evaluate("d.pages.octateuch.some(p=>p.page==='42r')") else None
+ page.evaluate("read('octateuch','177v')");assert 'Greek verse on this page' in page.locator('.aside').inner_text();page.locator('.leafpic img').first.click();assert page.locator('#dialog').is_visible();page.keyboard.press('ArrowRight');assert page.evaluate('location.hash')=='#octateuch/177v';page.keyboard.press('Escape')
+ page.evaluate("read('physiologus','156')");a=page.locator('.aside').inner_text();assert 'κοσμικὴν' in a and 'pink marble' in a and 'Redin 1916' in a,a;page.locator('.leafpic img').click();check('The book is handed over')
+ page.evaluate("read('octateuch','239r')");assert 'We can only link to it' in page.locator('main').inner_text()
+ page.goto(page.url.split('#')[0]+'#octateuch/226r');page.reload(timeout=60000);assert 'Joshua, f.\u00a0226r' in page.locator('main').inner_text() and 'f. 227r' in page.locator('.aside').inner_text()
+ page.get_by_role('button',name='All manuscripts').click();assert page.evaluate('location.hash')=='#manuscripts';page.locator('nav button').first.click();assert page.locator('#banner').is_visible() and page.locator('#see').is_visible()
  page.evaluate('go(6)')
  assert page.locator('.sequence').count()==14 and page.locator('.vacancy').count()==4
  page.get_by_role('button',name='Recheck 5').click()
@@ -73,7 +88,9 @@ with sync_playwright() as p:
  page.get_by_role('button',name='View sequence').click()
  assert page.locator('#s74079').is_visible()
  page.set_viewport_size(dict(width=375,height=790))
- for t in range(7):
+ for q in ("read('octateuch','66r')","read('octateuch','239r')","read('physiologus','156')"):
+  page.evaluate(q);assert page.evaluate('document.documentElement.scrollWidth')<=375,q
+ for t in range(8):
   page.evaluate(f'go({t})')
   assert page.evaluate('document.documentElement.scrollWidth')<=375,t
  page.evaluate("sceneList('Exodus')");assert page.evaluate("document.querySelector('#inner').scrollWidth<=document.querySelector('#inner').clientWidth+1");page.keyboard.press('Escape')

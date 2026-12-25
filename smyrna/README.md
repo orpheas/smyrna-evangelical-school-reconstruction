@@ -69,7 +69,7 @@ python tools/order.py
 python tools/build.py
 ```
 
-The check command regenerates smyrna.sqlite. It checks unique IDs, image checksums, source license metadata, counts and join keys. The build command generates Smyrna.html. UI checks are available via python tools/test_ui.py with Playwright and its Chromium browser installed. Use CHROMIUM_PATH for a locally installed executable.
+The check command regenerates smyrna.sqlite. It checks unique IDs, image checksums, source license metadata, counts and join keys. The build command generates Smyrna.html. tools/pages.py puts the illustrated pages of A-01 and B-08 in reading order for the Manuscripts page, and says for each whether its picture is on the site, on another site, known but not online, or unknown. UI checks are available via python tools/test_ui.py with Playwright and its Chromium browser installed. Use CHROMIUM_PATH for a locally installed executable.
 
 To refresh external metadata in a separate directory, run python tools/fetch_bologna.py --out review --cache review/cache. Compare review/bologna_details.csv with data/bologna.csv before updating. For Pinakes and Ghent, obtain the five public HTML pages in data/source_hashes.csv and save them under the listed relative paths within a fresh input directory. Use python tools/extract.py input review with beautifulsoup4 installed. The original source sites may be unavailable or change their schemas. Do not copy challenge pages into the dataset. Check counts when changing the historical baseline in check.py. Preserve past exports.
 

@@ -301,6 +301,14 @@ def validate():
     cov=read('coverage_a01')
     assert sum(int(r['ouspensky_scenes']) for r in cov)==362 and sum(int(r['hesseling_count']) for r in cov)==335 and sum(int(r['bologna_prints']) for r in cov)==294
     assert sum(int(r['unphotographed']) for r in cov)==3 and [r['folio'] for r in cov if r['status']=='No known photograph']==[] and [r['folio'] for r in cov if r['status']=='Photographed on another page; checked']==['10v'] and [r['folio'] for r in cov if r['status']=='Possible gap; checked']==['229r']
+    # Pages of the Manuscripts view: every print once, every folio's verse on the page that shows it.
+    from pages import pages
+    P=pages(); tally=lambda v:[sum(p['status']==s for p in v) for s in ('here','link','archive','none')]
+    assert tally(P['octateuch'])==[240,25,0,0] and tally(P['physiologus'])==[36,21,31,60]
+    pr=[n for p in P['octateuch'] for n in p['prints']]; assert len(pr)==294 and set(pr)=={r['handle'].split('/')[-1] for r in read('bologna')}
+    assert {p['page']:p['also'] for p in P['octateuch'] if p['also']}=={'79r':'79v','174r':'174v','224r':'224v','226r':'227r'}
+    on={n:p['page'] for p in P['octateuch'] for n in p['prints']}; vf={e['occurrence']:e['folio'] for e in read('epigrams')}
+    assert all(vf[l['occurrence']] in ('',on[l['handle'].split('/')[-1]]) for l in read('links'))
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
     assert sum(max(0,h-o) for o,h in leaf.values())==13 and sum(r['status']=='Photographed; checked' for r in cov)==36 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
