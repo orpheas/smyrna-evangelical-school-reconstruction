@@ -380,6 +380,7 @@ def validate():
     pdf=root.parent/'Smyrna-1877.pdf'
     if pdf.exists():assert hashlib.sha256(pdf.read_bytes()).hexdigest()==read('references')[0]['sha256']
     print(len(cat),'printed entries,',len(reviews),'descriptions reviewed,',len({x['handle'] for x in links}),'linked photos')
+    rd=read('reading_a01'); assert [r['place'] for r in rd]==['5r']*4+['between']*3+['5v']*7+['unplaced']*3 and all(r['text'].count('{')==r['text'].count('}') and r['text'].count('*')%2==0 for r in rd) and all(r['text'][0]+r['text'][-1]=='{}' for r in rd if r['place'] in ('between','unplaced'))
     lc=read('leipzig_comparison'); assert len(lc)==12 and [r['kind'] for r in lc].count('Bible')==6 and [r['folio'] for r in lc if 'different order' in r['result']]==['5r','9v'] and {r['handle'] for r in lc}<={r['handle'] for r in read('bologna')} and all(r['url'].startswith('https://books.google.com/books?id='+{'1':'6yBVAAAAcAAJ','2':'FiNVAAAAcAAJ'}[r['volume']]+'&pg=PA') and int(r['column'])-int(r['url'].rsplit('PA',1)[1]) in (0,1) for r in lc)
     print('Checks passed.' ,len(inv),'records,',len(ep),'verses,',len(plates),'local photographs,',len(links),'links.')
 def export():

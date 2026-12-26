@@ -1,0 +1,80 @@
+"""Write the trial reading page for leaf 5 of the Smyrna Octateuch."""
+import html
+import re
+
+from check import read
+
+GOOGLE = 'https://books.google.com/books?id=6yBVAAAAcAAJ&pg=PA'
+STYLE = '''*{box-sizing:border-box}body{max-width:72rem;margin:auto;padding:2rem 1.15rem 4rem;background:#faf7ef;color:#302b24;font:18px/1.6 Georgia,serif}nav,figcaption,.who,.key,label{font-family:system-ui,sans-serif;font-size:.86rem}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.06;margin:.8rem 0}h2{font-size:1.55rem;line-height:1.23;margin:2.6rem 0 .6rem;border-top:1px solid #d6cebe;padding-top:1.4rem}h3{font-size:1rem;margin:0 0 .5rem}p{max-width:46rem}a{color:#733c22;text-underline-offset:.16em}figure{margin:1.2rem 0}figure img{max-width:100%;max-height:34rem;height:auto;display:block}figcaption{margin-top:.5rem}.leaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:2.2rem;align-items:start}.leaf p{margin:.2rem 0 .7rem}.note{margin-bottom:1.5rem}.who{color:#5f574b;margin:0}.sum{font-style:italic}[lang=el]{font-family:"Palatino Linotype","Book Antiqua",Palatino,"Gentium Plus","Times New Roman",serif;line-height:1.75}p[lang=el]{font-size:1.06rem}.s{color:#1d1a16;font-weight:600}.l{color:#8f4a1f}.key{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1.2rem 0;padding:.8rem 1rem;background:#f1ebdc}.key [lang=el]{font-size:1rem}.only .l{opacity:.22}footer{margin-top:3rem;border-top:1px solid #d6cebe;padding-top:1rem;font-size:.9rem}@media(max-width:760px){.leaf{grid-template-columns:minmax(0,1fr);gap:1rem}}'''
+
+
+def greek(text):
+    """Words outside {} were read in a photograph; words inside come from Leipzig."""
+    assert text.count('{') == text.count('}') and text.count('*') % 2 == 0
+    out = []
+    for piece in re.split(r'(\{[^{}]*\}|\*|/)', text):
+        if piece == '*':
+            out.append('<HEAD>')
+        elif piece == '/':
+            out.append('<br>')
+        elif piece.startswith('{'):
+            out.append('<span class="l">' + html.escape(piece[1:-1]) + '</span>')
+        elif piece:
+            out.append('<span class="s">' + html.escape(piece) + '</span>')
+    parts = ''.join(out).split('<HEAD>')
+    return ''.join(p if i % 2 == 0 else '<em>' + p + '</em>' for i, p in enumerate(parts))
+
+
+def column_link(columns):
+    first = int(columns.split('–')[0])
+    return f'<a href="{GOOGLE}{first - (first + 1) % 2}">Leipzig col. {columns}</a>'
+
+
+def block(row):
+    label = row['author'] if row['kind'] == 'Note' else 'Bible text'
+    return (f'<div class="note"><p class="who"><b>{html.escape(label)}</b> · {column_link(row["columns"])}</p>'
+            f'<p class="sum">{html.escape(row["summary"])}</p><p lang="el">{greek(row["text"])}</p></div>')
+
+
+def leaf(rows, place):
+    here = [r for r in rows if r['place'] == place]
+    bible, notes = (''.join(block(r) for r in here if r['kind'] == k) for k in ('Bible', 'Note'))
+    return f'<div class="leaf"><section><h3>Bible text</h3>{bible}</section><section><h3>Notes</h3>{notes}</section></div>' if bible else notes
+
+
+def reading_page():
+    rows = read('reading_a01')
+    photo = {r['handle'].split('/')[-1]: r for r in read('bologna')}
+
+    def figure(number, alt, caption):
+        p = photo[number]
+        return (f'<figure><img src="images/{p["uuid"]}.jpg" alt="{alt}"><figcaption>{caption} '
+                f'<a href="{p["url"]}">Bologna photograph {number}</a>, Fondazione Federico Zeri, '
+                '<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</figcaption></figure>')
+
+    return f'''<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading leaf 5 of the Smyrna Octateuch · trial page</title>
+<style>{STYLE}</style>
+<nav><a href="./#octateuch/5r">Smyrna Octateuch, leaf 5</a> / Trial reading page</nav>
+<main id="page"><h1>Reading leaf 5: Genesis 1:6–13</h1>
+<p>The Smyrna Octateuch burned in 1922. This page puts together the text of one leaf, front and back: the words that can still be read in the photographs, and, where the photographs stop, the same passages from the edition printed in Leipzig in 1772.</p>
+<div class="key"><span><span lang="el" class="s">Καὶ εἶπεν ὁ θεὸς</span> read in a photograph of the Smyrna page</span><span><span lang="el" class="l">Καὶ εἶπεν ὁ Θεὸς</span> taken from Leipzig, not seen in Smyrna</span><label><input type="checkbox" onchange="document.getElementById('page').classList.toggle('only',this.checked)"> Fade the Leipzig text</label></div>
+<p>The brown words are a stand-in. Leipzig was printed from another manuscript, and its editor, Nikephoros Theotokis, moved notes about, corrected errors silently and took his Bible text from an earlier printed book. The Smyrna leaf may have differed.</p>
+<h2>Front of the leaf (5r)</h2>
+{figure('73863', 'Bands of water and sky, with lines of Greek above and below.', 'The firmament between the waters. The print cuts off the right part of every line.')}
+{leaf(rows, '5r')}
+<p>Most gaps fit. Where a line runs on past the edge, the Leipzig words that fill it come to about the same length each time, between 50 and 60 letters. One does not: after <span lang="el">τὸ αὐτὸ</span> Leipzig has about 110. Smyrna must have been shorter there, and we cannot say how.</p>
+<h2>Between the two photographs</h2>
+<p>The rest of 5r and the top of 5v are not in any photograph we know. These passages come next in Leipzig. We cannot tell where one side ended and the other began.</p>
+{leaf(rows, 'between')}
+<h2>Back of the leaf (5v)</h2>
+{figure('73864', 'Water flowing round a dark hill of plants, beside two blocks of Greek text.', 'Dry land and plants. This photograph shows almost the whole lower half of the page: Bible text on the left, notes on the right.')}
+{leaf(rows, '5v')}
+<p><b>What this side tells us.</b> Theotokis put two asterisks on notes that he added from printed books. Between Theodoret’s note on the gatherings and the end of the page (columns 27–28) he prints five such notes and five others. Smyrna has all five of the others and none of the additions. That supports leaving the asterisked notes out, as this page does. The order differs once, and one phrase is arranged differently: Smyrna has <span lang="el">Διάφορα κατὰ τόπους εἶναι</span>, Leipzig <span lang="el">Διάφορα εἶναι κατὰ τόπους</span>.</p>
+<h2>Notes without a place</h2>
+<p>Leipzig prints these on the same verses, but the photograph of 5r shows that they did not stand where Leipzig has them. They may have been elsewhere on the leaf, or missing from Smyrna.</p>
+{leaf(rows, 'unplaced')}
+<p>Five more notes without two asterisks on these verses are not transcribed here: Akakios, Theodoret and the long note of Gennadius on verse 6 (columns 19–23), and two by Basil on verse 8 (column 24). Severus’s opening words on verse 8 are given above, but the gap on 5r may be too short for them.</p>
+<footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the Leipzig text from the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Google Books copy</a>. Abbreviations are written out, capitals and word breaks are ours, and small slips are possible. Letters cut by the edge or too worn to read are given in brown. The author names on 5r are Leipzig’s; on 5v the photograph names Basil and Theodoret itself, once each. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
+'''
