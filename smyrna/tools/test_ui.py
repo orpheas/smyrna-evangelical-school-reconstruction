@@ -65,7 +65,7 @@ with sync_playwright() as p:
  page.evaluate("entry('B-08')");assert [page.locator(s+' a[href*="ima.princeton.edu"]').count() for s in ('#inner','#b08view')]==[29+26,26];page.keyboard.press('Escape')
  page.goto(page.url.split('#')[0]+'#joshua');page.reload(timeout=60000);assert page.locator('.sequence').count()==14
  page.evaluate('go(0)');page.get_by_role('button',name='See the manuscripts').click();assert page.evaluate('location.hash')=='#manuscripts' and not page.locator('#see').is_visible()
- m=page.locator('main').inner_text();assert 'The Octateuch: 90%' in m and 'The Physiologus: 24%' in m and '240 shown here' in m and '25 on another site' in m and '142 more manuscripts' in m,m
+ m=page.locator('main').inner_text();assert 'The Octateuch: 95%' in m and 'The Physiologus: 24%' in m and '252 shown here' in m and '13 on another site' in m and '142 more manuscripts' in m,m
  assert page.locator('.strip button').count()==12
  page.locator('#ms-octateuch').get_by_role('button',name='Start at the first page').click();assert page.evaluate('location.hash')=='#octateuch/2r' and '1 of 265' in page.locator('main').inner_text() and page.locator('#prev').is_disabled()
  page.keyboard.press('ArrowRight');m=page.locator('main').inner_text();assert page.evaluate('location.hash')=='#octateuch/lost-2' and 'Between pages 1 and 2 of 265' in m and 'leaf lost after f.\u00a02' in m,m;page.keyboard.press('ArrowRight');assert page.evaluate('location.hash')=='#octateuch/4r' and '2 of 265' in page.locator('main').inner_text();page.keyboard.press('ArrowLeft');page.keyboard.press('ArrowLeft');assert page.evaluate('location.hash')=='#octateuch/2r'
@@ -76,6 +76,9 @@ with sync_playwright() as p:
  page.evaluate("read('octateuch','42r')") if page.evaluate("d.pages.octateuch.some(p=>p.page==='42r')") else None
  page.evaluate("read('octateuch','177v')");assert 'Greek verse on this page' in page.locator('.aside').inner_text();page.locator('.leafpic img').first.click();assert page.locator('#dialog').is_visible();page.keyboard.press('ArrowRight');assert page.evaluate('location.hash')=='#octateuch/177v';page.keyboard.press('Escape')
  page.evaluate("read('physiologus','156')");a=page.locator('.aside').inner_text();assert 'κοσμικὴν' in a and 'pink marble' in a and 'Redin 1916' in a,a;page.locator('.leafpic img').click();check('The book is handed over')
+ page.evaluate("read('octateuch','226v')");a=page.locator('.aside').inner_text();assert a.count('The Conway Library')==2 and page.locator('.leafpic img').count()==3 and 'Photograph in detail' in a,a;page.locator('.leafpic img').last.click();assert 'A-01 / f.\u00a0226v' in page.locator('#kicker').text_content() and page.locator('#inner img').count()==1;page.keyboard.press('Escape')
+ page.evaluate("read('octateuch','248v')");assert '3 more pictures' in page.locator('.aside').inner_text()
+ page.evaluate("read('octateuch','240v')");assert 'The burial of Joshua' in page.locator('.aside').inner_text() and page.locator('.leafpic img').count()==2
  page.evaluate("read('octateuch','239r')");assert 'We can only link to it' in page.locator('main').inner_text()
  page.goto(page.url.split('#')[0]+'#octateuch/226r');page.reload(timeout=60000);assert 'Joshua, f.\u00a0226r' in page.locator('main').inner_text() and 'f. 227r' in page.locator('.aside').inner_text()
  page.get_by_role('button',name='All manuscripts').click();assert page.evaluate('location.hash')=='#manuscripts';page.locator('nav button').first.click();assert page.locator('#banner').is_visible() and page.locator('#see').is_visible()

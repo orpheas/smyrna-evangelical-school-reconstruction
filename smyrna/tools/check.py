@@ -315,8 +315,8 @@ def validate():
     # Pages of the Manuscripts view: every print once, every folio's verse on the page that shows it.
     from pages import pages
     P=pages(); tally=lambda v:[sum(p['status']==s for p in v) for s in ('here','link','archive','none')]
-    assert tally(P['octateuch'])==[240,25,0,0] and tally(P['physiologus'])==[36,21,31,60]
-    pr=[n for p in P['octateuch'] for n in p['prints']]; assert len(pr)==294 and set(pr)=={r['handle'].split('/')[-1] for r in read('bologna')}
+    assert tally(P['octateuch'])==[252,13,0,0] and tally(P['physiologus'])==[36,21,31,60]
+    pr=[n for p in P['octateuch'] for n in p['prints'] if n.isdigit()]; assert len(pr)==294 and set(pr)=={r['handle'].split('/')[-1] for r in read('bologna')}
     assert [(P['octateuch'][i-1]['page'],p['page'],p['book']) for i,p in enumerate(P['octateuch']) if p['status']=='lost']==[('2r','lost-2','Genesis'),('125v','lost-126','Leviticus'),('228v','lost-228','Joshua'),('238v','lost-238','Joshua'),('244v','lost-244','Judges')]
     assert {p['page']:p['also'] for p in P['octateuch'] if p['also'] and p['status']!='lost'}=={'79r':'79v','174r':'174v','224r':'224v','226r':'227r'}
     on={n:p['page'] for p in P['octateuch'] for n in p['prints']}; vf={e['occurrence']:e['folio'] for e in read('epigrams')}
@@ -326,7 +326,8 @@ def validate():
     assert sum(max(0,h-o) for o,h in leaf.values())==13 and sum(r['status']=='Photographed; checked' for r in cov)==36 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
     co=read('courtauld');by={p['page']:p for p in P['octateuch']}
     assert len(co)==len(index(co,'sheet'))==len({r['url'] for r in co})==93 and sum(r['origin']=='Vienna photograph' for r in co)==11 and all(r['folio'] in by and r['url'] in {l['url'] for l in by[r['folio']]['links']} for r in co)
-    assert len([r for r in co if r['new_picture']])==17 and {r['folio'] for r in co if by[r['folio']]['status']=='link'}=={r['folio'] for r in co if r['new_picture']}-{'226v','227v'} and len({r['folio'] for r in co if by[r['folio']]['status']=='link'})==12
+    assert len([r for r in co if r['new_picture']])==17 and not any(by[r['folio']]['status']=='link' for r in co) and sum(all(not n.isdigit() for n in p['prints']) for p in P['octateuch'] if p['prints'])==12
+    assert all(bool(r['file'])==bool(r['new_picture']) and (not r['file'] or r['file'] in by[r['folio']]['prints'] and hashlib.sha256((root/'images'/(r['file']+'.jpg')).read_bytes()).hexdigest()==r['sha256']) for r in co)
     print(len(co),'Courtauld sheets open online, 17 with pictures that Bologna lacks.')
     print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes at most lack a photograph.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.

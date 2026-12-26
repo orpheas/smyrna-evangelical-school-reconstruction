@@ -59,8 +59,14 @@ def octateuch():
         links += [{'label': 'Vienna negative', 'url': x['record']} for x in rows('vienna') if x['folio'] == f]
         sheets = [x for x in rows('courtauld') if x['folio'] == f]
         links += [{'label': 'Courtauld print' + (' %d' % n if len(sheets) > 1 else ''), 'url': x['url']} for n, x in enumerate(sheets, 1)]
+        own = [x for x in sheets if x['file']]
+        prints[f] = prints[f] + [x['file'] for x in own]
         pages.append({'page': f, 'book': r['book'], 'scenes': scenes[f] or [{'passage': '', 'subject': r['subject'], 'basis': 'print' if prints[f] else 'plate'}],
                       'prints': prints[f], 'links': links, 'status': 'here' if prints[f] else 'link' if links else 'none', 'also': ''})
+        for x in own:
+            if x['extra_scene']:
+                passage, subject = x['extra_scene'].split(' ', 1)
+                pages[-1]['scenes'] = pages[-1]['scenes'] + [{'passage': passage, 'subject': subject, 'basis': 'plate'}]
     by = {p['page']: p for p in pages}
     for f, homes in moved.items():
         for h in homes:
