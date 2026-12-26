@@ -1,4 +1,4 @@
-"""Write the trial reading page for leaf 5 of the Smyrna Octateuch."""
+"""Write the trial reading pages for leaves 5 and 6 of the Smyrna Octateuch."""
 import html
 import re
 
@@ -43,20 +43,19 @@ def leaf(rows, place):
 
 
 def other_pages():
-    rows = [r for r in read('text_survey') if r['amount'] == 'passage' and r['folio'] != '5v']
+    rows = [r for r in read('text_survey') if r['amount'] == 'passage' and r['folio'] not in ('5v', '6v')]
     return ''.join(f'<li><a href="./#octateuch/{r["folio"]}">Page {r["folio"]}</a>: {html.escape(r["note"])}</li>' for r in rows)
+
+
+def figure(number, alt, caption):
+    p = next(r for r in read('bologna') if r['handle'].endswith('/' + number))
+    return (f'<figure><img src="images/{p["uuid"]}.jpg" alt="{alt}"><figcaption>{caption} '
+            f'<a href="{p["url"]}">Bologna photograph {number}</a>, Fondazione Federico Zeri, '
+            '<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</figcaption></figure>')
 
 
 def reading_page():
     rows = read('reading_a01')
-    photo = {r['handle'].split('/')[-1]: r for r in read('bologna')}
-
-    def figure(number, alt, caption):
-        p = photo[number]
-        return (f'<figure><img src="images/{p["uuid"]}.jpg" alt="{alt}"><figcaption>{caption} '
-                f'<a href="{p["url"]}">Bologna photograph {number}</a>, Fondazione Federico Zeri, '
-                '<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</figcaption></figure>')
-
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading leaf 5 of the Smyrna Octateuch · trial page</title>
@@ -81,8 +80,46 @@ def reading_page():
 <p>Leipzig prints these on the same verses, but the photograph of 5r shows that they did not stand where Leipzig has them. They may have been elsewhere on the leaf, or missing from Smyrna.</p>
 {leaf(rows, 'unplaced')}
 <p>Five more notes without two asterisks on these verses are not transcribed here: Akakios, Theodoret and the long note of Gennadius on verse 6 (columns 19–23), and two by Basil on verse 8 (column 24). Severus’s opening words on verse 8 are given above, but the gap on 5r may be too short for them.</p>
+<p><a href="reading-leaf-6.html">Go on to leaf 6: Genesis 1:14–23</a></p>
 <h2>Where else can the text be read?</h2>
-<p>We looked at all 294 Octateuch photographs from Bologna to see how much text each one shows. They were taken for the pictures, so most show little of it: 110 have only clipped lines or captions, 135 have one or two lines, and 42 have three to nine. Seven show ten lines or more. One is 5v, above. The others are:</p>
+<p>We looked at all 294 Octateuch photographs from Bologna to see how much text each one shows. They were taken for the pictures, so most show little of it: 110 have only clipped lines or captions, 135 have one or two lines, and 42 have three to nine. Seven show ten lines or more. One is 5v, above. Another is 6v, on the <a href="reading-leaf-6.html">page for leaf 6</a>. The others are:</p>
 <ul>{other_pages()}</ul>
 <footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the Leipzig text from the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Google Books copy</a>. Abbreviations are written out, capitals and word breaks are ours, and small slips are possible. Letters cut by the edge or too worn to read are given in brown. The author names on 5r are Leipzig’s; on 5v the photograph names Basil and Theodoret itself, once each. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
+'''
+
+
+def leaf_6_page():
+    rows = read('reading_a01')
+    return f'''<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading leaf 6 of the Smyrna Octateuch · trial page</title>
+<style>{STYLE}</style>
+<nav><a href="./#octateuch/6r">Smyrna Octateuch, leaf 6</a> / Trial reading page / <a href="reading-leaf-5.html">Leaf 5</a></nav>
+<main id="page"><h1>Reading leaf 6: Genesis 1:14–23</h1>
+<p>The sun, the moon and the stars, then the fish and the birds. The Smyrna Octateuch burned in 1922. This page puts together the text of one leaf: the words that can still be read in the photographs, and, where the photographs stop, the same passages from the edition printed in Leipzig in 1772.</p>
+<div class="key"><span><span lang="el" class="s">Καὶ εἶπεν ὁ θεὸς</span> read in a photograph of the Smyrna page</span><span><span lang="el" class="l">Καὶ εἶπεν ὁ Θεὸς</span> taken from Leipzig, not seen in Smyrna</span><label><input type="checkbox" onchange="document.getElementById('page').classList.toggle('only',this.checked)"> Fade the Leipzig text</label></div>
+<p>The brown words are a stand-in. Leipzig was printed from another manuscript, and its editor, Nikephoros Theotokis, moved notes about, corrected errors silently and took his Bible text from an earlier printed book. The Smyrna leaf may have differed, and on the back of this one we can see that it did.</p>
+<h2>What this leaf tells us</h2>
+<p><b>Smyrna kept words that Leipzig lost.</b> In Eusebius’s note on the back, Leipzig’s editor added a footnote: the sense is incomplete, and something seems to be missing. At that place the Smyrna photograph has <span lang="el">τῶν φαινομένων· εἰ δὲ ἐκινεῖτο ὁ οὐρανὸς</span>, “… of the things we see. But if heaven moved …”. Leipzig does not have these words. They lead well into what it prints next: “the things said before would not happen”. The spacing shows that a few more words stood there, outside the photograph. We have not checked a modern edition of these notes, so this may already be known.</p>
+<p><b>Two notes were not here.</b> Beside the picture on the back, only the last letters of each line survive. Of the 28 line ends, 24 fall into place in Leipzig’s notes by Severus, Basil and Theodore, about 50 letters apart. They do so only if two notes that Leipzig prints between them are left out.</p>
+<h2>Before the first photograph</h2>
+<p>These notes come next in Leipzig after the last one on leaf 5. The end of that note and some or all of these probably filled the top of 6r. None of it was photographed, as far as we know.</p>
+{leaf(rows, 'before 6r')}
+<h2>Front of the leaf (6r)</h2>
+{figure('73865', 'A bowl of starry sky with the sun and the moon, above an oval of land and sea.', 'The sun, the moon and the stars. To the right are the first letters of each line of the notes; one more line starts below the picture.')}
+{leaf(rows, '6r')}
+<p>The line beginnings fall 53 to 60 letters apart in Leipzig’s text, apart from the two lines around Theodoret’s name. Six more lines are too worn to read, and six is the number that should stand there.</p>
+<h2>Between the two photographs</h2>
+<p>Leipzig prints these notes next. We cannot tell which stood at the foot of 6r and which at the top of 6v, or whether all of them were in Smyrna.</p>
+{leaf(rows, '6r to 6v')}
+<h2>Back of the leaf (6v)</h2>
+{figure('73866', 'Birds in the air and fish and sea creatures in the water, with lines of Greek above and below.', 'Birds, fish and sea creatures. Three lines of Bible text stand above the picture and ten lines of notes below, with an eleventh half cut off at the foot. The notes are cut at the left.')}
+{leaf(rows, '6v')}
+<p>The notes here lag behind the Bible text: the verses are 1:22–23, while the notes are still on 1:16–17. Below the picture, more than half of each line lies outside the photograph. Leipzig usually fills the gap to the right length, about 50 to 60 letters, but not everywhere. After <span lang="el">αὐτὸν</span> it has about twice too much, so Smyrna must have been shorter there. On both sides of the new words it has only about half enough.</p>
+<p>Two smaller differences are less certain. Where Leipzig says that the lights are “hindered” (<span lang="el">κεκωλυμένοι</span>), Smyrna ends in <span lang="el">-λημένοι</span>, probably “glued on” (<span lang="el">κεκολλημένοι</span>), which suits the argument better. Where Leipzig has <span lang="el">ἑτέρου τινὰ</span>, Smyrna seems to have <span lang="el">ἑτέρως τινὰ</span>.</p>
+<h2>Notes without a place</h2>
+<p>These are the two notes that Leipzig prints between Severus and Theodore. They did not stand there in Smyrna. They may have been elsewhere, or missing.</p>
+{leaf(rows, 'unplaced 6')}
+<p>As on leaf 5, notes that Theotokis marked with two asterisks, because he added them from printed books, are left out: three by Basil, on verses 11, 14 and 18. Leipzig’s notes on verses 20–22 are not given either, because they must have come after this leaf.</p>
+<footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the Leipzig text from the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Google Books copy</a>. Abbreviations are written out, capitals and word breaks are ours, and small slips are possible. Letters cut by the edge or too worn to read are given in brown. The author names are Leipzig’s, except that 6r names Theodoret itself. In the narrow column on 6v many line ends are only two or three letters, and we used Leipzig to decide what they are. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
 '''
