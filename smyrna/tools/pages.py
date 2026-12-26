@@ -83,6 +83,7 @@ def octateuch():
 
 def physiologus():
     plates = {r['page']: r for r in rows('b08_plates')}
+    weitzmann = {n for r in rows('weitzmann') if r['shelfmark'] == 'B-08' for n in range(int(r['first_page']), int(r['last_page']) + 1)}
     bernabo = {}
     for r in rows('bernabo_b08'):
         bernabo.setdefault(r['page'], r)
@@ -95,7 +96,8 @@ def physiologus():
         pages.append({'page': p, 'book': r['section'], 'scenes': [{'passage': r['chapter'], 'subject': r['subject'], 'basis': ''}],
                       'prints': [plates[p]['image']] if p in plates else [], 'links': links,
                       'status': 'here' if p in plates else 'link' if links else 'archive' if b else 'none',
-                      'also': '; '.join(filter(None, ['Bernabò 1998, fig. ' + b['figure'], b['vienna_negative'] and 'Vienna ' + b['vienna_negative']])) if b else ''})
+                      'also': '; '.join(filter(None, ['Bernabò 1998, fig. ' + b['figure'], b['vienna_negative'] and 'Vienna ' + b['vienna_negative']])) if b else '',
+                      'weitzmann': bool(b) and int(p) in weitzmann})
     return pages
 
 

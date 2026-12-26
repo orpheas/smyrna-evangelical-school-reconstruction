@@ -77,6 +77,7 @@ with sync_playwright() as p:
  page.evaluate("read('octateuch','177v')");assert 'Greek verse on this page' in page.locator('.aside').inner_text();page.locator('.leafpic img').first.click();assert page.locator('#dialog').is_visible();page.keyboard.press('ArrowRight');assert page.evaluate('location.hash')=='#octateuch/177v';page.keyboard.press('Escape')
  page.evaluate("read('physiologus','156')");a=page.locator('.aside').inner_text();assert 'κοσμικὴν' in a and 'pink marble' in a and 'Redin 1916' in a,a;page.locator('.leafpic img').click();check('The book is handed over')
  page.evaluate("read('octateuch','226v')");a=page.locator('.aside').inner_text();assert a.count('The Conway Library')==2 and page.locator('.leafpic img').count()==3 and 'Photograph in detail' in a,a;page.locator('.leafpic img').last.click();assert 'A-01 / f.\u00a0226v' in page.locator('#kicker').text_content() and page.locator('#inner img').count()==1;page.keyboard.press('Escape')
+ page.evaluate("read('physiologus','5')");assert 'Dumbarton Oaks' in page.locator('.gone').inner_text()
  page.evaluate("read('octateuch','248v')");assert '3 more pictures' in page.locator('.aside').inner_text()
  page.evaluate("read('octateuch','240v')");assert 'The burial of Joshua' in page.locator('.aside').inner_text() and page.locator('.leafpic img').count()==2
  page.evaluate("read('octateuch','239r')");assert 'We can only link to it' in page.locator('main').inner_text()
