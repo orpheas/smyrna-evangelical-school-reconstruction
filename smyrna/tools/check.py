@@ -317,7 +317,8 @@ def validate():
     P=pages(); tally=lambda v:[sum(p['status']==s for p in v) for s in ('here','link','archive','none')]
     assert tally(P['octateuch'])==[240,25,0,0] and tally(P['physiologus'])==[36,21,31,60]
     pr=[n for p in P['octateuch'] for n in p['prints']]; assert len(pr)==294 and set(pr)=={r['handle'].split('/')[-1] for r in read('bologna')}
-    assert {p['page']:p['also'] for p in P['octateuch'] if p['also']}=={'79r':'79v','174r':'174v','224r':'224v','226r':'227r'}
+    assert [(P['octateuch'][i-1]['page'],p['page'],p['book']) for i,p in enumerate(P['octateuch']) if p['status']=='lost']==[('2r','lost-2','Genesis'),('125v','lost-126','Leviticus'),('228v','lost-228','Joshua'),('238v','lost-238','Joshua'),('244v','lost-244','Judges')]
+    assert {p['page']:p['also'] for p in P['octateuch'] if p['also'] and p['status']!='lost'}=={'79r':'79v','174r':'174v','224r':'224v','226r':'227r'}
     on={n:p['page'] for p in P['octateuch'] for n in p['prints']}; vf={e['occurrence']:e['folio'] for e in read('epigrams')}
     assert all(vf[l['occurrence']] in ('',on[l['handle'].split('/')[-1]]) for l in read('links'))
     leaf={}

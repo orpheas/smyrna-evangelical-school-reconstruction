@@ -1,7 +1,8 @@
 """The illustrated pages of A-01 and B-08 in reading order, for the Manuscripts view.
 
 status: here = picture on this site; link = picture on another site;
-archive = photograph known, not online; none = no known photograph.
+archive = photograph known, not online; none = no known photograph;
+lost = leaf already missing before 1922 (lost_a01.csv), never counted as a page.
 """
 import csv, re
 from pathlib import Path
@@ -28,6 +29,9 @@ def octateuch():
     prints, scenes, placed = {f: [] for f in folios}, {f: [] for f in folios}, {}
     for book in BOOKS:
         for r in rows(book.lower() + '_scenes'):
+            # The scenes no photograph shows stand on the lost leaves, added below.
+            if r['basis'] == 'none':
+                continue
             scenes[r['folio']].append({k: r[k] for k in ('passage', 'subject', 'basis')})
             for n in filter(None, r['photographs'].split('; ')):
                 if n not in placed:
@@ -59,6 +63,13 @@ def octateuch():
     for f, homes in moved.items():
         for h in homes:
             by[h]['also'] = '; '.join(filter(None, [by[h]['also'], f]))
+    for r in rows('lost_a01'):
+        at = max(i for i, p in enumerate(pages) if p['status'] != 'lost' and int(p['page'][:-1]) <= int(r['after']))
+        pictures = r['subjects'].split('; ') if r['pictures'] != '0' else ['Text only, without a picture']
+        pages.insert(at + 1, {'page': 'lost-' + r['after'], 'book': r['passage'].split()[-1] if r['after'] == '2' else r['passage'].split()[0],
+                              'scenes': [{'passage': '', 'subject': s[0].upper() + s[1:], 'basis': ''} for s in pictures], 'prints': [],
+                              'links': [{'label': 'Vat. gr. 747, f. ' + r['vat747'], 'url': 'https://digi.vatlib.it/view/MSS_Vat.gr.747/%04d' % int(r['viewer'])}],
+                              'status': 'lost', 'also': r['passage']})
     return pages
 
 
