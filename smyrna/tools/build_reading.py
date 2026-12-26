@@ -169,6 +169,29 @@ def joshua_page():
 <footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the rest from the Vatican’s scans, with the <a href="https://books.google.com/books?id=FiNVAAAAcAAJ">Leipzig edition</a> as a guide to the abbreviations. Abbreviations are written out; capitals, punctuation, spelling of vowels and word breaks are regularised, and small slips are possible. In 2:22 and in the note on it, 747 seems to write <span lang="el">ἐξήτησαν</span>; we give <span lang="el">ἐξεζήτησαν</span>. In 2:6 the writer of 747 changed <span lang="el">τοῖς ἐστοιβασμένοις</span> to <span lang="el">τῆς ἐστοιβασμένης</span>, and we give the corrected words. Note numbers are given where we could read them in 747, or, for 14, work them out. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
 '''
 
+def comparison_page():
+    rows = read('vatican_comparison')
+    where = {'same': 'At the same words', 'near': 'Close by', '': 'Cannot tell'}
+    tables = ''
+    for book in dict.fromkeys(r['book'] for r in rows):
+        body = ''.join(f"""<tr><td><a href="./#octateuch/{r['folio']}">{r['folio']}</a></td><td>{r['passage']}</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{int(r['viewer']):04d}">{r['vat']}</a></td><td>{where[r['picture']]}</td><td>{'<b>Small difference.</b> ' if r['wording'] == 'small' else ''}{re.sub(r'([Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿ ,·…’]*[Ͱ-Ͽἀ-῿]|-[Ͱ-Ͽἀ-῿]+)', r'<span lang="el">\1</span>', html.escape(r['note'], quote=False))}</td></tr>""" for r in rows if r['book'] == book)
+        tables += f'<h2>{book}</h2><div class="wide"><table><thead><tr><th>Smyrna</th><th>Passage</th><th>Vat. gr. 747</th><th>Picture stands</th><th>Notes</th></tr></thead><tbody>{body}</tbody></table></div>'
+    same, near = (sum(r['picture'] == k for r in rows) for k in ('same', 'near'))
+    return f'''<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Smyrna Octateuch beside Vat. gr. 747</title>
+<style>{STYLE}.wide{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;min-width:44rem;font-size:.92rem}}th,td{{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid #e2dac9}}th{{font-family:system-ui,sans-serif;font-size:.8rem;color:#5f574b}}td:nth-child(1),td:nth-child(3){{white-space:nowrap}}td:nth-child(2){{min-width:8rem}}td:nth-child(4){{min-width:7.5rem}}</style>
+<nav><a href="./#octateuch">Smyrna Octateuch</a> / Comparison / <a href="reading-leaf-5.html">Leaf 5</a> / <a href="reading-leaf-6.html">Leaf 6</a> / <a href="reading-numbers.html">Numbers</a> / <a href="reading-joshua.html">Joshua 2</a></nav>
+<main id="page"><h1>The Smyrna Octateuch beside its Vatican relative</h1>
+<p>The Smyrna Octateuch burned in 1922. Most of its photographs show the pictures, with only a few lines of text around them. We compared those lines with an older illustrated Octateuch that survives, manuscript <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747">Vat. gr. 747</a> in the Vatican Library.</p>
+<p><b>The text is nearly word for word the same.</b> {len(rows)} photographs that show three to nine lines were compared, from Genesis, Exodus, Numbers, Deuteronomy and Joshua. All {len(rows)} passages are in 747. The words we could read are the same, apart from three small differences marked below. One worn note, on 49v, was not found in 747.</p>
+<p><b>The pictures sit in the same places.</b> In {same} photographs the picture stands at exactly the same words as in 747. In {near} more it is close by, at most about ten lines away. In the other {len(rows) - same - near} the photograph does not show enough to tell.</p>
+<p><b>What this means.</b> Where the photographs show no text, 747 is a good guide to what the Smyrna page probably said. It is not a copy of it: single words differ, the pictures are drawn differently, and the notes around the text are often arranged differently on the page.</p>
+<p><b>What it does not cover.</b> No photograph in this group comes from Leviticus, Judges or Ruth. One more, of leaf 2r, shows a list of contents, which we did not find on the leaves just before Genesis in 747. Longer passages are on the reading pages for <a href="reading-leaf-5.html">leaf 5</a>, <a href="reading-leaf-6.html">leaf 6</a>, <a href="reading-numbers.html">Numbers</a> and <a href="reading-joshua.html">Joshua 2</a>.</p>
+{tables}
+<footer><p>Both manuscripts were read by eye, Smyrna from Bologna’s full-size photographs and 747 from the Vatican’s scans. Differences in accents, abbreviations and the spelling of vowels were not counted, and words cut off or too worn to read could not be compared. The table is in <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction/blob/main/smyrna/data/vatican_comparison.csv">vatican_comparison.csv</a>.</p></footer></main></html>'''
+
+
 def numbers_page():
     rows = read('reading_a01')
     return f'''<!doctype html>
