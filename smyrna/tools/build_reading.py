@@ -171,12 +171,15 @@ def joshua_page():
 
 def comparison_page():
     rows = read('vatican_comparison')
-    where = {'same': 'At the same words', 'near': 'Close by', '': 'Cannot tell'}
+    where = {'same': 'At the same words', 'near': 'Close by', '': 'Cannot tell', 'elsewhere': 'Elsewhere'}
+    other = {r['folio']: r for r in read('vatican746')}
+    greek = lambda s: re.sub(r'([Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿ ,·…’]*[Ͱ-Ͽἀ-῿]|-[Ͱ-Ͽἀ-῿]+)', r'<span lang="el">\1</span>', html.escape(s, quote=False))
+    link = lambda r: f'<a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{int(r["viewer"]):04d}">{r["vat"]}</a>' if r['vat'] else f'Lost; 746: <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/{int(other[r["folio"]]["viewer"]):04d}">{other[r["folio"]]["vat"]}</a>'
     kept = [r for r in rows if r['vat']]
     prints = sum(r['source'] == 'Bologna' for r in kept)
     tables = ''
     for book in dict.fromkeys(r['book'] for r in rows):
-        body = ''.join(f"""<tr><td><a href="./#octateuch/{r['folio']}">{r['folio']}</a></td><td>{r['passage']}</td><td>{f'<a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{int(r["viewer"]):04d}">{r["vat"]}</a>' if r['vat'] else 'Lost'}</td><td>{where[r['picture']] if r['vat'] else '–'}</td><td>{'<b>Small difference.</b> ' if r['wording'] == 'small' else ''}{re.sub(r'([Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿ ,·…’]*[Ͱ-Ͽἀ-῿]|-[Ͱ-Ͽἀ-῿]+)', r'<span lang="el">\1</span>', html.escape(r['note'], quote=False))}</td></tr>""" for r in rows if r['book'] == book)
+        body = ''.join(f"""<tr><td><a href="./#octateuch/{r['folio']}">{r['folio']}</a></td><td>{r['passage']}</td><td>{link(r)}</td><td>{where[(r if r['vat'] else other[r['folio']])['picture']]}</td><td>{'<b>Small difference.</b> ' if r['wording'] == 'small' else ''}{greek(r['note'] + ('' if r['vat'] else ' ' + other[r['folio']]['note']))}</td></tr>""" for r in rows if r['book'] == book)
         tables += f'<h2>{book}</h2><div class="wide"><table><thead><tr><th>Smyrna</th><th>Passage</th><th>Vat. gr. 747</th><th>Picture stands</th><th>Notes</th></tr></thead><tbody>{body}</tbody></table></div>'
     same, near = (sum(r['picture'] == k for r in kept) for k in ('same', 'near'))
     return f'''<!doctype html>
@@ -189,10 +192,10 @@ def comparison_page():
 <p><b>The text is nearly word for word the same.</b> {len(kept)} pictures with some text around them were compared, from all eight books: {prints} photographs at Bologna, and {len(kept) - prints} pictures from Hesseling’s 1909 plates and the Vienna negatives. All {len(kept)} passages are in 747. The words we could read are the same, apart from three small differences marked below. One worn note, on 49v, was not found in 747.</p>
 <p><b>The pictures sit in the same places.</b> In {same} cases the picture stands at exactly the same words as in 747. In {near} more it is close by, at most about ten lines away. In the other {len(kept) - same - near} the photograph does not show enough to tell.</p>
 <p><b>What this means.</b> Where the photographs show no text, 747 is a good guide to what the Smyrna page probably said. It is not a copy of it: single words differ, the pictures are drawn differently, and the notes around the text are often arranged differently on the page.</p>
-<p><b>Where 747 cannot help.</b> It has lost leaves of its own. Two Smyrna photographs, 120v and 141r, show words of Leviticus that are missing there. The first 24 verses of Judges are missing too.</p>
+<p><b>Where 747 cannot help.</b> It has lost leaves of its own: Leviticus 4:34–5:21, Leviticus from 23:27 to the end, and the start of Judges, up to 1:24. A second relative in the Vatican, <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2">Vat. gr. 746</a>, still has all three, on pages <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0048">267v–268v</a>, <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0142">302v–310v</a> and <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.2/0609">468r–470r</a>. Three Smyrna pictures with readable text fall in these gaps: 120v, 141r and 239r. In all three the words we could read are the same in 746.</p>
 <p><b>What it does not cover.</b> Judges and Ruth have no photographs at Bologna, and the plates show only short pieces of text. Another photograph, of leaf 2r, shows a list of contents, which we did not find on the leaves just before Genesis in 747. Longer passages are on the reading pages for <a href="reading-leaf-5.html">leaf 5</a>, <a href="reading-leaf-6.html">leaf 6</a>, <a href="reading-numbers.html">Numbers</a> and <a href="reading-joshua.html">Joshua 2</a>.</p>
 {tables}
-<footer><p>Both manuscripts were read by eye, Smyrna from Bologna’s full-size photographs, Hesseling’s plates in the Princeton Index and the Vienna previews, and 747 from the Vatican’s scans. Differences in accents, abbreviations and the spelling of vowels were not counted, and words cut off or too worn to read could not be compared. The table is in <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction/blob/main/smyrna/data/vatican_comparison.csv">vatican_comparison.csv</a>.</p></footer></main></html>'''
+<footer><p>All three manuscripts were read by eye, Smyrna from Bologna’s full-size photographs, Hesseling’s plates in the Princeton Index and the Vienna previews, and 746 and 747 from the Vatican’s scans. Differences in accents, abbreviations and the spelling of vowels were not counted, and words cut off or too worn to read could not be compared. The table is in <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction/blob/main/smyrna/data/vatican_comparison.csv">vatican_comparison.csv</a>, and the three passages in 746 are in <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction/blob/main/smyrna/data/vatican746.csv">vatican746.csv</a>.</p></footer></main></html>'''
 
 
 def numbers_page():
