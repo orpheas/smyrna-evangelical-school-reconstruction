@@ -9,7 +9,7 @@ STYLE = '''*{box-sizing:border-box}body{max-width:72rem;margin:auto;padding:2rem
 
 
 def greek(text):
-    """Words outside {} were read in a photograph; words inside come from Leipzig."""
+    """Words outside {} were read in a photograph; words inside come from the stand-in: Vat. gr. 747 for leaf 5, Leipzig for leaf 6."""
     assert text.count('{') == text.count('}') and text.count('*') % 2 == 0
     out = []
     for piece in re.split(r'(\{[^{}]*\}|\*|/)', text):
@@ -30,9 +30,14 @@ def column_link(columns):
     return f'<a href="{GOOGLE}{first - (first + 1) % 2}">Leipzig col. {columns}</a>'
 
 
+def vatican_link(page):
+    number = {'15r': '0024', '15v': '0025', '16r': '0026'}[page]
+    return f'<a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{number}">Vat. gr. 747, {page}</a> · '
+
+
 def block(row):
     label = row['author'] if row['kind'] == 'Note' else 'Bible text'
-    return (f'<div class="note"><p class="who"><b>{html.escape(label)}</b> · {column_link(row["columns"])}</p>'
+    return (f'<div class="note"><p class="who"><b>{html.escape(label)}</b> · {vatican_link(row["vat"]) if row["vat"] else ""}{column_link(row["columns"])}</p>'
             f'<p class="sum">{html.escape(row["summary"])}</p><p lang="el">{greek(row["text"])}</p></div>')
 
 
@@ -62,16 +67,16 @@ def reading_page():
 <style>{STYLE}</style>
 <nav><a href="./#octateuch/5r">Smyrna Octateuch, leaf 5</a> / Trial reading page</nav>
 <main id="page"><h1>Reading leaf 5: Genesis 1:6–13</h1>
-<p>The Smyrna Octateuch burned in 1922. This page puts together the text of one leaf, front and back: the words that can still be read in the photographs, and, where the photographs stop, the same passages from the edition printed in Leipzig in 1772.</p>
-<div class="key"><span><span lang="el" class="s">Καὶ εἶπεν ὁ θεὸς</span> read in a photograph of the Smyrna page</span><span><span lang="el" class="l">Καὶ εἶπεν ὁ Θεὸς</span> taken from Leipzig, not seen in Smyrna</span><label><input type="checkbox" onchange="document.getElementById('page').classList.toggle('only',this.checked)"> Fade the Leipzig text</label></div>
-<p>The brown words are a stand-in. Leipzig was printed from another manuscript, and its editor, Nikephoros Theotokis, moved notes about, corrected errors silently and took his Bible text from an earlier printed book. The Smyrna leaf may have differed.</p>
+<p>The Smyrna Octateuch burned in 1922. This page puts together the text of one leaf, front and back: the words that can still be read in the photographs, and, where the photographs stop, the same passages from a close relative, manuscript Vat. gr. 747 in the Vatican Library.</p>
+<div class="key"><span><span lang="el" class="s">Καὶ εἶπεν ὁ θεὸς</span> read in a photograph of the Smyrna page</span><span><span lang="el" class="l">Καὶ εἶπεν ὁ Θεὸς</span> taken from Vat. gr. 747, not seen in Smyrna</span><label><input type="checkbox" onchange="document.getElementById('page').classList.toggle('only',this.checked)"> Fade the Vatican text</label></div>
+<p>The brown words are a stand-in. Vat. gr. 747 has the same kind of pictures and notes as the Smyrna book, and where both can be read on this leaf they nearly always agree. The Smyrna leaf may still have differed. We read the manuscript on the Vatican’s website, pages <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0024">15r</a>, <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0025">15v</a> and <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0026">16r</a>. Until December 2026 this page used the edition printed in Leipzig in 1772; the links to it are kept beside each passage.</p>
 <h2>Front of the leaf (5r)</h2>
 {figure('73863', 'Bands of water and sky, with lines of Greek above and below.', 'The firmament between the waters. The print cuts off the right part of every line.')}
 {leaf(rows, '5r')}
-<p>Most gaps fit. Where a line runs on past the edge, the Leipzig words that fill it come to about the same length each time, between 50 and 60 letters. One does not: after <span lang="el">τὸ αὐτὸ</span> Leipzig has about 110.</p>
-<p><b>Two related manuscripts show what probably stood there.</b> The Vatican Library has put online two Octateuchs with the same pictures and notes: <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0025">Vat. gr. 747, page 15v</a>, and <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.1/0027">Vat. gr. 746, page 22r</a>. Both leave out the Bible quotation that ends the first note in Leipzig. They go straight on to a new heading, <span lang="el">Ἰωάννου</span> (747: “John Chrysostom”), and begin the next note with <span lang="el">Καὶ εἶπεν ὁ Θεὸς, γενηθήτω στερέωμα</span>. That comes to 50 letters with the short heading and 64 with the long one, so it fits the Smyrna line. If Smyrna had the same heading, the second note went under Chrysostom’s name, not Severus’s as in Leipzig.</p>
+<p><b>The gaps fit.</b> Seven times a line on 5r runs on past the edge of the photograph. The words of Vat. gr. 747 that fill it come to between 52 and 64 letters every time. Leipzig did not fit everywhere: after <span lang="el">τὸ αὐτὸ</span> it has about 110 letters. Vat. gr. 747 and its relative <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.1/0027">Vat. gr. 746, page 22r</a>, leave out a Bible quotation there and begin a new note under the name of John (<span lang="el">Ἰωάννου</span>; 747 adds “Chrysostom”). If Smyrna had the same heading, that note went under Chrysostom’s name, not Severus’s as in Leipzig.</p>
+<p><b>Where 747 differs from Leipzig.</b> Most differences are single words. The largest is in the note on the many heavens, where 747 and 746 have a sentence that Leipzig lacks: <span lang="el">διὰ τοῦτο τοίνυν οὕτως εἴρηται, οἱ οὐρανοὶ τῶν οὐρανῶν</span>, “this is why it says ‘the heavens of heavens’”. At the end of Basil’s note 747 has <span lang="el">ἀποδείξεις</span> (“proofs”) for Leipzig’s <span lang="el">ὑπολήψεις</span> (“opinions”).</p>
 <h2>Between the two photographs</h2>
-<p>The rest of 5r and the top of 5v are not in any photograph we know. These passages come next in Leipzig. We cannot tell where one side ended and the other began.</p>
+<p>The rest of 5r and the top of 5v are not in any photograph we know. These passages come next in Vat. gr. 747, after a long note by Gennadius that is not transcribed here. We cannot tell where one side ended and the other began.</p>
 {leaf(rows, 'between')}
 <h2>Back of the leaf (5v)</h2>
 {figure('73864', 'Water flowing round a dark hill of plants, beside two blocks of Greek text.', 'Dry land and plants. This photograph shows almost the whole lower half of the page: Bible text on the left, notes on the right.')}
@@ -82,14 +87,14 @@ def reading_page():
 <p>The Vatican manuscripts agree with Smyrna here. <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0026">Vat. gr. 747, page 16r</a>, has the same five notes in the same order. It gives the first to Basil, runs the second on without a break, numbers the short note 18, and has <span lang="el">κατὰ τόπους εἶναι</span>. <a href="https://digi.vatlib.it/view/MSS_Vat.gr.746.pt.1/0029">Vat. gr. 746, page 23r</a>, also gives the first to Basil.</p>
 <p>We could read only short extracts of Petit’s book in Google Books. We did not find the notes on the front of this leaf there. Athens 43 and Patmos 216 are listed by the French manuscript institute (IRHT), but we found no scan of either that is open to the public.</p>
 <h2>Notes without a place</h2>
-<p>Leipzig prints these on the same verses, but the photograph of 5r shows that they did not stand where Leipzig has them. They may have been elsewhere on the leaf, or missing from Smyrna. In <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0025">Vat. gr. 747</a> the note by Basil stands before Severus’s note on the vault, and Chrysostom’s stands after the note on the many heavens. We did not see the one by Hippolytus there.</p>
+<p>Leipzig prints these on the same verses, but the photograph of 5r shows that they did not stand where Leipzig has them. They may have been elsewhere on the leaf, or missing from Smyrna. Vat. gr. 747 has all three. The one by Hippolytus comes first, on <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0024">page 15r</a>, before the notes on the firmament. On <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0025">page 15v</a> the one by Basil stands just before Severian’s note on the vault, and Chrysostom’s stands after the note on the many heavens.</p>
 {leaf(rows, 'unplaced')}
-<p>Five more notes without two asterisks on these verses are not transcribed here: Akakios, Theodoret and the long note of Gennadius on verse 6 (columns 19–23), and two by Basil on verse 8 (column 24). Severus’s opening words on verse 8 are given above, but the gap on 5r may be too short for them.</p>
+<p>Five more notes without two asterisks on these verses are not transcribed here: Akakios, Theodoret and the long note of Gennadius on verse 6 (columns 19–23), and two by Basil on verse 8 (column 24). Vat. gr. 747 has at least those of Akakios and Gennadius.</p>
 <p><a href="reading-leaf-6.html">Go on to leaf 6: Genesis 1:14–23</a></p>
 <h2>Where else can the text be read?</h2>
 <p>We looked at all 294 Octateuch photographs from Bologna to see how much text each one shows. They were taken for the pictures, so most show little of it: 110 have only clipped lines or captions, 135 have one or two lines, and 42 have three to nine. Seven show ten lines or more. One is 5v, above. Another is 6v, on the <a href="reading-leaf-6.html">page for leaf 6</a>. The others are:</p>
 <ul>{other_pages()}</ul>
-<footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the Leipzig text from the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Google Books copy</a>. Abbreviations are written out, capitals and word breaks are ours, and small slips are possible. Letters cut by the edge or too worn to read are given in brown. The author names on 5r are Leipzig’s; on 5v the photograph names Basil and Theodoret itself, once each. Didymus’s name comes from Petit’s edition. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
+<footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the rest from the Vatican’s scans, with the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Leipzig edition</a> as a guide to the abbreviations. Abbreviations are written out; capitals, punctuation, spelling of vowels and word breaks are regularised, and small slips are possible. In Basil’s note, 747 seems to write <span lang="el">σπείλου</span> for Leipzig’s <span lang="el">σπέκλου</span>, which we kept. Letters cut by the edge or too worn to read are given in brown. The author names on 5r are from Vat. gr. 747; on 5v the photograph names Basil and Theodoret itself, once each. Didymus’s name comes from Petit’s edition. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
 '''
 
 
