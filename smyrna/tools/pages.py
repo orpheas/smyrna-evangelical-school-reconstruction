@@ -57,6 +57,8 @@ def octateuch():
             wanted = illustrations(r['hesseling']) or ({13} if f == '10v' else set())
             links = [{'label': 'Hesseling’s 1909 plate', 'url': x['url']} for x in index if illustrations(x['illustrations']) & wanted]
         links += [{'label': 'Vienna negative', 'url': x['record']} for x in rows('vienna') if x['folio'] == f]
+        sheets = [x for x in rows('courtauld') if x['folio'] == f]
+        links += [{'label': 'Courtauld print' + (' %d' % n if len(sheets) > 1 else ''), 'url': x['url']} for n, x in enumerate(sheets, 1)]
         pages.append({'page': f, 'book': r['book'], 'scenes': scenes[f] or [{'passage': '', 'subject': r['subject'], 'basis': 'print' if prints[f] else 'plate'}],
                       'prints': prints[f], 'links': links, 'status': 'here' if prints[f] else 'link' if links else 'none', 'also': ''})
     by = {p['page']: p for p in pages}

@@ -324,6 +324,10 @@ def validate():
     leaf={}
     for r in cov: a=leaf.setdefault(r['folio'][:-1],[0,0]);a[0]+=int(r['ouspensky_scenes']);a[1]+=int(r['hesseling_count'])
     assert sum(max(0,h-o) for o,h in leaf.values())==13 and sum(r['status']=='Photographed; checked' for r in cov)==36 and not any(r['status']=='Fewer photographs than scenes' for r in cov)
+    co=read('courtauld');by={p['page']:p for p in P['octateuch']}
+    assert len(co)==len(index(co,'sheet'))==len({r['url'] for r in co})==93 and sum(r['origin']=='Vienna photograph' for r in co)==11 and all(r['folio'] in by and r['url'] in {l['url'] for l in by[r['folio']]['links']} for r in co)
+    assert len([r for r in co if r['new_picture']])==17 and {r['folio'] for r in co if by[r['folio']]['status']=='link'}=={r['folio'] for r in co if r['new_picture']}-{'226v','227v'} and len({r['folio'] for r in co if by[r['folio']]['status']=='link'})==12
+    print(len(co),'Courtauld sheets open online, 17 with pictures that Bologna lacks.')
     print(len(cov),'Octateuch pages in the coverage table;',sum(int(r['unphotographed']) for r in cov),'scenes at most lack a photograph.')
     # Demus, JOeB 25 (1976), pp. 239-243: every B-08 miniature with its Paris (H.) and Vienna (NB) negatives.
     dm=read('demus_b08')
