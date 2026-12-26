@@ -172,11 +172,13 @@ def joshua_page():
 def comparison_page():
     rows = read('vatican_comparison')
     where = {'same': 'At the same words', 'near': 'Close by', '': 'Cannot tell'}
+    kept = [r for r in rows if r['vat']]
+    prints = sum(r['source'] == 'Bologna' for r in kept)
     tables = ''
     for book in dict.fromkeys(r['book'] for r in rows):
-        body = ''.join(f"""<tr><td><a href="./#octateuch/{r['folio']}">{r['folio']}</a></td><td>{r['passage']}</td><td><a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{int(r['viewer']):04d}">{r['vat']}</a></td><td>{where[r['picture']]}</td><td>{'<b>Small difference.</b> ' if r['wording'] == 'small' else ''}{re.sub(r'([Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿ ,·…’]*[Ͱ-Ͽἀ-῿]|-[Ͱ-Ͽἀ-῿]+)', r'<span lang="el">\1</span>', html.escape(r['note'], quote=False))}</td></tr>""" for r in rows if r['book'] == book)
+        body = ''.join(f"""<tr><td><a href="./#octateuch/{r['folio']}">{r['folio']}</a></td><td>{r['passage']}</td><td>{f'<a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{int(r["viewer"]):04d}">{r["vat"]}</a>' if r['vat'] else 'Lost'}</td><td>{where[r['picture']] if r['vat'] else '–'}</td><td>{'<b>Small difference.</b> ' if r['wording'] == 'small' else ''}{re.sub(r'([Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿ ,·…’]*[Ͱ-Ͽἀ-῿]|-[Ͱ-Ͽἀ-῿]+)', r'<span lang="el">\1</span>', html.escape(r['note'], quote=False))}</td></tr>""" for r in rows if r['book'] == book)
         tables += f'<h2>{book}</h2><div class="wide"><table><thead><tr><th>Smyrna</th><th>Passage</th><th>Vat. gr. 747</th><th>Picture stands</th><th>Notes</th></tr></thead><tbody>{body}</tbody></table></div>'
-    same, near = (sum(r['picture'] == k for r in rows) for k in ('same', 'near'))
+    same, near = (sum(r['picture'] == k for r in kept) for k in ('same', 'near'))
     return f'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Smyrna Octateuch beside Vat. gr. 747</title>
@@ -184,12 +186,13 @@ def comparison_page():
 <nav><a href="./#octateuch">Smyrna Octateuch</a> / Comparison / <a href="reading-leaf-5.html">Leaf 5</a> / <a href="reading-leaf-6.html">Leaf 6</a> / <a href="reading-numbers.html">Numbers</a> / <a href="reading-joshua.html">Joshua 2</a></nav>
 <main id="page"><h1>The Smyrna Octateuch beside its Vatican relative</h1>
 <p>The Smyrna Octateuch burned in 1922. Most of its photographs show the pictures, with only a few lines of text around them. We compared those lines with an older illustrated Octateuch that survives, manuscript <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747">Vat. gr. 747</a> in the Vatican Library.</p>
-<p><b>The text is nearly word for word the same.</b> {len(rows)} photographs that show three to nine lines were compared, from Genesis, Exodus, Numbers, Deuteronomy and Joshua. All {len(rows)} passages are in 747. The words we could read are the same, apart from three small differences marked below. One worn note, on 49v, was not found in 747.</p>
-<p><b>The pictures sit in the same places.</b> In {same} photographs the picture stands at exactly the same words as in 747. In {near} more it is close by, at most about ten lines away. In the other {len(rows) - same - near} the photograph does not show enough to tell.</p>
+<p><b>The text is nearly word for word the same.</b> {len(kept)} pictures with some text around them were compared, from all eight books: {prints} photographs at Bologna, and {len(kept) - prints} pictures from Hesseling’s 1909 plates and the Vienna negatives. All {len(kept)} passages are in 747. The words we could read are the same, apart from three small differences marked below. One worn note, on 49v, was not found in 747.</p>
+<p><b>The pictures sit in the same places.</b> In {same} cases the picture stands at exactly the same words as in 747. In {near} more it is close by, at most about ten lines away. In the other {len(kept) - same - near} the photograph does not show enough to tell.</p>
 <p><b>What this means.</b> Where the photographs show no text, 747 is a good guide to what the Smyrna page probably said. It is not a copy of it: single words differ, the pictures are drawn differently, and the notes around the text are often arranged differently on the page.</p>
-<p><b>What it does not cover.</b> No photograph in this group comes from Leviticus, Judges or Ruth. One more, of leaf 2r, shows a list of contents, which we did not find on the leaves just before Genesis in 747. Longer passages are on the reading pages for <a href="reading-leaf-5.html">leaf 5</a>, <a href="reading-leaf-6.html">leaf 6</a>, <a href="reading-numbers.html">Numbers</a> and <a href="reading-joshua.html">Joshua 2</a>.</p>
+<p><b>Where 747 cannot help.</b> It has lost leaves of its own. Two Smyrna photographs, 120v and 141r, show words of Leviticus that are missing there. The first 24 verses of Judges are missing too.</p>
+<p><b>What it does not cover.</b> Judges and Ruth have no photographs at Bologna, and the plates show only short pieces of text. Another photograph, of leaf 2r, shows a list of contents, which we did not find on the leaves just before Genesis in 747. Longer passages are on the reading pages for <a href="reading-leaf-5.html">leaf 5</a>, <a href="reading-leaf-6.html">leaf 6</a>, <a href="reading-numbers.html">Numbers</a> and <a href="reading-joshua.html">Joshua 2</a>.</p>
 {tables}
-<footer><p>Both manuscripts were read by eye, Smyrna from Bologna’s full-size photographs and 747 from the Vatican’s scans. Differences in accents, abbreviations and the spelling of vowels were not counted, and words cut off or too worn to read could not be compared. The table is in <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction/blob/main/smyrna/data/vatican_comparison.csv">vatican_comparison.csv</a>.</p></footer></main></html>'''
+<footer><p>Both manuscripts were read by eye, Smyrna from Bologna’s full-size photographs, Hesseling’s plates in the Princeton Index and the Vienna previews, and 747 from the Vatican’s scans. Differences in accents, abbreviations and the spelling of vowels were not counted, and words cut off or too worn to read could not be compared. The table is in <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction/blob/main/smyrna/data/vatican_comparison.csv">vatican_comparison.csv</a>.</p></footer></main></html>'''
 
 
 def numbers_page():
