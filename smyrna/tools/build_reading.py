@@ -1,10 +1,11 @@
-"""Write the trial reading pages for leaves 5 and 6 of the Smyrna Octateuch."""
+"""Write the trial reading pages of the Smyrna Octateuch: leaves 5 and 6, and Joshua 2."""
 import html
 import re
 
 from check import read
 
 GOOGLE = 'https://books.google.com/books?id=6yBVAAAAcAAJ&pg=PA'
+GOOGLE_2 = 'https://books.google.com/books?id=FiNVAAAAcAAJ&pg=PA'
 STYLE = '''*{box-sizing:border-box}body{max-width:72rem;margin:auto;padding:2rem 1.15rem 4rem;background:#faf7ef;color:#302b24;font:18px/1.6 Georgia,serif}nav,figcaption,.who,.key,label{font-family:system-ui,sans-serif;font-size:.86rem}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.06;margin:.8rem 0}h2{font-size:1.55rem;line-height:1.23;margin:2.6rem 0 .6rem;border-top:1px solid #d6cebe;padding-top:1.4rem}h3{font-size:1rem;margin:0 0 .5rem}p{max-width:46rem}a{color:#733c22;text-underline-offset:.16em}figure{margin:1.2rem 0}figure img{max-width:100%;max-height:34rem;height:auto;display:block}figcaption{margin-top:.5rem}.leaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:2.2rem;align-items:start}.leaf p{margin:.2rem 0 .7rem}.note{margin-bottom:1.5rem}.who{color:#5f574b;margin:0}.sum{font-style:italic}[lang=el]{font-family:"Palatino Linotype","Book Antiqua",Palatino,"Gentium Plus","Times New Roman",serif;line-height:1.75}p[lang=el]{font-size:1.06rem}.s{color:#1d1a16;font-weight:600}.l{color:#8f4a1f}.key{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1.2rem 0;padding:.8rem 1rem;background:#f1ebdc}.key [lang=el]{font-size:1rem}.only .l{opacity:.22}footer{margin-top:3rem;border-top:1px solid #d6cebe;padding-top:1rem;font-size:.9rem}@media(max-width:760px){.leaf{grid-template-columns:minmax(0,1fr);gap:1rem}}'''
 
 
@@ -25,19 +26,20 @@ def greek(text):
     return ''.join(p if i % 2 == 0 else '<em>' + p + '</em>' for i, p in enumerate(parts))
 
 
-def column_link(columns):
+def column_link(columns, joshua=False):
     first = int(columns.split('–')[0])
-    return f'<a href="{GOOGLE}{first - (first + 1) % 2}">Leipzig col. {columns}</a>'
+    return f'<a href="{GOOGLE_2 if joshua else GOOGLE}{first - (first + 1) % 2}">Leipzig {"vol. 2, " if joshua else ""}col. {columns}</a>'
 
 
 def vatican_link(page):
-    number = {'15r': '0024', '15v': '0025', '16r': '0026', '16v': '0027', '17r': '0028'}[page]
+    number = {'15r': '0024', '15v': '0025', '16r': '0026', '16v': '0027', '17r': '0028',
+              '216v': '0365', '217r': '0366', '217v': '0367', '218r': '0368'}[page]
     return f'<a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/{number}">Vat. gr. 747, {page}</a> · '
 
 
 def block(row):
     label = row['author'] if row['kind'] == 'Note' else 'Bible text'
-    return (f'<div class="note"><p class="who"><b>{html.escape(label)}</b> · {vatican_link(row["vat"]) if row["vat"] else ""}{column_link(row["columns"])}</p>'
+    return (f'<div class="note"><p class="who"><b>{html.escape(label)}</b> · {vatican_link(row["vat"]) if row["vat"] else ""}{column_link(row["columns"], row["place"][:2] == "22")}</p>'
             f'<p class="sum">{html.escape(row["summary"])}</p><p lang="el">{greek(row["text"])}</p></div>')
 
 
@@ -48,7 +50,7 @@ def leaf(rows, place):
 
 
 def other_pages():
-    rows = [r for r in read('text_survey') if r['amount'] == 'passage' and r['folio'] not in ('5v', '6v')]
+    rows = [r for r in read('text_survey') if r['amount'] == 'passage' and r['folio'] not in ('5v', '6v', '220v', '221v')]
     return ''.join(f'<li><a href="./#octateuch/{r["folio"]}">Page {r["folio"]}</a>: {html.escape(r["note"])}</li>' for r in rows)
 
 
@@ -92,7 +94,7 @@ def reading_page():
 <p>Five more notes without two asterisks on these verses are not transcribed here: Akakios, Theodoret and the long note of Gennadius on verse 6 (columns 19–23), and two by Basil on verse 8 (column 24). Vat. gr. 747 has at least those of Akakios and Gennadius.</p>
 <p><a href="reading-leaf-6.html">Go on to leaf 6: Genesis 1:14–23</a></p>
 <h2>Where else can the text be read?</h2>
-<p>We looked at all 294 Octateuch photographs from Bologna to see how much text each one shows. They were taken for the pictures, so most show little of it: 110 have only clipped lines or captions, 135 have one or two lines, and 42 have three to nine. Seven show ten lines or more. One is 5v, above. Another is 6v, on the <a href="reading-leaf-6.html">page for leaf 6</a>. The others are:</p>
+<p>We looked at all 294 Octateuch photographs from Bologna to see how much text each one shows. They were taken for the pictures, so most show little of it: 110 have only clipped lines or captions, 135 have one or two lines, and 42 have three to nine. Seven show ten lines or more. One is 5v, above. Another is 6v, on the <a href="reading-leaf-6.html">page for leaf 6</a>, and two are 220v and 221v, on the <a href="reading-joshua.html">page for Joshua 2</a>. The others are:</p>
 <ul>{other_pages()}</ul>
 <footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the rest from the Vatican’s scans, with the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Leipzig edition</a> as a guide to the abbreviations. Abbreviations are written out; capitals, punctuation, spelling of vowels and word breaks are regularised, and small slips are possible. In Basil’s note, 747 seems to write <span lang="el">σπείλου</span> for Leipzig’s <span lang="el">σπέκλου</span>, which we kept. Letters cut by the edge or too worn to read are given in brown. The author names on 5r are from Vat. gr. 747; on 5v the photograph names Basil and Theodoret itself, once each. Didymus’s name comes from Petit’s edition. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
 '''
@@ -134,5 +136,39 @@ def leaf_6_page():
 <p>The first and third of these are in Leipzig, but we did not find them in Vat. gr. 747. The second and fourth are in both. Leipzig prints them between Severian’s first note and Theodoret’s last one, where they did not stand in Smyrna. All four may have been elsewhere on the leaf or in the book, or missing.</p>
 {leaf(rows, 'unplaced 6')}
 <p>As on leaf 5, notes that Theotokis marked with two asterisks, because he added them from printed books, are left out: three by Basil, on verses 11, 14 and 18. Leipzig’s notes on verses 20–22 are not given either, because they must have come after this leaf.</p>
+<p><a href="reading-joshua.html">Go on to Joshua 2: Rahab and the two spies</a></p>
 <footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the rest from the Vatican’s scans, with the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Leipzig edition</a> as a guide to the abbreviations. Abbreviations are written out; capitals, punctuation, spelling of vowels and word breaks are regularised, and small slips are possible. Letters cut by the edge or too worn to read are given in brown. The author names are from Vat. gr. 747, except that 6r names Theodoret itself and the two notes not found in 747 have Leipzig’s names. In the narrow column on 6v many line ends are only two or three letters, and we used the printed text to decide what they are. In Eusebius’s note, Petit’s edition corrected our first reading of <span lang="el">ἐτῶν φαινόμενα</span> and <span lang="el">ἕτερά τινα</span>. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
+'''
+
+def joshua_page():
+    rows = read('reading_a01')
+    only = lambda place: ''.join(block(r) for r in rows if r['place'] == place)
+    return f'''<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Joshua 2 in the Smyrna Octateuch · trial page</title>
+<style>{STYLE}</style>
+<nav><a href="./#octateuch/220v">Smyrna Octateuch, leaves 220–222</a> / Trial reading page / <a href="reading-leaf-5.html">Leaf 5</a> / <a href="reading-leaf-6.html">Leaf 6</a></nav>
+<main id="page"><h1>Reading Joshua 2: Rahab and the two spies</h1>
+<p>Joshua sends two men to Jericho. Rahab hides them and lets them down from her window. The Smyrna Octateuch burned in 1922, but on two of its pages, 220v and 221v, the photographs show a whole column of text beside the pictures. This page gives those columns and fills the space between them from a close relative, manuscript Vat. gr. 747 in the Vatican Library.</p>
+<div class="key"><span><span lang="el" class="s">Καὶ εἶπεν ὁ θεὸς</span> read in a photograph of the Smyrna page</span><span><span lang="el" class="l">Καὶ εἶπεν ὁ Θεὸς</span> taken from Vat. gr. 747, not seen in Smyrna</span><label><input type="checkbox" onchange="document.getElementById('page').classList.toggle('only',this.checked)"> Fade the brown text</label></div>
+<p>The brown words are a stand-in, and the Smyrna pages may have differed. We read 747 on the Vatican’s website, pages <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0365">216v</a>, <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0366">217r</a>, <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0367">217v</a> and <a href="https://digi.vatlib.it/view/MSS_Vat.gr.747/0368">218r</a>. Links to the edition printed in Leipzig in 1772 are given beside each passage.</p>
+<h2>What these pages tell us</h2>
+<p><b>The two manuscripts are laid out alike.</b> On 220v the Smyrna column stops above the second picture at <span lang="el">καὶ εἰσήλθοσαν</span>, “and they went in”, in the middle of a sentence. Vat. gr. 747 stops above the same picture at the same word. On 221v it happens again, at <span lang="el">οἱ γραμματεῖς διὰ τῆς</span>, “the officers through the”. Leipzig has no pictures, so only another illustrated copy can show this.</p>
+<p><b>Smyrna agrees with 747 against Leipzig three times.</b> Leipzig has <span lang="el">υἱὸς τοῦ Ναυῆ</span> for “son of Nun”; the two manuscripts leave out <span lang="el">τοῦ</span>. In 3:1 Leipzig says that Joshua “set out” (<span lang="el">ἀπῆρεν</span>); the manuscripts say “they set out” (<span lang="el">ἀπῆραν</span>). In the same verse Leipzig has <span lang="el">τὸ πρωῒ</span> and the manuscripts <span lang="el">τῷ πρωῒ</span>, both meaning “in the morning”.</p>
+<p><b>Smyrna also has forms of its own.</b> It has <span lang="el">εἶπον</span> for “they said”, where 747 and Leipzig have <span lang="el">εἶπαν</span>, and it spells the place name Shittim <span lang="el">Σαττὴν</span>, where both have <span lang="el">Σάττειν</span>.</p>
+<h2>Page 220v</h2>
+{figure('74054', 'Joshua seated, sending out two men; below, the two men meet a woman in front of a city gate.', 'Joshua sends out the two men; below, they meet Rahab. The top line of the text is half cut off.')}
+{only('220v')}
+<p>In the photograph the small number 14 (<span lang="el">ιδ΄</span>) stands above <span lang="el">εἰσήλθοσαν</span>. It refers to a note, which is not in the photograph. In 747 the notes on the next words are numbered 15 and 16, so the one before them, at the foot of page 216v, should be number 14. It is the first note below. Its own number is lost at the edge of the page.</p>
+<h2>Between the two columns</h2>
+<p>This text stood on the lost or unphotographed parts of 220v, 221r and 221v. The photograph of <a href="./#octateuch/221r">221r</a> shows only the picture and the edges of a few letters. We do not know which notes Smyrna had here; these are the ones in 747.</p>
+{leaf(rows, '220v to 221v')}
+<p>Leipzig has two more notes here that are not marked as additions, both by Theodoret, on the red cord and on the promise to Rahab (columns 14–15). We did not see them on these pages of 747. Notes with two asterisks, which Leipzig’s editor added from printed books, are left out.</p>
+<h2>Page 221v</h2>
+{figure('74056', 'Rahab beside a city wall with two men; the men climb down; below, two men hide in the hills and riders look for them.', 'Rahab and the two men at the wall of Jericho; below, the men hide in the hills. The top line of the text is half cut off.')}
+{only('221v')}
+<h2>The next page, 222r</h2>
+<p>One more line can be read, above the picture on <a href="./#octateuch/222r">222r</a>. It is cut at the top, and it belongs to Joshua 3:7. In 747 the same verse begins beside the same picture.</p>
+{only('222r')}
+<footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the rest from the Vatican’s scans, with the <a href="https://books.google.com/books?id=FiNVAAAAcAAJ">Leipzig edition</a> as a guide to the abbreviations. Abbreviations are written out; capitals, punctuation, spelling of vowels and word breaks are regularised, and small slips are possible. In 2:22 and in the note on it, 747 seems to write <span lang="el">ἐξήτησαν</span>; we give <span lang="el">ἐξεζήτησαν</span>. Note numbers are given where we could read them in 747, or, for 14, work them out. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
 '''
