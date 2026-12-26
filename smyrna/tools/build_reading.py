@@ -42,6 +42,11 @@ def leaf(rows, place):
     return f'<div class="leaf"><section><h3>Bible text</h3>{bible}</section><section><h3>Notes</h3>{notes}</section></div>' if bible else notes
 
 
+def other_pages():
+    rows = [r for r in read('text_survey') if r['amount'] == 'passage' and r['folio'] != '5v']
+    return ''.join(f'<li><a href="./#octateuch/{r["folio"]}">Page {r["folio"]}</a>: {html.escape(r["note"])}</li>' for r in rows)
+
+
 def reading_page():
     rows = read('reading_a01')
     photo = {r['handle'].split('/')[-1]: r for r in read('bologna')}
@@ -76,5 +81,8 @@ def reading_page():
 <p>Leipzig prints these on the same verses, but the photograph of 5r shows that they did not stand where Leipzig has them. They may have been elsewhere on the leaf, or missing from Smyrna.</p>
 {leaf(rows, 'unplaced')}
 <p>Five more notes without two asterisks on these verses are not transcribed here: Akakios, Theodoret and the long note of Gennadius on verse 6 (columns 19–23), and two by Basil on verse 8 (column 24). Severus’s opening words on verse 8 are given above, but the gap on 5r may be too short for them.</p>
+<h2>Where else can the text be read?</h2>
+<p>We looked at all 294 Octateuch photographs from Bologna to see how much text each one shows. They were taken for the pictures, so most show little of it: 110 have only clipped lines or captions, 135 have one or two lines, and 42 have three to nine. Seven show ten lines or more. One is 5v, above. The others are:</p>
+<ul>{other_pages()}</ul>
 <footer><p>Both texts were read by eye from the scans: the Smyrna words from Bologna’s full-size photographs, the Leipzig text from the <a href="https://books.google.com/books?id=6yBVAAAAcAAJ">Google Books copy</a>. Abbreviations are written out, capitals and word breaks are ours, and small slips are possible. Letters cut by the edge or too worn to read are given in brown. The author names on 5r are Leipzig’s; on 5v the photograph names Basil and Theodoret itself, once each. The summaries are ours and are not translations.</p><p><a href="./">The Evangelical School of Smyrna</a> · <a href="https://github.com/orpheas/smyrna-evangelical-school-reconstruction">Project on GitHub</a></p></footer></main></html>
 '''
