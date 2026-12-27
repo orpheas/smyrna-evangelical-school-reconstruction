@@ -104,6 +104,8 @@ For noncommercial research. Unedited 800-pixel IIIF previews from the University
 
 The lithograph of the lost Gorgias (images/gorgias-p054.jpg) comes from the Veria Public Library’s scan of Μουσεῖον καὶ Βιβλιοθήκη, third period (Smyrna 1880), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped to the plate.
 
+The picture of the patriarch’s letter (images/panagios-taphos-130-f9v.jpg) is cropped and reduced from the [Library of Congress microfilm](https://www.loc.gov/item/00279391433-jo/) of Jerusalem, Panagios Taphos 130, for which the library lists no known restrictions on use.
+
 The pictures images/a01-*.jpg come from the Conway Library, The Courtauld, London, [CC BY-NC](https://creativecommons.org/licenses/by-nc/4.0/), trimmed from their mounts and reduced; [courtauld.csv](data/courtauld.csv) links each to its sheet. They are copies of plates in Hesseling’s 1909 edition.
 
 The pictures b08-p156, p157, p167, p176 and p177 are cropped from E. K. Redin, Христианская топография Козьмы Индикоплова, part 1, Moscow 1916, scanned by the digital library Научное наследие России ([book 10073911](http://books.e-heritage.ru/book/10073911)). The evidence sheets and the other images/b08-p*.jpg pictures reproduce pages from Josef Strzygowski, Der Bilderkreis des griechischen Physiologus des Kosmas Indikopleustes und Oktateuch nach Handschriften der Bibliothek zu Smyrna, Leipzig, B.G. Teubner, 1899. ETH-Bibliothek Zürich, Rar 44134, [e-rara](https://doi.org/10.3931/e-rara-142672), Public Domain Mark. The 1877 facsimile comes from Harvard University, digitized by Google and preserved by the Internet Archive. DBBE occurrence records are licensed CC BY 4.0. Credit Ghent’s editors as specified on each linked record.
