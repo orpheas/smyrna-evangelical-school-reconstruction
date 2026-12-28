@@ -228,7 +228,7 @@ def validate():
     import re
     tx=read('texts'); V=dict(zip('αβγδεϛζηθικλμνξοπϟρ',[*range(1,11),*range(20,101,10)]))
     num={r['part']:[sum(V[c] for c in m) for m in re.findall(r'^([α-ωϛϟ]+)΄\. ',r['text'],re.M)] for r in tx if r['shelfmark']=='B-51'}
-    assert [sum(r['shelfmark']==k for r in tx) for k in ('B-42','B-51','B-57')]==[4,11,10] and len(tx)==34
+    assert [sum(r['shelfmark']==k for r in tx) for k in ('B-42','B-51','B-57')]==[4,11,10] and len(tx)==34 and sum(r['shelfmark']=='B-51' and 'Athens 1399' in r['note'] for r in tx)==9
     # Seven texts from the Smyrna monthly Homeros, 1877. Gordios's verses follow the alphabet; 7 June was a Saturday in 1729 (Julian).
     import datetime,unicodedata
     om=[r for r in tx if '/omiros/' in r['url']]; pg={'36135/36115':(28,31),'36146/36126':(76,78),'36430/36410':(502,505)}
