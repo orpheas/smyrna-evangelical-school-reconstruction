@@ -87,6 +87,7 @@ def physiologus():
     bernabo = {}
     for r in rows('bernabo_b08'):
         bernabo.setdefault(r['page'], r)
+    milan = {r['page']: r for r in rows('milan_b08')}
     pages = []
     for r in sorted(rows('b08_miniatures'), key=lambda r: int(r['page'])):
         p = r['page']
@@ -97,7 +98,7 @@ def physiologus():
                       'prints': [plates[p]['image']] if p in plates else [], 'links': links,
                       'status': 'here' if p in plates else 'link' if links else 'archive' if b else 'none',
                       'also': '; '.join(filter(None, ['Bernabò 1998, fig. ' + b['figure'], b['vienna_negative'] and 'Vienna ' + b['vienna_negative']])) if b else '',
-                      'weitzmann': bool(b) and int(p) in weitzmann})
+                      'weitzmann': bool(b) and int(p) in weitzmann, 'milan': milan.get(p)})
     return pages
 
 

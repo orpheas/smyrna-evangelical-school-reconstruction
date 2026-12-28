@@ -349,6 +349,8 @@ def validate():
     vc=index(read('vienna_cards'),'negative');assert len(vc)==117 and [sum(r['shelfmark']==k for r in vc.values()) for k in ('A-01','B-08')]==[52,65]
     assert vc['NB 102.044']['page']=='7' and all(int(p) in mn for r in vc.values() if r['shelfmark']=='B-08' for p in r['page'].split('; '))
     assert {r['page'] for r in vc.values() if r['shelfmark']=='A-01'}-{{'299v':'229v','55r':'55v'}.get(v['catalogue_folio'],v['catalogue_folio']) for v in vienna.values()}=={'8v','10v','81v','83r','84r','107v','216v'}
+    mi=read('milan_b08');nop={p['page']:p for p in P['physiologus'] if p['status']=='none' and p['book']=='Physiologus'} if isinstance(P,dict) else {};assert len(mi)==23 and len({r['page'] for r in mi})==23 and len(nop)==36 and {r['page'] for r in mi}<=set(nop) and [sum(r['match']==k for r in mi) for k in ('close','subject')]==[12,11] and all(p['milan'] for k,p in nop.items() if k in {r['page'] for r in mi}) and '(f. 10r; here p. 20)' in wit[-1]['finding']
+    for r in mi: n=int(r['milan_folio'][:-1]);assert int(r['scan_image'])==10+2*n-(r['milan_folio'][-1]=='r') and r['url'].endswith('0b02da8280051be8')
     pe=read('peers_b08');assert [int(r['figure']) for r in pe]==list(range(1,23)) and len({r['page'] for r in pe})==22 and all(int(r['page']) in mn for r in pe)
     be=read('bernabo_b08');bp={int(r['page']) for r in be};assert [int(r['figure']) for r in be]==list(range(1,90)) and len(bp)==88 and bp<=mn
     # every page seen in another source is in Bernabò, and his negatives agree with the card index
