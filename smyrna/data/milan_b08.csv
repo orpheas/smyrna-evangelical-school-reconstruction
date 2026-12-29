@@ -1,24 +1,24 @@
-page,milan_folio,scan_image,match,drawing,url
-13,8v,26,close,Ants walk in rows between mounds filled with grain.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-15,8v,26,close,Ants walk in rows between mounds filled with grain.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-17,9r,27,close,"Tall ears of corn in a row, with ants climbing the stalks.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-23,3r,15,subject,"Four crested birds face one another in two pairs, under a band of ornament.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-48,11r,31,close,"Hedgehogs climb a vine and wait beneath it, among bunches of grapes.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-62,21r,51,subject,A single bird sits on its nest; there is no family.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-65,22r,53,close,"A large vulture stands on the stone, which is drawn as a ring.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-79,25v,60,subject,"A hyena with a row of teats stands alone, without young.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-89,32r,73,close,Two doves sit in the branches while a long dragon rises beside the tree.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-92,35v,80,subject,Doves fly above a trough and one drinks from it.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-97,27r,63,subject,Two birds sit side by side on a flat-topped tree or stand.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-99,27v,64,close,Two birds sit in a small tree.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-101,28r,65,close,"Two frogs, water, and the sun as a face in a disc, all in one drawing. Smyrna gave the water frog a picture of its own (p. 102).",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-104,29r,67,close,"The deer bends over the snake, with a tree behind.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-106,29v,68,close,The salamander enters the arched door of a towered furnace.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-113,34r,77,close,"Two people in a ship under sail, with the winged sea beast below.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-122,15v,40,subject,A large elephant with a small one beneath its trunk; no lake is drawn.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-123,15r,39,subject,"An elephant lies on its back by a cut tree, with part of another beside it; no people are drawn.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-126,37r,83,subject,"Two men lean from a boat, with lines running down to the sea bed and a diver below; no nets are visible.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-127,38r,85,subject,"A rearing wild ass faces a beast with a human head and arms, which seems to be the ape.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-130,39r,87,subject,"A great pair of scales, with the stone in one pan and a man’s head in the other.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-132,39v,88,subject,A tall bird pecks at a plant beside a row of rounded shapes; no spring is clear.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
-135,41r,91,close,A man stands among the branches of the tree.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8
+page,milan_folio,scan_image,match,drawing,url,sofia
+13,8v,26,close,Ants walk in rows between mounds filled with grain.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+15,8v,26,close,Ants walk in rows between mounds filled with grain.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+17,9r,27,close,"Tall ears of corn in a row, with ants climbing the stalks.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+23,3r,15,subject,"Four crested birds face one another in two pairs, under a band of ornament.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+48,11r,31,close,"Hedgehogs climb a vine and wait beneath it, among bunches of grapes.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+62,21r,51,subject,A single bird sits on its nest; there is no family.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+65,22r,53,close,"A large vulture stands on the stone, which is drawn as a ring.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+79,25v,60,subject,"A hyena with a row of teats stands alone, without young.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,"Folio 179r has a bristly animal with a long snout, alone on the page, between the end of the hyena chapter and the start of the otter. Lazaris called it the otter in 2005, but in 2019 counted a hyena picture on this folio."
+89,32r,73,close,Two doves sit in the branches while a long dragon rises beside the tree.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,"On folio 185v the dragon by the tree is only a pair of gaping jaws, like the mouth of Hell, according to Lazaris (2005, p. 161). The study does not print the picture."
+92,35v,80,subject,Doves fly above a trough and one drinks from it.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+97,27r,63,subject,Two birds sit side by side on a flat-topped tree or stand.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+99,27v,64,close,Two birds sit in a small tree.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+101,28r,65,close,"Two frogs, water, and the sun as a face in a disc, all in one drawing. Smyrna gave the water frog a picture of its own (p. 102).",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+104,29r,67,close,"The deer bends over the snake, with a tree behind.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+106,29v,68,close,The salamander enters the arched door of a towered furnace.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+113,34r,77,close,"Two people in a ship under sail, with the winged sea beast below.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+122,15v,40,subject,A large elephant with a small one beneath its trunk; no lake is drawn.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+123,15r,39,subject,"An elephant lies on its back by a cut tree, with part of another beside it; no people are drawn.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+126,37r,83,subject,"Two men lean from a boat, with lines running down to the sea bed and a diver below; no nets are visible.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+127,38r,85,subject,"A rearing wild ass faces a beast with a human head and arms, which seems to be the ape.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+130,39r,87,subject,"A great pair of scales, with the stone in one pan and a man’s head in the other.",https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+132,39v,88,subject,A tall bird pecks at a plant beside a row of rounded shapes; no spring is clear.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
+135,41r,91,close,A man stands among the branches of the tree.,https://digitallibrary.unicatt.it/veneranda/0b02da8280051be8,
