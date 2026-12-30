@@ -244,6 +244,7 @@ def validate():
     assert num['List 1']==[*range(1,6)] and num['List 2']==[*range(1,91)] and num['List 3']==[*range(1,40)] and num['List 4']==[n for n in range(1,113) if n not in (24,45,52,56,86)]
     assert all(r['shelfmark'] in cat and r['url']==('https://books.google.com/books?id=grQPAAAAYAAJ&pg=RA1-PA61' if r['part']=='Colophon' else 'https://archive.org/details/mouseionkaivivl00unkngoog/page/n%d'%(int(r['page'][:2])+16)) for r in tx if r not in om and r not in np and r not in me)
     # Gifts of 1875-78 (speech of August 1878): 23 books, matched to the 1877 catalogue.
+    lh=read('library_history');assert len(lh)==11 and all(all(r.values()) for r in lh) and [r['year'][:4] for r in lh]==sorted(r['year'][:4] for r in lh) and sum('bsb11616549' in r['url'] for r in lh)==10
     gf=read('gifts')
     assert len(gf)==23 and [int(r['order']) for r in gf]==[*range(1,24)] and sum(bool(r['shelfmark']) for r in gf)==18
     assert all((r['shelfmark'] in cat and r['match']) or (not r['shelfmark'] and not r['match'] and r['note']) for r in gf)
